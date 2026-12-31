@@ -1,5 +1,5 @@
 {
-  "name": "x-forge",
+  "name": "x-mantou",
   "private": true,
   "version": "0.1.0",
   "workspaces": [
@@ -7,16 +7,16 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev --workspace @x-forge/models",
-    "dev:agent-intro": "npm run dev --workspace @x-forge/agent-intro",
-    "dev:models": "npm run dev --workspace @x-forge/models",
-    "dev:solar": "npm run dev --workspace @x-forge/solar",
+    "dev": "npm run dev --workspace @x-mantou/models",
+    "dev:agent-intro": "npm run dev --workspace @x-mantou/agent-intro",
+    "dev:models": "npm run dev --workspace @x-mantou/models",
+    "dev:solar": "npm run dev --workspace @x-mantou/solar",
     "build": "npm run build --workspaces --if-present",
-    "build:agent-intro": "npm run build --workspace @x-forge/agent-intro",
-    "build:models": "npm run build --workspace @x-forge/models",
-    "build:solar": "npm run build --workspace @x-forge/solar",
-    "preview:agent-intro": "npm run preview --workspace @x-forge/agent-intro",
-    "preview:models": "npm run preview --workspace @x-forge/models",
-    "preview:solar": "npm run preview --workspace @x-forge/solar"
+    "build:agent-intro": "npm run build --workspace @x-mantou/agent-intro",
+    "build:models": "npm run build --workspace @x-mantou/models",
+    "build:solar": "npm run build --workspace @x-mantou/solar",
+    "preview:agent-intro": "npm run preview --workspace @x-mantou/agent-intro",
+    "preview:models": "npm run preview --workspace @x-mantou/models",
+    "preview:solar": "npm run preview --workspace @x-mantou/solar"
   }
 }

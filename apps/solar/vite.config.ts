@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
       dedupe: ['react', 'react-dom', 'three'],
     },
     optimizeDeps: {
-      exclude: ['@x-forge/effects'],
+      exclude: ['@x-mantou/effects'],
     },
     server: {
       port: 5175,

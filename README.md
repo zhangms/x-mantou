@@ -1,4 +1,4 @@
-# x-forge
+# x-mantou
 
 Apps and shared packages managed with npm workspaces.
 
@@ -9,7 +9,7 @@ Apps and shared packages managed with npm workspaces.
   - `apps/models` — interactive machine-learning concepts lab.
   - `apps/solar` — solar-system viewer for web, Android, and iOS.
 - `packages/` — shared packages used by multiple apps.
-  - `packages/effects` — shared star-system scene, particle effects, and palette (`@x-forge/effects`).
+  - `packages/effects` — shared star-system scene, particle effects, and palette (`@x-mantou/effects`).
 
 ## Development
 

@@ -4,8 +4,8 @@ import './tokens.css';
 import './base.css';
 import './solar.css';
 import { SolarI18nProvider, useSolarLocale } from './i18n';
-import { StarSystemScene } from '@x-forge/effects/star-system';
-import { createSolarTermsPagePlugin, EARTH, SOLAR_SYSTEM, solarTextureProvider } from '@x-forge/effects/star-system/solar';
+import { StarSystemScene } from '@x-mantou/effects/star-system';
+import { createSolarTermsPagePlugin, EARTH, SOLAR_SYSTEM, solarTextureProvider } from '@x-mantou/effects/star-system/solar';
 
 const solarTermsPagePlugin = createSolarTermsPagePlugin(EARTH);
 const SOLAR_PAGE_SYSTEM = {
