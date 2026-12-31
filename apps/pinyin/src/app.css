@@ -1,3 +1,10 @@
+:root {
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--android-safe-area-top, 0px));
+  --safe-right: max(env(safe-area-inset-right, 0px), var(--android-safe-area-right, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--android-safe-area-bottom, 0px));
+  --safe-left: max(env(safe-area-inset-left, 0px), var(--android-safe-area-left, 0px));
+}
+
 /* ---------- Background scene ---------- */
 .scene {
   position: fixed;
@@ -3253,10 +3260,10 @@
 /* ---------- App chrome: phones, landscape phones, tablets ---------- */
 @media (max-width: 1180px), (pointer: coarse) and (max-width: 1400px) {
   .app-header {
-    padding-top: max(12px, env(safe-area-inset-top));
-    padding-right: max(12px, env(safe-area-inset-right));
+    padding-top: max(12px, var(--safe-top));
+    padding-right: max(12px, var(--safe-right));
     padding-bottom: 4px;
-    padding-left: max(12px, env(safe-area-inset-left));
+    padding-left: max(12px, var(--safe-left));
   }
 
   .header-row {
@@ -3273,7 +3280,7 @@
   .mobile-nav {
     position: fixed;
     right: 0;
-    bottom: calc(12px + env(safe-area-inset-bottom));
+    bottom: calc(12px + var(--safe-bottom));
     left: 0;
     z-index: 30;
     display: flex;
@@ -3320,12 +3327,12 @@
   }
 
   .page {
-    padding-right: max(var(--gutter), env(safe-area-inset-right));
-    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), var(--safe-right));
+    padding-left: max(var(--gutter), var(--safe-left));
   }
 
   .page {
-    padding-bottom: calc(108px + env(safe-area-inset-bottom));
+    padding-bottom: calc(108px + var(--safe-bottom));
   }
 }
 
@@ -3617,7 +3624,7 @@
   }
 
   .page {
-    padding-bottom: calc(98px + env(safe-area-inset-bottom));
+    padding-bottom: calc(98px + var(--safe-bottom));
   }
 
   .sticker-ring {
@@ -3836,7 +3843,7 @@
 /* ---------- Phone landscape (short viewport) ---------- */
 @media (orientation: landscape) and (max-height: 520px) {
   .app-header {
-    padding-top: max(6px, env(safe-area-inset-top));
+    padding-top: max(6px, var(--safe-top));
     padding-bottom: 2px;
   }
 
@@ -3869,7 +3876,7 @@
   }
 
   .mobile-nav {
-    bottom: calc(8px + env(safe-area-inset-bottom));
+    bottom: calc(8px + var(--safe-bottom));
     padding: 6px;
     border-radius: 32px;
   }
@@ -4100,7 +4107,7 @@
   }
 
   .page {
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    padding-bottom: calc(84px + var(--safe-bottom));
   }
 }
 
