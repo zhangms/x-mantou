@@ -1,0 +1,222 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Icon, type IconName } from '../components/Icon';
+import { PageHero } from '../components/PageHero';
+import { BLENDS, INITIAL_SAY, type BlendGroup } from '../data/pinyin';
+import { motionFor } from '../lib/motion';
+import { sfx } from '../lib/sfx';
+import { speak, speakSequence, speechSupported, stopSpeech } from '../lib/speech';
+
+const FILTERS: { id: BlendGroup | 'all'; label: string; icon?: IconName; glyph?: string }[] = [
+  { id: 'all', label: '全部音节', icon: 'star' },
+  { id: 'simple', label: '单韵母', glyph: 'a' },
+  { id: 'compound', label: '复韵母', glyph: 'ai' },
+  { id: 'nasal', label: '鼻韵母', glyph: 'an' },
+  { id: 'umlaut', label: '小 ü 规则', glyph: 'ü' },
+];
+
+function listFor(filter: BlendGroup | 'all') {
+  return filter === 'all' ? BLENDS : BLENDS.filter((blend) => blend.group === filter);
+}
+
+export function BlendPage() {
+  const [filter, setFilter] = useState<BlendGroup | 'all'>('all');
+  const [currentId, setCurrentId] = useState(BLENDS[0].id);
+  const [step, setStep] = useState<number | null>(null);
+  const [motionTick, setMotionTick] = useState(0);
+  const stopRef = useRef<(() => void) | null>(null);
+
+  const list = useMemo(() => listFor(filter), [filter]);
+  const current = list.find((blend) => blend.id === currentId) ?? list[0];
+  const index = list.indexOf(current);
+
+  useEffect(() => stopSpeech, []);
+
+  useEffect(() => {
+    stopRef.current?.();
+    stopRef.current = null;
+    setStep(null);
+  }, [current.id]);
+
+  function chooseFilter(next: BlendGroup | 'all') {
+    sfx.tap();
+    setFilter(next);
+    const nextList = listFor(next);
+    if (!nextList.some((blend) => blend.id === current.id)) {
+      setCurrentId(nextList[0].id);
+    }
+  }
+
+  function move(delta: number) {
+    sfx.tap();
+    const next = list[(index + delta + list.length) % list.length];
+    setCurrentId(next.id);
+  }
+
+  function playBlend() {
+    stopRef.current?.();
+    stopRef.current = null;
+    sfx.pop();
+    const initialSay = INITIAL_SAY[current.initial] ?? current.initial;
+    stopRef.current = speakSequence(
+      [
+        { text: initialSay, rate: 0.8, pauseAfter: 380 },
+        { text: '', pauseAfter: 560 },
+        { text: current.char, rate: 0.55, pauseAfter: 300 },
+      ],
+      (stepIndex) => setStep(stepIndex),
+      () => {
+        setStep(null);
+        stopRef.current = null;
+      },
+    );
+  }
+
+  function playWord() {
+    stopRef.current?.();
+    stopRef.current = null;
+    setStep(null);
+    setMotionTick((tick) => tick + 1);
+    sfx.tap();
+    speak(current.word);
+  }
+
+  const initialActive = step === 0;
+  const finalActive = step === 1 || step === 2;
+  const syllableActive = step === 2;
+
+  return (
+    <>
+      <PageHero
+        theme="coral"
+        icon="puzzle"
+        title="拼一拼"
+        subtitle="点播放键听拼读 · 点图片听词语"
+        art="blend"
+      />
+      {!speechSupported && (
+        <p className="notice">当前浏览器不能朗读，可以看着拼音，自己大声拼一拼哦。</p>
+      )}
+
+      <div className="filter-row" role="group" aria-label="按韵母分类">
+        {FILTERS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className="chip"
+            aria-pressed={filter === item.id}
+            aria-label={item.label}
+            onClick={() => chooseFilter(item.id)}
+          >
+            {item.icon ? (
+              <Icon name={item.icon} className="chip-icon" />
+            ) : (
+              <span aria-hidden="true">{item.glyph}</span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      <section
+        className="blend-stage"
+        aria-label={`拼读：${current.initial} 加 ${current.final} 等于 ${current.syllable}`}
+      >
+        <div className="blend-equation" aria-hidden="true">
+          <div className={`blend-part blend-part-initial${initialActive ? ' is-active' : ''}`}>
+            <span className="part-pinyin">{current.initial}</span>
+            <span className="part-label">声母</span>
+          </div>
+          <span className="blend-op">+</span>
+          <div className={`blend-part blend-part-final${finalActive ? ' is-active' : ''}`}>
+            <span className="part-pinyin">{current.final}</span>
+            <span className="part-label">韵母</span>
+          </div>
+          <span className="blend-op">=</span>
+          <div className={`blend-part blend-part-result${syllableActive ? ' is-active' : ''}`}>
+            <span className="part-pinyin">{current.syllable}</span>
+            <span className="part-label">音节</span>
+          </div>
+        </div>
+
+        <div className="blend-word">
+          <button
+            type="button"
+            className="blend-picture"
+            aria-label={`听词语：${current.word}`}
+            onClick={playWord}
+          >
+            <span
+              key={`${current.id}-${motionTick}`}
+              className={`blend-emoji motion motion-${motionFor(current.emoji)} is-playing`}
+              aria-hidden="true"
+            >
+              {current.emoji}
+            </span>
+            <span className="picture-badge" aria-hidden="true">
+              <Icon name="speaker" />
+            </span>
+          </button>
+        </div>
+
+        {current.note && <p className="blend-note">{current.note}</p>}
+
+        <div className="blend-controls">
+          <button
+            type="button"
+            className="icon-action icon-action-primary icon-action-xl"
+            aria-label="拼一拼（听读音）"
+            onClick={playBlend}
+          >
+            <Icon name="play" className="icon-glyph" />
+            <span className="icon-caption" aria-hidden="true">
+              拼一拼
+            </span>
+          </button>
+        </div>
+
+        <div className="blend-pager">
+          <button
+            type="button"
+            className="icon-action blend-arrow"
+            aria-label="上一个音节"
+            onClick={() => move(-1)}
+          >
+            <Icon name="arrowLeft" className="icon-glyph" />
+          </button>
+          <span className="pager-count">
+            {index + 1} / {list.length}
+          </span>
+          <button
+            type="button"
+            className="icon-action blend-arrow"
+            aria-label="下一个音节"
+            onClick={() => move(1)}
+          >
+            <Icon name="arrowRight" className="icon-glyph" />
+          </button>
+        </div>
+      </section>
+
+      <div className="blend-picker">
+        <h3 className="sub-title">选一选</h3>
+        <ul className="blend-list" role="list">
+          {list.map((blend) => (
+            <li key={blend.id}>
+              <button
+                type="button"
+                className={`blend-chip${blend.id === current.id ? ' is-current' : ''}`}
+                aria-current={blend.id === current.id ? 'true' : undefined}
+                aria-label={`${blend.syllable}，${blend.word}`}
+                onClick={() => {
+                  sfx.tap();
+                  setCurrentId(blend.id);
+                }}
+              >
+                {blend.syllable}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
+}

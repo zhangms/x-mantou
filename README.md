@@ -7,6 +7,7 @@ Apps and shared packages managed with npm workspaces.
 - `apps/` — standalone frontend applications.
   - `apps/agent-intro` — interactive introduction to personal agents.
   - `apps/models` — interactive machine-learning concepts lab.
+  - `apps/pinyin` — pinyin learning app for children: charts, blending, tones, and quizzes.
   - `apps/solar` — solar-system viewer for web, Android, and iOS.
 - `packages/` — shared packages used by multiple apps.
   - `packages/effects` — shared star-system scene, particle effects, and palette (`@x-mantou/effects`).
@@ -24,6 +25,7 @@ Start an app:
 ```sh
 npm run dev:agent-intro
 npm run dev:models
+npm run dev:pinyin
 npm run dev:solar
 ```
 
@@ -38,5 +40,6 @@ Build one app:
 ```sh
 npm run build:agent-intro
 npm run build:models
+npm run build:pinyin
 npm run build:solar
 ```

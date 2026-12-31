@@ -1,0 +1,86 @@
+:root {
+  color-scheme: light;
+  --bg: #fff8f0;
+  --surface: #ffffff;
+  --surface-2: #f8f5ff;
+  --border: #ece6fa;
+  --border-strong: #d9d0f0;
+  --ink: #3d3363;
+  --fg: var(--ink);
+  --muted: #7a719c;
+  --brand: #7c5cff;
+  --brand-dark: #5f43d6;
+  --brand-soft: #f0ecff;
+  --brand-softer: #f8f6ff;
+  --sun: #ffd45e;
+  --sun-dark: #f0a91f;
+  --sun-soft: #fff5d9;
+  --sun-ink: #8a5a00;
+  --pink: #ff8fb8;
+  --pink-soft: #ffe9f2;
+  --pink-ink: #c2255c;
+  --coral: #ff8a70;
+  --mint: #3fd0b0;
+  --mint-dark: #1fae8f;
+  --mint-soft: #e0fbf4;
+  --mint-ink: #0b7a68;
+  --sky: #5cc8ff;
+  --sky-soft: #e6f6ff;
+  --sky-ink: #17618f;
+  --success: #0b9a7d;
+  --success-bg: #e0fbf4;
+  --error: #d6455d;
+  --error-bg: #ffe9f0;
+  --focus: #5f43d6;
+  --shadow: 0 18px 44px rgb(61 51 99 / 0.13);
+  --shadow-sm: 0 8px 20px rgb(61 51 99 / 0.09);
+  --gutter: clamp(16px, 3.4vw, 32px);
+  --font-display: "Arial Rounded MT Bold", "Avenir Next", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --font-pinyin: "Arial Rounded MT Bold", "Avenir Next", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --font-body: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Candy category palettes: cards, group headings, and the learn dialog. */
+.tone-blue {
+  --cat-bg: #cdeaff;
+  --cat-bg-2: #a6dcff;
+  --cat-border: #79ccfc;
+  --cat-ink: #0d5a88;
+  --cat-shadow: #6dc2f5;
+  --cat-accent: #38b6ff;
+}
+.tone-orange {
+  --cat-bg: #ffe1d6;
+  --cat-bg-2: #ffc9b5;
+  --cat-border: #ffa98d;
+  --cat-ink: #a52f12;
+  --cat-shadow: #ff9c7e;
+  --cat-accent: #ff7a59;
+}
+.tone-pink {
+  --cat-bg: #ffdcec;
+  --cat-bg-2: #ffc2dd;
+  --cat-border: #ff98c4;
+  --cat-ink: #b0155a;
+  --cat-shadow: #ff8abd;
+  --cat-accent: #ff6fae;
+}
+.tone-purple {
+  --cat-bg: #e6deff;
+  --cat-bg-2: #d2c4ff;
+  --cat-border: #b49fff;
+  --cat-ink: #4b2fc9;
+  --cat-shadow: #a58dff;
+  --cat-accent: #8b6ef7;
+}
+.tone-green {
+  --cat-bg: #d2f8ef;
+  --cat-bg-2: #b3f2e3;
+  --cat-border: #7ee5d0;
+  --cat-ink: #076756;
+  --cat-shadow: #6ad8c2;
+  --cat-accent: #22c7a7;
+}

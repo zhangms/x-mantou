@@ -10,13 +10,16 @@
     "dev": "npm run dev --workspace @x-mantou/models",
     "dev:agent-intro": "npm run dev --workspace @x-mantou/agent-intro",
     "dev:models": "npm run dev --workspace @x-mantou/models",
+    "dev:pinyin": "npm run dev --workspace @x-mantou/pinyin",
     "dev:solar": "npm run dev --workspace @x-mantou/solar",
     "build": "npm run build --workspaces --if-present",
     "build:agent-intro": "npm run build --workspace @x-mantou/agent-intro",
     "build:models": "npm run build --workspace @x-mantou/models",
+    "build:pinyin": "npm run build --workspace @x-mantou/pinyin",
     "build:solar": "npm run build --workspace @x-mantou/solar",
     "preview:agent-intro": "npm run preview --workspace @x-mantou/agent-intro",
     "preview:models": "npm run preview --workspace @x-mantou/models",
+    "preview:pinyin": "npm run preview --workspace @x-mantou/pinyin",
     "preview:solar": "npm run preview --workspace @x-mantou/solar"
   }
 }
