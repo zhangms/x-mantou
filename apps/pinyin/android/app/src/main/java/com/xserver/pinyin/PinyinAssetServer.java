@@ -20,6 +20,8 @@ import java.util.concurrent.Executors;
 final class PinyinAssetServer {
     private static final String TAG = "PinyinClassroom";
     private static final byte[] EMPTY = new byte[0];
+    // Stable loopback origin so WebView localStorage (theme, progress) persists.
+    private static final int FIXED_PORT = 49717;
 
     private final AssetManager assets;
     private final ServerSocket server;
@@ -28,10 +30,19 @@ final class PinyinAssetServer {
 
     PinyinAssetServer(AssetManager assets) throws IOException {
         this.assets = assets;
-        server = new ServerSocket();
-        server.setReuseAddress(true);
-        server.bind(new InetSocketAddress(
-                InetAddress.getByAddress(new byte[] {127, 0, 0, 1}), 0));
+        ServerSocket socket = new ServerSocket();
+        socket.setReuseAddress(true);
+        java.net.InetAddress loopback = InetAddress.getByAddress(new byte[] {127, 0, 0, 1});
+        try {
+            socket.bind(new InetSocketAddress(loopback, FIXED_PORT));
+        } catch (IOException error) {
+            Log.w(TAG, "fixed port unavailable, falling back to ephemeral port", error);
+            socket.close();
+            socket = new ServerSocket();
+            socket.setReuseAddress(true);
+            socket.bind(new InetSocketAddress(loopback, 0));
+        }
+        server = socket;
         acceptor = new Thread(this::acceptLoop, "pinyin-asset-server");
         acceptor.setDaemon(true);
         acceptor.start();

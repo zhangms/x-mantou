@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Icon, type IconName } from './components/Icon';
 import { Mascot } from './components/Mascot';
 import { SceneBackground } from './components/SceneBackground';
-import { SettingsDialog } from './components/SettingsDialog';
 import { SpaceBackground } from './components/SpaceBackground';
 import { PINYIN_GROUPS, TOTAL_ITEMS } from './data/pinyin';
 import {
@@ -38,7 +37,6 @@ const VIEWS: { id: ViewId; label: string; icon: IconName; pageTitle: string }[] 
 
 export function App() {
   const [view, setView] = useState<ViewId>('learn');
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const { settings, updateSettings } = useSettings();
   const progress = useProgress();
   const sessionRecorded = useRef(false);
@@ -119,17 +117,6 @@ export function App() {
               <span className="theme-toggle-label" aria-hidden="true">
                 {isSpace ? '糖果' : '太空'}
               </span>
-            </button>
-            <button
-              type="button"
-              className="theme-toggle settings-toggle"
-              aria-label="设置"
-              onClick={() => {
-                sfx.tap();
-                setSettingsOpen(true);
-              }}
-            >
-              <Icon name="settings" />
             </button>
             <div className="progress-chip">
               <Icon name="star" />
@@ -214,13 +201,6 @@ export function App() {
         </div>
       </main>
 
-      {settingsOpen && (
-        <SettingsDialog
-          settings={settings}
-          onChange={updateSettings}
-          onClose={() => setSettingsOpen(false)}
-        />
-      )}
     </>
   );
 }

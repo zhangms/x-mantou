@@ -8,7 +8,10 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <script>
       try {
-        var saved = JSON.parse(localStorage.getItem('pinyin.settings.v1') || 'null');
+        var raw =
+          localStorage.getItem('pinyin.settings.v2') ||
+          localStorage.getItem('pinyin.settings.v1');
+        var saved = JSON.parse(raw || 'null');
         var mode =
           saved && (saved.themeMode === 'candy' || saved.themeMode === 'space')
             ? saved.themeMode
