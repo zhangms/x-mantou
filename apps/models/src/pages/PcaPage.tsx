@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CodeDatasetTabs } from '../components/CodeDatasetTabs';
-import { PrincipleGrid } from '../components/PrincipleGrid';
+import { ModelPageLayout, ModelPageState } from '../components/ModelPageLayout';
 import { PcaPlot } from '../components/charts';
 import { useDataset } from '../components/useDataset';
 import { getModelMeta } from '../modelBySlug';
@@ -21,10 +20,10 @@ export function PcaPage() {
   );
 
   if (dataset.status === 'loading') {
-    return <div className="state-card">正在加载数据集…</div>;
+    return <ModelPageState loading />;
   }
   if (dataset.status === 'error' || !dataset.data || !model) {
-    return <div className="state-card">{dataset.error ?? '数据集加载失败'}</div>;
+    return <ModelPageState error={dataset.error} />;
   }
 
   const rows = dataset.data.rows;
@@ -43,17 +42,7 @@ export function PcaPage() {
   };
 
   return (
-    <article className="model-page">
-      <header className="hero">
-        <span className="eyebrow">{meta.category}</span>
-        <h1>
-          {meta.title}
-          <span>{meta.english}</span>
-        </h1>
-        <p className="lead">{meta.tagline}</p>
-        <p className="intro">{meta.intro}</p>
-      </header>
-
+    <ModelPageLayout meta={meta} dataset={dataset.data}>
       <section className="workbench">
         <div className="panel chart-panel">
           <div className="panel-head">
@@ -150,9 +139,6 @@ export function PcaPage() {
           </div>
         </div>
       </section>
-
-      <PrincipleGrid items={meta.principles} />
-      <CodeDatasetTabs meta={meta} dataset={dataset.data} />
-    </article>
+    </ModelPageLayout>
   );
 }

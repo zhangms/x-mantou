@@ -392,7 +392,7 @@ function NormLayerCard() {
       <div className="matrix-work">
         <div>
           <span className="matrix-label">输入（3 样本 × 4 特征）</span>
-          <div className="matrix-grid" style={{ gridTemplateColumns: 'repeat(4, 34px)' }}>
+          <div className="matrix-grid matrix-grid-4">
             {matrix.flatMap((row, rowIndex) =>
               row.map((value, colIndex) => (
                 <span
@@ -412,7 +412,7 @@ function NormLayerCard() {
         <span className="matrix-op">→</span>
         <div>
           <span className="matrix-label">归一化后（{mode === 'batch' ? '按列' : '按行'}）</span>
-          <div className="matrix-grid" style={{ gridTemplateColumns: 'repeat(4, 44px)' }}>
+          <div className="matrix-grid matrix-grid-4-lg">
             {normalized.flatMap((row, rowIndex) =>
               row.map((value, colIndex) => (
                 <span

@@ -1453,7 +1453,7 @@ function EmbeddingCard() {
       <div className="matrix-work">
         <div>
           <span className="matrix-label">One-Hot（词表大小 4）</span>
-          <div className="matrix-grid" style={{ gridTemplateColumns: 'repeat(4, 34px)' }}>
+          <div className="matrix-grid matrix-grid-4">
             {words.map((_, index) => (
               <span
                 key={`onehot-${index}`}

@@ -192,6 +192,7 @@ const readTheme = (): Theme => {
 export function App() {
   const [view, setView] = useState<View>(readViewFromUrl);
   const [theme, setTheme] = useState<Theme>(readTheme);
+  const [navOpen, setNavOpen] = useState(false);
   const meta = view.kind === 'model' ? MODEL_CATALOG[view.page - 1] : null;
   const activeGroup =
     view.kind === 'group'
@@ -219,6 +220,35 @@ export function App() {
       return;
     }
   }, [theme]);
+
+  useEffect(() => {
+    if (!navOpen) {
+      return;
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setNavOpen(false);
+      }
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [navOpen]);
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia('(min-width: 901px)');
+    const onChange = () => {
+      if (desktopQuery.matches) {
+        setNavOpen(false);
+      }
+    };
+    desktopQuery.addEventListener('change', onChange);
+    return () => desktopQuery.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     const concept =
@@ -429,6 +459,18 @@ export function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <div className="brand">
+            <button
+              type="button"
+              className="nav-toggle"
+              aria-label="打开导航"
+              aria-expanded={navOpen}
+              aria-controls="app-sidebar"
+              onClick={() => setNavOpen((open) => !open)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
             <div className="brand-copy">
               <strong>模型实验室</strong>
             </div>
@@ -457,6 +499,8 @@ export function App() {
       </header>
       <div className="layout">
         <Sidebar
+          isOpen={navOpen}
+          onClose={() => setNavOpen(false)}
           activeGroupId={
             view.kind === 'basics' ||
             view.kind === 'basic-group' ||

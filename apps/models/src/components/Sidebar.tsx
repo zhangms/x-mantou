@@ -1,7 +1,10 @@
+import { useEffect, useRef } from 'react';
 import { BASIC_GROUPS } from '../basicsConcepts';
 import { MODEL_GROUPS } from '../modelGroups';
 
 type SidebarProps = {
+  isOpen: boolean;
+  onClose: () => void;
   activeGroupId: string;
   activeBasicGroupId: string;
   isBasicsPath: boolean;
@@ -19,6 +22,8 @@ type SidebarProps = {
 };
 
 export function Sidebar({
+  isOpen,
+  onClose,
   activeGroupId,
   activeBasicGroupId,
   isBasicsPath,
@@ -34,9 +39,47 @@ export function Sidebar({
   onSelectBasicsCompare,
   onSelectBasicsGlossary,
 }: SidebarProps) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+    const frame = window.requestAnimationFrame(() => closeRef.current?.focus());
+    return () => window.cancelAnimationFrame(frame);
+  }, [isOpen]);
+
+  const runAndClose = (action: () => void) => () => {
+    action();
+    onClose();
+  };
+
   return (
-    <aside className="sidebar" aria-label="模型分类">
-      <nav className="sidebar-nav">
+    <>
+      <button
+        type="button"
+        className={isOpen ? 'sidebar-backdrop is-open' : 'sidebar-backdrop'}
+        aria-label="关闭导航"
+        aria-hidden={!isOpen}
+        tabIndex={isOpen ? 0 : -1}
+        onClick={onClose}
+      />
+      <aside id="app-sidebar" className={isOpen ? 'sidebar is-open' : 'sidebar'} aria-label="模型分类">
+        <div className="sidebar-mobile-head">
+          <strong>模型实验室</strong>
+          <button
+            ref={closeRef}
+            type="button"
+            className="sidebar-close"
+            aria-label="关闭导航"
+            onClick={onClose}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <nav className="sidebar-nav">
         <div className="sidebar-block">
           <h2 className="sidebar-group-title">基础概念</h2>
           <ul className="sidebar-list">
@@ -45,7 +88,7 @@ export function Sidebar({
                 type="button"
                 className="sidebar-link"
                 aria-current={isBasicsPath ? 'page' : undefined}
-                onClick={onSelectBasicsPath}
+                onClick={runAndClose(onSelectBasicsPath)}
               >
                 <span className="sidebar-label">
                   <span>学习路线</span>
@@ -59,7 +102,7 @@ export function Sidebar({
                   type="button"
                   className="sidebar-link"
                   aria-current={group.id === activeBasicGroupId ? 'page' : undefined}
-                  onClick={() => onSelectBasicGroup(group.id)}
+                  onClick={runAndClose(() => onSelectBasicGroup(group.id))}
                 >
                   <span className="sidebar-label">
                     <span>{group.label}</span>
@@ -79,7 +122,7 @@ export function Sidebar({
                 type="button"
                 className="sidebar-link"
                 aria-current={isBasicsQuiz ? 'page' : undefined}
-                onClick={onSelectBasicsQuiz}
+                onClick={runAndClose(onSelectBasicsQuiz)}
               >
                 <span className="sidebar-label">
                   <span>基础小测</span>
@@ -92,7 +135,7 @@ export function Sidebar({
                 type="button"
                 className="sidebar-link"
                 aria-current={isBasicsCards ? 'page' : undefined}
-                onClick={onSelectBasicsCards}
+                onClick={runAndClose(onSelectBasicsCards)}
               >
                 <span className="sidebar-label">
                   <span>闪卡复习</span>
@@ -105,7 +148,7 @@ export function Sidebar({
                 type="button"
                 className="sidebar-link"
                 aria-current={isBasicsCompare ? 'page' : undefined}
-                onClick={onSelectBasicsCompare}
+                onClick={runAndClose(onSelectBasicsCompare)}
               >
                 <span className="sidebar-label">
                   <span>易混对比</span>
@@ -118,7 +161,7 @@ export function Sidebar({
                 type="button"
                 className="sidebar-link"
                 aria-current={isBasicsGlossary ? 'page' : undefined}
-                onClick={onSelectBasicsGlossary}
+                onClick={runAndClose(onSelectBasicsGlossary)}
               >
                 <span className="sidebar-label">
                   <span>术语速查</span>
@@ -137,7 +180,7 @@ export function Sidebar({
                   type="button"
                   className="sidebar-link"
                   aria-current={group.id === activeGroupId ? 'page' : undefined}
-                  onClick={() => onSelect(group.id)}
+                  onClick={runAndClose(() => onSelect(group.id))}
                 >
                   <span className="sidebar-label">
                     <span>{group.label}</span>
@@ -150,6 +193,7 @@ export function Sidebar({
           </ul>
         </div>
       </nav>
-    </aside>
+      </aside>
+    </>
   );
 }

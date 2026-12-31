@@ -588,7 +588,7 @@ function AutoregressiveCard() {
       </div>
       <div className="basics-example">
         <strong>因果掩码（Causal Mask）始终是下三角</strong>
-        <div className="matrix-grid" style={{ gridTemplateColumns: 'repeat(4, 34px)' }}>
+        <div className="matrix-grid matrix-grid-4">
           {tokens.flatMap((_, row) =>
             tokens.map((__, col) => (
               <span

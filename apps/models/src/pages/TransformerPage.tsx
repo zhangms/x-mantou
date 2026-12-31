@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
-import { CodeDatasetTabs } from '../components/CodeDatasetTabs';
+import { ModelPageLayout, ModelPageState } from '../components/ModelPageLayout';
 import { LossChart } from '../components/LossChart';
-import { PrincipleGrid } from '../components/PrincipleGrid';
 import { AttentionPlot, SequenceProbPlot } from '../components/charts';
 import { useDataset } from '../components/useDataset';
 import { getModelMeta } from '../modelBySlug';
@@ -36,10 +35,10 @@ export function TransformerPage() {
   );
 
   if (dataset.status === 'loading') {
-    return <div className="state-card">正在加载数据集…</div>;
+    return <ModelPageState loading />;
   }
   if (dataset.status === 'error' || !dataset.data || !model) {
-    return <div className="state-card">{dataset.error ?? '数据集加载失败'}</div>;
+    return <ModelPageState error={dataset.error} />;
   }
 
   const parsedSeed = seedText.split(/\s+/).filter((token) => token.length > 0);
@@ -71,17 +70,7 @@ export function TransformerPage() {
   };
 
   return (
-    <article className="model-page">
-      <header className="hero">
-        <span className="eyebrow">{meta.category}</span>
-        <h1>
-          {meta.title}
-          <span>{meta.english}</span>
-        </h1>
-        <p className="lead">{meta.tagline}</p>
-        <p className="intro">{meta.intro}</p>
-      </header>
-
+    <ModelPageLayout meta={meta} dataset={dataset.data}>
       <section className="workbench">
         <div className="panel chart-panel">
           <div className="panel-head">
@@ -221,9 +210,6 @@ export function TransformerPage() {
         </div>
         <SequenceProbPlot vocabulary={model.vocabulary} probabilities={probabilities} />
       </section>
-
-      <PrincipleGrid items={meta.principles} />
-      <CodeDatasetTabs meta={meta} dataset={dataset.data} />
-    </article>
+    </ModelPageLayout>
   );
 }

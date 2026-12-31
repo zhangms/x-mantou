@@ -59,7 +59,7 @@ function NormVisual() {
   return (
     <div className="compare-norm">
       <div>
-        <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(4, 18px)' }}>
+        <div className="compare-grid compare-grid-four">
           {cells.map((cell) => (
             <i key={`bn-${cell}`} className={cell % 4 === 1 ? 'compare-cell-active' : 'compare-cell'} />
           ))}
@@ -67,7 +67,7 @@ function NormVisual() {
         <small>按列统计（跨样本）</small>
       </div>
       <div>
-        <div className="compare-grid" style={{ gridTemplateColumns: 'repeat(4, 18px)' }}>
+        <div className="compare-grid compare-grid-four">
           {cells.map((cell) => (
             <i key={`ln-${cell}`} className={Math.floor(cell / 4) === 1 ? 'compare-cell-active-alt' : 'compare-cell'} />
           ))}

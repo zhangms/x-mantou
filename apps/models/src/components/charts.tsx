@@ -768,7 +768,7 @@ export function RatingMatrixPlot({ model, rows }: RatingMatrixPlotProps) {
             );
           }),
         )}
-        <text x={labelWidth} y={height - 2} className="chart-tick">
+        <text x={labelWidth} y={height - 2} className="chart-tick chart-caption">
           金色边框表示训练集中的观测评分
         </text>
       </svg>
@@ -1301,7 +1301,7 @@ export function PageRankPlot({ model, selectedNode }: PageRankPlotProps) {
             </g>
           );
         })}
-        <text x={16} y={height - 12} className="chart-tick">
+        <text x={16} y={height - 12} className="chart-tick chart-caption">
           节点大小与颜色深浅表示 PageRank 分值，箭头表示链接方向
         </text>
       </svg>
@@ -2279,7 +2279,7 @@ export function BanditPlot({ model }: { model: BanditModel }) {
           x={CHART_WIDTH - PADDING.right}
           y={CHART_HEIGHT - 6}
           textAnchor="end"
-          className="chart-tick"
+          className="chart-tick chart-caption"
         >
           柱=估计均值 · 竖线=UCB 上界 · 横杠=真实均值
         </text>
@@ -2454,7 +2454,7 @@ export function AttentionPlot({
             })}
           </g>
         ))}
-        <text x={width - 16} y={height - 12} textAnchor="end" className="chart-tick">
+        <text x={width - 16} y={height - 12} textAnchor="end" className="chart-tick chart-caption">
           行：当前符号，列：被关注的上下文符号
         </text>
       </svg>
@@ -2540,7 +2540,7 @@ export function SomPlot({
             className="som-neuron"
           />
         ))}
-        <text x={16} y={height - 12} className="chart-tick">
+        <text x={16} y={height - 12} className="chart-tick chart-caption">
           金色圆点=神经元原型 · 网格连线=拓扑邻接 · 散点=样本按最近神经元着色
         </text>
       </svg>
@@ -2612,7 +2612,7 @@ export function BayesNetPlot() {
             </text>
           </g>
         ))}
-        <text x={16} y={height - 12} className="chart-tick">
+        <text x={16} y={height - 12} className="chart-tick chart-caption">
           有向边表示条件依赖 · 推理时对未观测变量枚举求和
         </text>
       </svg>
@@ -2750,7 +2750,7 @@ export function CnnPlot({
             </g>
           );
         })}
-        <text x={16} y={height - 12} className="chart-tick">
+        <text x={16} y={height - 12} className="chart-tick chart-caption">
           金色=像素/正权重 · 蓝色=负权重 · 高亮条=预测类别
         </text>
       </svg>
@@ -2950,7 +2950,7 @@ export function HopfieldPlot({
             </g>
           );
         })}
-        <text x={topStartX} y={bottomY - 16} className="chart-tick">
+        <text x={topStartX} y={bottomY - 16} className="chart-tick chart-caption">
           已记忆的存储模式（高亮为本次匹配）
         </text>
         {model.patterns.map((pattern, index) => {
@@ -2981,7 +2981,7 @@ export function HopfieldPlot({
             </g>
           );
         })}
-        <text x={16} y={height - 12} className="chart-tick">
+        <text x={16} y={height - 12} className="chart-tick chart-caption">
           金色=1 · 深色=-1 · 迭代更新使能量下降并收敛到某个存储模式
         </text>
       </svg>
@@ -3034,7 +3034,7 @@ export function VaePlot({
   return (
     <figure className="chart-figure">
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="变分自编码器重构对比与二维隐空间分布">
-        <text x={left.x} y={34} className="chart-tick">
+        <text x={left.x} y={34} className="chart-tick chart-caption">
           重构对比（蓝=原始 · 金=重构）
         </text>
         <text x={right.x} y={34} className="chart-tick">
@@ -3100,7 +3100,7 @@ export function VaePlot({
             fillOpacity="0.8"
           />
         ))}
-        <text x={16} y={height - 12} className="chart-tick">
+        <text x={16} y={height - 12} className="chart-tick chart-caption">
           左：样本重构误差连线 · 右：编码器把样本压缩到二维隐空间
         </text>
       </svg>
@@ -3292,7 +3292,7 @@ export function TopicPlot({ model }: { model: TopicModel }) {
             {word}
           </text>
         ))}
-        <text x={16} y={height - 10} className="chart-tick">
+        <text x={16} y={height - 10} className="chart-tick chart-caption">
           颜色越深表示在该主题下该词的条件概率 P(词 | 主题) 越高
         </text>
       </svg>
@@ -3486,7 +3486,7 @@ export function LvqPlot({
             className="lvq-prototype"
           />
         ))}
-        <text x={16} y={CHART_HEIGHT - 12} className="chart-tick">
+        <text x={16} y={CHART_HEIGHT - 12} className="chart-tick chart-caption">
           散点=训练样本（颜色=真实类别）· 大圆=学习到的类原型
         </text>
       </svg>
