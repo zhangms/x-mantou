@@ -58,15 +58,15 @@ function GradientDescentCard() {
   const loss = (current - 3) ** 2;
   return (
     <article className="basics-card">
-      <p>
-        损失函数告诉我们当前参数有多差。梯度（Gradient）指向“上山最快”的方向，所以沿梯度相反方向更新参数就能让损失下降。学习率（Learning Rate）是每一步的步长：太小走得很慢，太大会越过山谷甚至发散（Divergence）。
-      </p>
       <div className="basics-example">
         <strong>生活例子：蒙眼下山</strong>
         <p>
           站在山坡上，只能感受脚下哪个方向最陡（梯度），然后朝最陡方向的反面迈一步。学习率就是步幅：步太小走得很慢，步太大会冲过山谷在两边来回跳。
         </p>
       </div>
+      <p>
+        损失函数告诉我们当前参数有多差。梯度（Gradient）指向“上山最快”的方向，所以沿梯度相反方向更新参数就能让损失下降。学习率（Learning Rate）是每一步的步长：太小走得很慢，太大会越过山谷甚至发散（Divergence）。
+      </p>
       <code className="formula">
         w ← w - η · dL/dw · L(w) = (w - 3)²，dL/dw = 2(w - 3)
       </code>
@@ -145,15 +145,15 @@ function BackpropCard() {
   const dX = dA * w;
   return (
     <article className="basics-card">
-      <p>
-        前向传播（Forward Propagation）从左到右算出预测和损失；反向传播（Backpropagation）从损失出发，把每一小步的局部导数乘起来，依次得到每个参数的梯度。每个节点只需要知道自己对下一节点的导数，层层相乘就是链式法则（Chain Rule）。
-      </p>
       <div className="basics-example">
         <strong>生活例子：外卖迟到追责</strong>
         <p>
           总延迟由厨房、打包、配送几段延迟叠加而成。想知道骑手该负多少责任，就从总时间出发逐段倒推，每段延迟对总时间的“贡献比例”就是局部导数，链式法则把它们乘起来。
         </p>
       </div>
+      <p>
+        前向传播（Forward Propagation）从左到右算出预测和损失；反向传播（Backpropagation）从损失出发，把每一小步的局部导数乘起来，依次得到每个参数的梯度。每个节点只需要知道自己对下一节点的导数，层层相乘就是链式法则（Chain Rule）。
+      </p>
       <code className="formula">h = tanh(w·x + b) · L = ½(h - y)² · ∂L/∂w = ∂L/∂h · ∂h/∂a · ∂a/∂w</code>
       <div className="flow-chain">
         <div className="flow-node">
@@ -268,15 +268,15 @@ function OptimizerCard() {
   ];
   return (
     <article className="basics-card">
-      <p>
-        纯 SGD（Stochastic Gradient Descent）每一步只看当前梯度；动量（Momentum）会累积历史方向，像下坡时带着惯性冲过小坑；Adam 同时估计梯度的一阶矩（First Moment）和二阶矩（Second Moment），为每个参数自适应调整步长。训练深度网络时通常用 Adam 或带动量的 SGD。
-      </p>
       <div className="basics-example">
         <strong>生活例子：下山的三双鞋</strong>
         <p>
           穿普通鞋（SGD）每步只看脚下最陡方向；穿轮滑鞋（Momentum）会带着惯性一路滚，容易冲过小坑；穿智能登山鞋（Adam）会根据最近坡度和坡向自动调大或调小步幅。
         </p>
       </div>
+      <p>
+        纯 SGD（Stochastic Gradient Descent）每一步只看当前梯度；动量（Momentum）会累积历史方向，像下坡时带着惯性冲过小坑；Adam 同时估计梯度的一阶矩（First Moment）和二阶矩（Second Moment），为每个参数自适应调整步长。训练深度网络时通常用 Adam 或带动量的 SGD。
+      </p>
       <figure className="basics-figure">
         <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="三种优化器在同一损失曲线上的轨迹">
           <line x1={plotLeft} y1={plotBottom} x2={plotRight} y2={plotBottom} stroke="var(--border)" />
@@ -396,15 +396,15 @@ function LossFunctionCard() {
   ];
   return (
     <article className="basics-card">
-      <p>
-        损失函数（Loss Function）把预测与真实目标的差距变成一个数。均方误差（Mean Squared Error, MSE）对大误差平方惩罚，适合回归（Regression）；交叉熵（Cross-Entropy）在模型对正确类别很自信却答错时给出巨大惩罚，适合分类（Classification）；合页损失（Hinge Loss）只要求正确类别领先一定间隔，是支持向量机（Support Vector Machine, SVM）的目标。
-      </p>
       <div className="basics-example">
         <strong>生活例子：打靶与考试</strong>
         <p>
           MSE 像打靶，离靶心越远扣分按距离平方猛增；交叉熵像考试，本可以选对却 99% 确信错误答案会被重罚；Hinge 只看是否答对且领先一点，领先足够多后不再追加奖励。
         </p>
       </div>
+      <p>
+        损失函数（Loss Function）把预测与真实目标的差距变成一个数。均方误差（Mean Squared Error, MSE）对大误差平方惩罚，适合回归（Regression）；交叉熵（Cross-Entropy）在模型对正确类别很自信却答错时给出巨大惩罚，适合分类（Classification）；合页损失（Hinge Loss）只要求正确类别领先一定间隔，是支持向量机（Support Vector Machine, SVM）的目标。
+      </p>
       <code className="formula">
         MSE = (z-y)² · CE = -log σ(z)（y=1）· Hinge = max(0, 1 - z·y)
       </code>
@@ -477,6 +477,12 @@ function GradientVanishCard() {
   const status = values[values.length - 1] < 0.01 ? '梯度消失' : values[values.length - 1] > 100 ? '梯度爆炸' : '梯度稳定';
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：传话游戏</strong>
+        <p>
+          一句话经过 10 个人传话，如果每个人只记住 0.8 倍的信息，最后几乎听不见（消失）；如果每个人都添油加醋放大 1.3 倍，最后完全失真（爆炸）。残差连接像给每层留一条直达通道，让信息不丢失。
+        </p>
+      </div>
       <p>
         反向传播时，梯度要沿每层链式相乘：如果每层的缩放系数小于 1，深层梯度会指数级衰减到 0（梯度消失）；大于 1 则会指数级放大（梯度爆炸）。残差连接、归一化和合适的初始化能让深层网络稳定训练。
       </p>
@@ -528,12 +534,6 @@ function GradientVanishCard() {
             onChange={(event) => setGain(Number(event.target.value))}
           />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：传话游戏</strong>
-        <p>
-          一句话经过 10 个人传话，如果每个人只记住 0.8 倍的信息，最后几乎听不见（消失）；如果每个人都添油加醋放大 1.3 倍，最后完全失真（爆炸）。残差连接像给每层留一条直达通道，让信息不丢失。
-        </p>
       </div>
       <div className="basics-readout">
         <span>深层梯度 ≈ {values[values.length - 1].toExponential(2)}</span>
@@ -609,6 +609,12 @@ function ConvexityCard() {
     }).join(' ');
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：碗底与山脉</strong>
+        <p>
+          凸函数像一个光滑的碗，无论从哪边放球最终都滚到同一个底；非凸函数像起伏山脉，从左边出发会停在左边山谷，从右边出发停在右边山谷。
+        </p>
+      </div>
       <p>
         凸函数（Convex Function）的形状像一个碗，任意两点连线都在函数上方，只有一个全局最小值；非凸函数（Non-convex）有很多山谷，从不同起点出发可能停在不同的谷底。逻辑回归、线性回归损失是凸的，深度网络是非凸的。
       </p>
@@ -646,12 +652,6 @@ function ConvexityCard() {
             onChange={(event) => setStart(Number(event.target.value))}
           />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：碗底与山脉</strong>
-        <p>
-          凸函数像一个光滑的碗，无论从哪边放球最终都滚到同一个底；非凸函数像起伏山脉，从左边出发会停在左边山谷，从右边出发停在右边山谷。
-        </p>
       </div>
       <div className="basics-readout">
         <span>凸函数终点 x = {convexPath[convexPath.length - 1].toFixed(2)}</span>
@@ -697,6 +697,12 @@ function LrScheduleCard() {
   const curve = Array.from({ length: 101 }, (_, index) => `${sx(index).toFixed(1)},${sy(learningRate(index)).toFixed(1)}`).join(' ');
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：长跑配速</strong>
+        <p>
+          起跑时先慢慢加速（warmup），中段保持较快速度，冲线前逐步放慢调整呼吸（decay）；如果全程固定速度，前期可能太慢、后期又容易冲过头。
+        </p>
+      </div>
       <p>
         学习率调度（Learning Rate Scheduling）在训练过程中动态改变学习率：常见做法包括恒定学习率、阶梯衰减、余弦退火（Cosine Annealing）和先预热再衰减（Warmup）。前期大学习率快速下降，后期小学习率稳定收敛。
       </p>
@@ -732,12 +738,6 @@ function LrScheduleCard() {
           <span>当前步数 = {epoch}</span>
           <input type="range" min="1" max="100" step="1" value={epoch} onChange={(event) => setEpoch(Number(event.target.value))} />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：长跑配速</strong>
-        <p>
-          起跑时先慢慢加速（warmup），中段保持较快速度，冲线前逐步放慢调整呼吸（decay）；如果全程固定速度，前期可能太慢、后期又容易冲过头。
-        </p>
       </div>
       <div className="basics-readout">
         <span>当前学习率 η = {learningRate(epoch).toFixed(4)}</span>
@@ -805,6 +805,12 @@ function GradientClippingCard() {
   const clippedY = centerY - unit[1] * clippedNorm * scale;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：限速带</strong>
+        <p>
+          下坡车速过快容易被甩出去，限速带限制的是“速度幅值”而不改变前进方向；梯度裁剪也把过大的更新“限速”，让训练稳定前进。
+        </p>
+      </div>
       <p>
         梯度裁剪（Gradient Clipping）在反向传播算出梯度后检查它的范数：如果超过阈值 c，就把整个梯度按比例 c/‖g‖ 缩小，使其范数等于 c。裁剪不改变更新方向，只限制每一步最大步幅，防止梯度爆炸把参数一下推飞。
       </p>
@@ -862,12 +868,6 @@ function GradientClippingCard() {
           <input type="range" min="0.5" max="5" step="0.5" value={threshold} onChange={(event) => setThreshold(Number(event.target.value))} />
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：限速带</strong>
-        <p>
-          下坡车速过快容易被甩出去，限速带限制的是“速度幅值”而不改变前进方向；梯度裁剪也把过大的更新“限速”，让训练稳定前进。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>原始范数 = {rawNorm.toFixed(2)}，阈值 c = {threshold.toFixed(2)}</span>
         <span>裁剪后范数 = {clippedNorm.toFixed(2)}</span>
@@ -908,6 +908,12 @@ function WeightInitializationCard() {
   };
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：传话游戏</strong>
+        <p>
+          一句话经过 8 个人传话：每人把声音缩小一半，最后几乎听不见（消失）；每人放大 1.5 倍，最后震耳欲聋（爆炸）；保持 1 倍左右才能原样传到终点。
+        </p>
+      </div>
       <p>
         权重初始化（Weight Initialization）决定训练开始前各层权重的随机尺度。初始化太小，信号每层乘来乘去越来越小（梯度消失）；初始化太大，信号逐层放大（梯度爆炸）。Xavier 初始化按输入输出维度把方差设为约 1/fan_in，ReLU 网络常用 He 初始化（2/fan_in），让各层输出尺度保持在 1 附近。
       </p>
@@ -971,12 +977,6 @@ function WeightInitializationCard() {
           <input type="range" min="0.5" max="1.5" step="0.05" value={scale} onChange={(event) => setScale(Number(event.target.value))} />
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：传话游戏</strong>
-        <p>
-          一句话经过 8 个人传话：每人把声音缩小一半，最后几乎听不见（消失）；每人放大 1.5 倍，最后震耳欲聋（爆炸）；保持 1 倍左右才能原样传到终点。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>初始化尺度系数 = {scale.toFixed(2)}</span>
         <span>经过 {layers} 层后信号尺度 = {finalMagnitude < 0.001 ? finalMagnitude.toExponential(2) : finalMagnitude.toFixed(3)}</span>
@@ -1015,6 +1015,12 @@ function MiniBatchCard() {
   });
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：抽样调查</strong>
+        <p>
+          想了解全校平均身高，不必统计所有人：每次随机抽 8 位同学估算（Mini-batch），多抽几批取平均。每批人数太少估计波动大，太多又浪费时间和人力。
+        </p>
+      </div>
       <p>
         实际训练数据通常很大，每次都用全部数据算梯度（Batch GD）太慢。Mini-batch 每次只取一小批样本估计梯度并更新参数。batch 越大，梯度估计越稳、每步越准，但单步更慢且显存占用更高；batch 越小，更新更频繁但梯度噪声大，参数会震荡。
       </p>
@@ -1067,12 +1073,6 @@ function MiniBatchCard() {
           </text>
         </svg>
       </figure>
-      <div className="basics-example">
-        <strong>生活例子：抽样调查</strong>
-        <p>
-          想了解全校平均身高，不必统计所有人：每次随机抽 8 位同学估算（Mini-batch），多抽几批取平均。每批人数太少估计波动大，太多又浪费时间和人力。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>数据集 = {datasetSize} 条样本</span>
         <span>每 epoch 参数更新 {updatesPerEpoch} 次</span>

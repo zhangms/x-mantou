@@ -12,6 +12,12 @@ export function TransformerBlockCard() {
   const [selected, setSelected] = useState(0);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：流水线多个相同工位</strong>
+        <p>
+          一个 Transformer 块像一条标准加工工位：先开会交流（注意力），再各自整理（FFN），然后把原始材料和加工结果一起传到下一个工位（残差）；同一条工位重复 96 次，就完成了深层理解。
+        </p>
+      </div>
       <p>
         Transformer 块（Transformer Block）是 Transformer 的核心重复单元：先做多头注意力让 Token 之间交换信息，经 Add & LayerNorm 稳定后再做逐 Token 的前馈网络 FFN，再次 Add & LayerNorm。整个块输入输出形状相同，所以可以连续堆叠 N 层（如 12、24、96 层）形成大模型。
       </p>
@@ -58,12 +64,6 @@ export function TransformerBlockCard() {
           })}
         </svg>
       </figure>
-      <div className="basics-example">
-        <strong>生活例子：流水线多个相同工位</strong>
-        <p>
-          一个 Transformer 块像一条标准加工工位：先开会交流（注意力），再各自整理（FFN），然后把原始材料和加工结果一起传到下一个工位（残差）；同一条工位重复 96 次，就完成了深层理解。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>当前步骤：{stages[selected].name}</span>
         <span>{stages[selected].detail}</span>

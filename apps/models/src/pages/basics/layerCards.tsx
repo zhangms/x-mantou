@@ -58,16 +58,43 @@ function ActivationCard() {
   };
   return (
     <article className="basics-card">
-      <p>
-        如果每一层都只是矩阵乘法加偏置，叠多少层都等价于一个线性变换（Linear Transformation）。激活函数（Activation Function）在神经元之后引入非线性（Non-linearity），让网络能拟合弯曲的边界和复杂函数；Sigmoid 压到 0~1 适合概率，Tanh 压到 -1~1，ReLU 简单高效。
-      </p>
       <div className="basics-example">
         <strong>生活例子：只能画直线的笔</strong>
         <p>
-          只用矩阵乘法，就像一支只能画直线的笔，叠再多层也画不出弯曲线条；激活函数像可弯曲的关节，ReLU 更像一个开关：负数直接关成 0，正数原样通过。
+          如果每层只会做加权相加，就像一支只能画直线的笔，叠再多层也画不出弯曲线条。激活函数像给笔加一个可弯折的关节，让直线能变成曲线。
         </p>
       </div>
+      <p>
+        激活函数接在每一步计算后面，规则可以很简单：ReLU 把负数变成 0、正数不变；Sigmoid 把任意数压到 0~1；Tanh 把它压到 -1~1。每层都加一点这样的弯折，叠起来就能拟合复杂的曲线。
+      </p>
+      <div className="basics-controls">
+        <label className="basics-control">
+          <span>函数</span>
+          <select
+            value={name}
+            onChange={(event) => setName(event.target.value as ActivationName)}
+          >
+            <option value="sigmoid">Sigmoid</option>
+            <option value="tanh">Tanh</option>
+            <option value="relu">ReLU</option>
+          </select>
+        </label>
+        <label className="basics-control">
+          <span>输入 x = {x.toFixed(1)}</span>
+          <input
+            type="range"
+            min="-4"
+            max="4"
+            step="0.1"
+            value={x}
+            onChange={(event) => setX(Number(event.target.value))}
+          />
+        </label>
+      </div>
       <code className="formula">{formulas[name]}</code>
+      <div className="basics-readout">
+        <span>f({x.toFixed(1)}) = {y.toFixed(3)}</span>
+      </div>
       <figure className="basics-figure">
         <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="激活函数曲线">
           <line x1={plotLeft} y1={scaleY(0)} x2={plotRight} y2={scaleY(0)} stroke="var(--border)" />
@@ -80,6 +107,9 @@ function ActivationCard() {
           </text>
           <text x={plotRight} y={height - 8} textAnchor="end" className="chart-tick">
             4
+          </text>
+          <text x={(plotLeft + plotRight) / 2} y={height - 8} textAnchor="middle" className="chart-tick">
+            输入 x
           </text>
         </svg>
       </figure>
@@ -109,33 +139,6 @@ function ActivationCard() {
           </text>
         </svg>
       </figure>
-      <div className="basics-controls">
-        <label className="basics-control">
-          <span>函数</span>
-          <select
-            value={name}
-            onChange={(event) => setName(event.target.value as ActivationName)}
-          >
-            <option value="sigmoid">Sigmoid</option>
-            <option value="tanh">Tanh</option>
-            <option value="relu">ReLU</option>
-          </select>
-        </label>
-        <label className="basics-control">
-          <span>x = {x.toFixed(1)}</span>
-          <input
-            type="range"
-            min="-4"
-            max="4"
-            step="0.1"
-            value={x}
-            onChange={(event) => setX(Number(event.target.value))}
-          />
-        </label>
-      </div>
-      <div className="basics-readout">
-        <span>f({x.toFixed(1)}) = {y.toFixed(3)}</span>
-      </div>
     </article>
   );
 }
@@ -187,15 +190,15 @@ function ConvolutionCard() {
   const selectedSum = output[positionRow][positionCol];
   return (
     <article className="basics-card">
-      <p>
-        卷积（Convolution）用同一个 3×3 卷积核（Kernel）在输入上滑动，每个位置把窗口内数字与核逐项相乘再求和，得到输出特征图（Feature Map）。卷积核参数在所有位置共享，因此能用很少参数捕捉边缘、纹理。
-      </p>
       <div className="basics-example">
         <strong>生活例子：找照片里的竖线</strong>
         <p>
           拿一个 3×3 的“小印章”（卷积核）在照片上逐格滑动，每次把覆盖的像素与印章数字相乘求和，就能得到一条边缘特征图。
         </p>
       </div>
+      <p>
+        卷积（Convolution）用同一个 3×3 卷积核（Kernel）在输入上滑动，每个位置把窗口内数字与核逐项相乘再求和，得到输出特征图（Feature Map）。卷积核参数在所有位置共享，因此能用很少参数捕捉边缘、纹理。
+      </p>
       <code className="formula">out[i,j] = Σₘ Σₙ input[i+m, j+n] · kernel[m,n]</code>
       <div className="conv-work">
         <div>
@@ -383,6 +386,12 @@ function NormLayerCard() {
     mode === 'batch' ? col === 1 : row === 1;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：不同科目的分数单位不同</strong>
+        <p>
+          Batch Norm 像把同一场考试里所有学生的分数标准化，看某人相对全班的位置；Layer Norm 像把某个学生自己所有科目的分数标准化，只看他偏科不偏科，不受全班人数影响。
+        </p>
+      </div>
       <p>
         深层网络中间激活值会随训练漂移。归一化层（Normalization Layer）把中间结果重新变成均值 0、方差 1：Batch Norm 沿“样本维”对每个特征统计均值和方差；Layer Norm 沿“特征维”对每个样本统计，因此不依赖批大小，是 Transformer 的标配。
       </p>
@@ -439,12 +448,6 @@ function NormLayerCard() {
           </select>
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：不同科目的分数单位不同</strong>
-        <p>
-          Batch Norm 像把同一场考试里所有学生的分数标准化，看某人相对全班的位置；Layer Norm 像把某个学生自己所有科目的分数标准化，只看他偏科不偏科，不受全班人数影响。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>{mode === 'batch' ? '高亮同一列：跨 3 个样本统计' : '高亮同一行：跨 4 个特征统计'}</span>
         <span>归一化后均值为 0，标准差约为 1</span>
@@ -491,6 +494,12 @@ function DecisionBoundaryCard() {
   const px = (value: number): number => center + value * scale;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：用一根直尺分内外</strong>
+        <p>
+          用一根直尺只能把纸上分成两边，无法把画在中心的蓝点圈起来、同时把外围红点挡在外面；用圆规画一个圈就行。激活函数与多层结构就是给模型配上“圆规”。
+        </p>
+      </div>
       <p>
         决策边界（Decision Boundary）是模型把特征空间划分成不同预测类别的分界线或曲面。逻辑回归只能画直线，遇到“中心一类、外围另一类”的数据必然分不开；加入非线性激活函数后，网络可以围出弯曲的封闭边界。
       </p>
@@ -522,12 +531,6 @@ function DecisionBoundaryCard() {
             <option value="nonlinear">非线性模型（曲线边界）</option>
           </select>
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：用一根直尺分内外</strong>
-        <p>
-          用一根直尺只能把纸上分成两边，无法把画在中心的蓝点圈起来、同时把外围红点挡在外面；用圆规画一个圈就行。激活函数与多层结构就是给模型配上“圆规”。
-        </p>
       </div>
       <div className="basics-readout">
         <span>{kind === 'linear' ? '直线边界会误分部分红蓝点' : '圆形边界把蓝点围在内部'}</span>
@@ -565,6 +568,12 @@ function PoolingCard() {
   );
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：把照片缩略图</strong>
+        <p>
+          一张照片缩小一半时，不需要保留每个像素细节，只需在每 2×2 区块里挑出最亮的像素（最大池化）或取平均，图像轮廓仍然清楚。
+        </p>
+      </div>
       <p>
         池化（Pooling）对特征图做局部汇总：用 2×2 窗口取最大值（Max Pooling）或平均值（Average Pooling），步长为 2 时把长和宽各缩小一半。它没有可训练参数，主要作用是降低计算量、扩大感受野，并保留最显著特征。
       </p>
@@ -623,12 +632,6 @@ function PoolingCard() {
             )),
           )}
         </div>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：把照片缩略图</strong>
-        <p>
-          一张照片缩小一半时，不需要保留每个像素细节，只需在每 2×2 区块里挑出最亮的像素（最大池化）或取平均，图像轮廓仍然清楚。
-        </p>
       </div>
       <div className="basics-readout">
         <span>
@@ -704,6 +707,12 @@ function SequenceStateCard() {
   }
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：边听故事边记笔记</strong>
+        <p>
+          你听侦探故事时不会记住每个字，而是不断更新脑中的“人物关系摘要” → 每听一句就更新摘要，这就是隐藏状态；读完最后一句时的摘要决定了你如何理解结局。
+        </p>
+      </div>
       <p>
         序列（Sequence）是有先后顺序的数据，比如一句话、一段语音或股票价格。循环网络（RNN）按时间步逐个读入 Token，每读一个就用公式 hₜ = tanh(Wₕhₜ₋₁ + Wₓxₜ) 更新隐藏状态，把读过的历史压缩成一个向量继续传给下一步。
       </p>
@@ -779,12 +788,6 @@ function SequenceStateCard() {
           </text>
         </svg>
       </figure>
-      <div className="basics-example">
-        <strong>生活例子：边听故事边记笔记</strong>
-        <p>
-          你听侦探故事时不会记住每个字，而是不断更新脑中的“人物关系摘要” → 每听一句就更新摘要，这就是隐藏状态；读完最后一句时的摘要决定了你如何理解结局。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>当前时间步 t = {step}</span>
         <span>
@@ -821,6 +824,12 @@ function LinearLayerCard() {
   ];
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：综合评分</strong>
+        <p>
+          总评 = 平时成绩 × 0.3 + 期末成绩 × 0.7 + 基础分：每个输入乘一个权重再相加，最后加偏置，就是一个线性层。
+        </p>
+      </div>
       <p>
         线性层（Linear Layer / Fully Connected Layer）是最基本的神经网络层：每个输出神经元都对全部输入做加权求和，再加上一个可学习的偏置。写成矩阵形式就是 y = Wx + b，其中权重矩阵 W 的形状是“输出维度 × 输入维度”。
       </p>
@@ -901,12 +910,6 @@ function LinearLayerCard() {
           <span>x₂ = {x2.toFixed(1)}</span>
           <input type="range" min="0" max="3" step="0.1" value={x2} onChange={(event) => setX2(Number(event.target.value))} />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：综合评分</strong>
-        <p>
-          总评 = 平时成绩 × 0.3 + 期末成绩 × 0.7 + 基础分：每个输入乘一个权重再相加，最后加偏置，就是一个线性层。
-        </p>
       </div>
       <div className="basics-readout">
         <span>

@@ -66,6 +66,12 @@ function JacobianCard() {
   const outputScale = 36;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：多路信号同时变化</strong>
+        <p>
+          一个多传感器设备有多个输入和多个输出，雅可比矩阵告诉每个输入的小变化会分别影响哪些输出以及影响多少。
+        </p>
+      </div>
       <p>
         标量函数对多个输入求导得到梯度向量；向量值函数（多个输出）对多个输入求导，把所有偏导排成矩阵就是雅可比矩阵（Jacobian）。第 i 行是第 i 个输出对全部输入的梯度，它描述输入微小变化如何线性地传到输出。
       </p>
@@ -120,12 +126,6 @@ function JacobianCard() {
           </text>
         </svg>
       </figure>
-      <div className="basics-example">
-        <strong>生活例子：多路信号同时变化</strong>
-        <p>
-          一个多传感器设备有多个输入和多个输出，雅可比矩阵告诉每个输入的小变化会分别影响哪些输出以及影响多少。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>∂f₁/∂x = {j11.toFixed(2)}，∂f₁/∂y = 1.00</span>
         <span>∂f₂/∂x = 1.00，∂f₂/∂y = {j22.toFixed(2)}</span>
@@ -166,6 +166,12 @@ function TaylorCard() {
   const sample = center + 0.8;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：看地图导航</strong>
+        <p>
+          当前位置的一小段路近似为直线（一阶）；如果考虑道路弯曲，就用抛物线（二阶）。离当前位置越远，直线近似偏差越大。
+        </p>
+      </div>
       <p>
         泰勒展开（Taylor Expansion）在 x₀ 附近用多项式逼近原函数：一阶展开是一条切线，二阶展开多了一个二次曲率项。离 x₀ 越近近似越准；用直线近似还是加入弯曲修正，思想都来自这里。
       </p>
@@ -190,12 +196,6 @@ function TaylorCard() {
           <span>展开点 x₀ = {center.toFixed(1)}</span>
           <input type="range" min="-2" max="2" step="0.1" value={center} onChange={(event) => setCenter(Number(event.target.value))} />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：看地图导航</strong>
-        <p>
-          当前位置的一小段路近似为直线（一阶）；如果考虑道路弯曲，就用抛物线（二阶）。离当前位置越远，直线近似偏差越大。
-        </p>
       </div>
       <div className="basics-readout">
         <span>f(x₀) = {f(center).toFixed(3)}</span>
@@ -230,6 +230,12 @@ function LagrangeCard() {
   const radii = [0.5, 1, 1.5, 2, 2.5, 3];
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：预算固定时买最多东西</strong>
+        <p>
+          总花费限制是一条直线（约束），偏好曲线是等高线；最优方案在两条曲线相切的位置，此时两个梯度方向平行。
+        </p>
+      </div>
       <p>
         拉格朗日乘子法（Lagrange Multipliers）解决带等式约束的最优化：把目标函数 f 和约束 g=0 组合成拉格朗日函数 L = f − λg，最优解处目标梯度与约束梯度平行（∇f = λ∇g），λ 就是拉格朗日乘子。
       </p>
@@ -286,12 +292,6 @@ function LagrangeCard() {
           <input type="range" min="1" max="4" step="0.2" value={constraint} onChange={(event) => setConstraint(Number(event.target.value))} />
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：预算固定时买最多东西</strong>
-        <p>
-          总花费限制是一条直线（约束），偏好曲线是等高线；最优方案在两条曲线相切的位置，此时两个梯度方向平行。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>
           最优点：x = y = {half.toFixed(2)}
@@ -336,6 +336,12 @@ function LimitCard() {
   const holeY = scaleY(2);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：越来越靠近终点</strong>
+        <p>
+          你每天走剩下路程的一半，永远在靠近终点但未必“到达”；极限关心的是越来越接近哪个值，而不是最后停在哪一点。
+        </p>
+      </div>
       <p>
         极限（Limit）描述输入 x 无限接近 a 时函数值趋近的目标。函数在 a 点可以无定义，只要左右两边越来越靠近同一个值，极限仍然存在；如果这个极限恰好等于 f(a)，函数在 a 处连续。
       </p>
@@ -365,12 +371,6 @@ function LimitCard() {
           <span>x = {x.toFixed(1)}</span>
           <input type="range" min="0.5" max="1.5" step="0.1" value={x} onChange={(event) => setX(Number(event.target.value))} />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：越来越靠近终点</strong>
-        <p>
-          你每天走剩下路程的一半，永远在靠近终点但未必“到达”；极限关心的是越来越接近哪个值，而不是最后停在哪一点。
-        </p>
       </div>
       <div className="basics-readout">
         <span>x = {x.toFixed(2)}</span>
@@ -415,6 +415,12 @@ function SecondDerivativeCard() {
   const tangentValue = (input: number) => value(x) + first(x) * (input - x);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：碗底与山顶</strong>
+        <p>
+          一阶导数告诉你脚下是平的（切线水平），二阶导数告诉你这是碗底（向上弯、局部最小）还是山顶（向下弯、局部最大）。
+        </p>
+      </div>
       <p>
         二阶导数（Second Derivative）是导数再次求导，描述斜率变化的快慢，也就是曲线的弯曲方向：f″ &gt; 0 时曲线向上弯（凸，如碗底），f″ &lt; 0 时向下弯（凹，如山顶）。多变量函数的所有二阶偏导组成海森矩阵（Hessian）。
       </p>
@@ -448,12 +454,6 @@ function SecondDerivativeCard() {
         <span className="matrix-cell">∂²/∂x∂y</span>
         <span className="matrix-cell">∂²/∂y∂x</span>
         <span className="matrix-cell">∂²/∂y²</span>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：碗底与山顶</strong>
-        <p>
-          一阶导数告诉你脚下是平的（切线水平），二阶导数告诉你这是碗底（向上弯、局部最小）还是山顶（向下弯、局部最大）。
-        </p>
       </div>
       <div className="basics-readout">
         <span>f(x) = {value(x).toFixed(3)}</span>
@@ -498,15 +498,15 @@ function DerivativeCard() {
   const tangentValue = (input: number): number => value(x) + slope(x) * (input - x);
   return (
     <article className="basics-card">
-      <p>
-        导数（Derivative）描述单变量函数在某一点的变化率，几何上就是曲线切线的斜率：输入稍微增加 Δx，输出大约增加 f′(x)·Δx。导数为正表示上升、为负表示下降、为 0 表示切线水平。
-      </p>
       <div className="basics-example">
         <strong>生活例子：汽车速度表</strong>
         <p>
           路程-时间曲线上某一点的切线斜率，就是那一瞬间的速度；爬山时“高度对水平距离的斜率”就是眼前山坡有多陡。多变量时，偏导就是“只改变一个方向时坡有多陡”。
         </p>
       </div>
+      <p>
+        导数（Derivative）描述单变量函数在某一点的变化率，几何上就是曲线切线的斜率：输入稍微增加 Δx，输出大约增加 f′(x)·Δx。导数为正表示上升、为负表示下降、为 0 表示切线水平。
+      </p>
       <code className="formula">
         f′(x) = lim Δx→0 (f(x+Δx) - f(x)) / Δx
       </code>
@@ -555,6 +555,12 @@ function PartialDerivativeCard() {
   const ey = py - (partialY / norm) * arrowLength;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：山坡各方向的坡度</strong>
+        <p>
+          站在山坡上，偏导数是“只朝东走时坡有多陡”和“只朝北走时坡有多陡”；梯度把两者合成一个箭头，指向最陡的上坡方向。
+        </p>
+      </div>
       <p>
         多变量函数有多个输入。对其中一个变量求导时，把其他变量当成常数，这叫偏导数（Partial Derivative）。把所有偏导数按变量顺序排成向量，就是梯度（Gradient），它指向函数上升最快的方向；负梯度则是下降最快的方向。
       </p>
@@ -608,12 +614,6 @@ function PartialDerivativeCard() {
           <input type="range" min="0" max="4" step="0.1" value={y} onChange={(event) => setY(Number(event.target.value))} />
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：山坡各方向的坡度</strong>
-        <p>
-          站在山坡上，偏导数是“只朝东走时坡有多陡”和“只朝北走时坡有多陡”；梯度把两者合成一个箭头，指向最陡的上坡方向。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>f(x, y) = {value.toFixed(2)}</span>
         <span>∂f/∂x = 2x = {partialX.toFixed(2)}</span>
@@ -633,6 +633,12 @@ function ChainRuleCard() {
   const totalDerivative = outerDerivative * innerDerivative;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：汇率换算</strong>
+        <p>
+          先把美元换成人民币（内层），再把人民币换成商品数量（外层）。美元变化 1 单位会让商品变化多少？答案是两层变化率的乘积。
+        </p>
+      </div>
       <p>
         复合函数就像流水线：输入 x 先经过内层函数 g 得到中间量 u，再经过外层函数 f 得到输出 y。链式法则（Chain Rule）告诉我们，整体导数等于“外层导数 × 内层导数”，局部变化率沿着链条逐层相乘。
       </p>
@@ -666,12 +672,6 @@ function ChainRuleCard() {
           <span>x = {x.toFixed(1)}（拖动改变输入）</span>
           <input type="range" min="-3" max="3" step="0.1" value={x} onChange={(event) => setX(Number(event.target.value))} />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：汇率换算</strong>
-        <p>
-          先把美元换成人民币（内层），再把人民币换成商品数量（外层）。美元变化 1 单位会让商品变化多少？答案是两层变化率的乘积。
-        </p>
       </div>
       <div className="basics-readout">
         <span>u = g(x) = {inner.toFixed(2)}</span>
@@ -710,6 +710,12 @@ function IntegralCard() {
   const area = upper ** 3 / 3;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：随时间累积的路程</strong>
+        <p>
+          速度是路程的导数，路程是速度的积分。知道每一刻的速度曲线，把速度 × 微小时间累加，就得到总路程，这正是曲线下的面积。
+        </p>
+      </div>
       <p>
         积分（Integral）把无数个微小矩形面积累加起来，几何上表示曲线与横轴之间的面积。导数描述“瞬间变化率”，积分描述“累计总量”，两者互为逆运算，是连续概率密度求概率与期望的基础。
       </p>
@@ -740,12 +746,6 @@ function IntegralCard() {
           <span>b = {upper.toFixed(1)}</span>
           <input type="range" min="0.5" max="4" step="0.1" value={upper} onChange={(event) => setUpper(Number(event.target.value))} />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：随时间累积的路程</strong>
-        <p>
-          速度是路程的导数，路程是速度的积分。知道每一刻的速度曲线，把速度 × 微小时间累加，就得到总路程，这正是曲线下的面积。
-        </p>
       </div>
       <div className="basics-readout">
         <span>f(x) = x²</span>

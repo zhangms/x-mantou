@@ -36,9 +36,6 @@ export function ShapesCard() {
   ];
   return (
     <article className="basics-card">
-      <p>
-        机器学习里的数据都是成组存放的数字：一个数是标量（Scalar），一列数是向量（Vector），二维表格是矩阵（Matrix），更高维就是张量（Tensor）。做矩阵乘法（Matrix Multiplication）时，左矩阵的列数必须等于右矩阵的行数，结果的形状是 “行 × 列”。
-      </p>
       <div className="basics-example">
         <strong>生活例子：水果店结账</strong>
         <p>
@@ -76,6 +73,9 @@ export function ShapesCard() {
           </div>
         </div>
       </div>
+      <p>
+        机器学习里的数据都是成组存放的数字：一个数是标量（Scalar），一列数是向量（Vector），二维表格是矩阵（Matrix），更高维就是张量（Tensor）。做矩阵乘法（Matrix Multiplication）时，左矩阵的列数必须等于右矩阵的行数，结果的形状是 “行 × 列”。
+      </p>
       <code className="formula">(m × k) · (k × n) = (m × n)</code>
       <div className="shape-diagram">
         {shapes.map((shape) => (

@@ -731,7 +731,7 @@ export const BASIC_CONCEPTS: BasicConcept[] = [
     title: '激活函数',
     english: 'Activation Function',
     tagline: '引入非线性，让网络能够拟合曲线与复杂边界。',
-    why: '没有非线性，再多层线性网络也只等于一层；激活函数决定网络能表达多复杂的函数。',
+    why: '没有弯折，再多层加权相加也只等于一层；激活函数决定模型能表达多复杂的曲线。',
     uses: [
       { label: 'MLP 隐藏层', model: 'mlp' },
       { label: 'CNN 特征提取', model: 'cnn' },

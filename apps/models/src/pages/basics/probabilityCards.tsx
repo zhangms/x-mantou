@@ -34,15 +34,15 @@ function SoftmaxCard() {
   const probabilities = exps.map((value) => value / total);
   return (
     <article className="basics-card">
-      <p>
-        模型输出的原始分数（Logits）可以是任意实数，但概率（Probability）必须非负且加起来等于 1。Softmax 先用指数函数（Exponential）把所有分数变成正数，再除以总和做归一化（Normalization）。温度（Temperature）T 越小分布越尖锐，越大越平缓。分类输出、注意力（Attention）的权重分布都用它。
-      </p>
       <div className="basics-example">
         <strong>生活例子：图片分类</strong>
         <p>
           模型判断图片是猫、狗、鸟，原始分数为 [2, 1, 0]，Softmax 后约为 [66.5%, 24.5%, 9.0%]。把温度 T 调低，结果会更像“确定是猫”；调高则更像“三种都有可能”。
         </p>
       </div>
+      <p>
+        模型输出的原始分数（Logits）可以是任意实数，但概率（Probability）必须非负且加起来等于 1。Softmax 先用指数函数（Exponential）把所有分数变成正数，再除以总和做归一化（Normalization）。温度（Temperature）T 越小分布越尖锐，越大越平缓。分类输出、注意力（Attention）的权重分布都用它。
+      </p>
       <code className="formula">
         pᵢ = exp(zᵢ / T) / Σⱼ exp(zⱼ / T) · 交叉熵：-log p_真实类别
       </code>
@@ -143,15 +143,15 @@ function ProbabilityCard() {
   const maxSurprise = Math.max(...p.map((value) => -Math.log2(value)));
   return (
     <article className="basics-card">
-      <p>
-        熵（Entropy）衡量一个概率分布有多“不确定”，均匀分布熵最大。用分布 q 去编码真实分布 p 的平均代价就是交叉熵（Cross-Entropy）；交叉熵减去 p 自身的熵，剩下的就是两个分布的差异 KL 散度（Kullback-Leibler Divergence）。训练分类器时让 q 靠近 p，就是在降低交叉熵。
-      </p>
       <div className="basics-example">
         <strong>生活例子：天气预报</strong>
         <p>
           真实天气是“晴 70%、雨 30%”，预报给“晴 50%、雨 50%”。用预报分布去编码真实天气，平均“惊讶程度”就是交叉熵；它比天气自身的熵多出来的部分，就是两者分布差异 KL 散度。
         </p>
       </div>
+      <p>
+        熵（Entropy）衡量一个概率分布有多“不确定”，均匀分布熵最大。用分布 q 去编码真实分布 p 的平均代价就是交叉熵（Cross-Entropy）；交叉熵减去 p 自身的熵，剩下的就是两个分布的差异 KL 散度（Kullback-Leibler Divergence）。训练分类器时让 q 靠近 p，就是在降低交叉熵。
+      </p>
       <code className="formula">
         H(p) = -Σ p·log p · H(p,q) = -Σ p·log q · KL(p‖q) = Σ p·log(p/q)
       </code>
@@ -258,15 +258,15 @@ function BayesCard() {
   }
   return (
     <article className="basics-card">
-      <p>
-        条件概率（Conditional Probability）描述“已知 B 发生时 A 的概率”。贝叶斯定理（Bayes' Theorem）把先验概率（Prior）和证据（Evidence）结合起来得到后验概率（Posterior）：即使检测很准，如果疾病本身很罕见，阳性结果也未必意味着高患病概率。这正是朴素贝叶斯（Naive Bayes）和贝叶斯网络（Bayesian Network）的核心。
-      </p>
       <div className="basics-example">
         <strong>生活例子：稀有病检测</strong>
         <p>
           假设 1000 人中 1% 患病（10 人），检测灵敏度 90% 查出 9 人；990 名健康人中误报率 5% 约误报 50 人。阳性共 59 人，其中真正患病的只有 9 人，后验概率约 15%——病越罕见，阳性越不能直接下结论。
         </p>
       </div>
+      <p>
+        条件概率（Conditional Probability）描述“已知 B 发生时 A 的概率”。贝叶斯定理（Bayes' Theorem）把先验概率（Prior）和证据（Evidence）结合起来得到后验概率（Posterior）：即使检测很准，如果疾病本身很罕见，阳性结果也未必意味着高患病概率。这正是朴素贝叶斯（Naive Bayes）和贝叶斯网络（Bayesian Network）的核心。
+      </p>
       <code className="formula">
         P(A|B) = P(B|A)·P(A) / P(B) · 后验 = 似然 × 先验 / 证据
       </code>
@@ -430,6 +430,12 @@ function GiniCard() {
       (right.length / labels.length) * entropy(right));
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：挑最好的问题做判断</strong>
+        <p>
+          判断要不要带伞时，“今天下雨吗”通常比“今天星期几”更能把人群分成“带伞”和“不带伞”两组；信息增益就是给每个候选问题打分，挑分数最高的那个来分裂节点。
+        </p>
+      </div>
       <p>
         决策树每次都在找一个最能把两类样本分开的划分。基尼不纯度（Gini Impurity）衡量随机抽两个样本标签不同的概率，越纯越接近 0；信息增益（Information Gain）是划分后熵减少多少。两个指标都在奖励“子节点更纯”的划分。
       </p>
@@ -494,12 +500,6 @@ function GiniCard() {
           />
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：挑最好的问题做判断</strong>
-        <p>
-          判断要不要带伞时，“今天下雨吗”通常比“今天星期几”更能把人群分成“带伞”和“不带伞”两组；信息增益就是给每个候选问题打分，挑分数最高的那个来分裂节点。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>不纯度下降 {(parentGini - childGini).toFixed(3)}</span>
         <span>信息增益 Information Gain = {infoGain.toFixed(3)} bits</span>
@@ -546,6 +546,12 @@ function MleCard() {
   const maximum = logLikelihood(0.7);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：猜硬币是否公平</strong>
+        <p>
+          投 10 次出 7 次正面，如果硬说硬币公平（p=0.5）这组数据的可能性会明显更小；让“这组数据最可能出现”的参数是 p=0.7。最大似然就是把“最可能解释观测”的参数交出来。
+        </p>
+      </div>
       <p>
         最大似然估计（Maximum Likelihood Estimation, MLE）选择让“已经观测到的数据出现概率最大”的参数。比如掷 10 次硬币出现 7 次正面，正面概率 p 取 0.7 时这组观测的对数似然最大；逻辑回归的对数似然就是交叉熵的负数。
       </p>
@@ -590,12 +596,6 @@ function MleCard() {
             onChange={(event) => setP(Number(event.target.value))}
           />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：猜硬币是否公平</strong>
-        <p>
-          投 10 次出 7 次正面，如果硬说硬币公平（p=0.5）这组数据的可能性会明显更小；让“这组数据最可能出现”的参数是 p=0.7。最大似然就是把“最可能解释观测”的参数交出来。
-        </p>
       </div>
       <div className="basics-readout">
         <span>当前对数似然 = {current.toFixed(3)}</span>
@@ -653,6 +653,12 @@ function SamplingCard() {
   const barWidth = (width - plotLeft - 14) / binCount;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：民意调查抽样</strong>
+        <p>
+          不需要问遍所有人，随机抽 1000 人就能把支持率估得比较准；样本太少结果天天波动，换一批随机样本结果又会变化——这就是采样方差。
+        </p>
+      </div>
       <p>
         很多模型无法精确计算期望或复杂分布，就用随机采样近似，这就是蒙特卡洛方法（Monte Carlo）。样本越多，样本均值越接近真实均值；固定随机种子（Random Seed）能让每次实验复现同一批随机数。
       </p>
@@ -721,12 +727,6 @@ function SamplingCard() {
           重新采样
         </button>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：民意调查抽样</strong>
-        <p>
-          不需要问遍所有人，随机抽 1000 人就能把支持率估得比较准；样本太少结果天天波动，换一批随机样本结果又会变化——这就是采样方差。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>种子 Seed = {seed}</span>
         <span>样本均值 = {mean.toFixed(3)}</span>
@@ -759,6 +759,12 @@ function DistributionCard() {
   }).join(' ');
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：抛硬币与身高</strong>
+        <p>
+          抛硬币只有正面/反面两个结果，是伯努利分布；一大群人的身高围绕平均值呈两头少中间多的钟形，近似高斯分布。逻辑回归假设标签服从伯努利分布，线性回归假设误差服从高斯分布。
+        </p>
+      </div>
       <p>
         概率分布描述随机变量每个取值出现的可能性。伯努利分布（Bernoulli Distribution）只取 0/1，用单个参数 p 表示正面概率；高斯分布（Gaussian Distribution）由均值 μ 和标准差 σ 决定，钟形曲线越窄表示越集中。
       </p>
@@ -819,12 +825,6 @@ function DistributionCard() {
           </>
         )}
       </div>
-      <div className="basics-example">
-        <strong>生活例子：抛硬币与身高</strong>
-        <p>
-          抛硬币只有正面/反面两个结果，是伯努利分布；一大群人的身高围绕平均值呈两头少中间多的钟形，近似高斯分布。逻辑回归假设标签服从伯努利分布，线性回归假设误差服从高斯分布。
-        </p>
-      </div>
       <div className="basics-readout">
         {kind === 'bernoulli' ? (
           <>
@@ -869,6 +869,12 @@ function EmCard() {
   const toX = (value: number): number => 150 + value * 48;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：猜两组学生的身高来源</strong>
+        <p>
+          只知道一堆身高数字，不知道每个学生来自哪个班。先随机猜两个班平均身高，E 步判断每个身高更像哪个班，M 步按概率重新算两个班平均，反复几轮后两个均值稳定到真实分布。
+        </p>
+      </div>
       <p>
         EM 算法（Expectation-Maximization）用来在隐变量（Latent Variable）看不见时估计参数：E 步计算每个样本属于各簇的责任度（后验概率），M 步用责任度加权重新计算每个簇的参数，反复迭代直到对数似然收敛。高斯混合模型、HMM 与主题模型都用它训练。
       </p>
@@ -921,12 +927,6 @@ function EmCard() {
         >
           重置
         </button>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：猜两组学生的身高来源</strong>
-        <p>
-          只知道一堆身高数字，不知道每个学生来自哪个班。先随机猜两个班平均身高，E 步判断每个身高更像哪个班，M 步按概率重新算两个班平均，反复几轮后两个均值稳定到真实分布。
-        </p>
       </div>
       <div className="basics-readout">
         <span>μ1 = {means[0].toFixed(3)}</span>
@@ -987,6 +987,12 @@ function ConfidenceIntervalCard() {
   const highX = meanX + margin * scale;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：民意调查误差</strong>
+        <p>
+          调查 1000 人得到支持率 52%，误差范围大约 ±3%，真实支持率可能在 49%–55% 之间；如果区间跨过 50%，就不能断言“超过半数支持”。
+        </p>
+      </div>
       <p>
         置信区间（Confidence Interval）用样本估计总体参数时给出一个不确定范围：样本均值 ± z · σ/√n。95% 置信水平对应 z=1.96，意思是反复抽样构造出的区间约有 95% 会覆盖真实参数。假设检验则判断观测差异是否可能只由随机波动产生。
       </p>
@@ -1042,12 +1048,6 @@ function ConfidenceIntervalCard() {
           </text>
         </svg>
       </figure>
-      <div className="basics-example">
-        <strong>生活例子：民意调查误差</strong>
-        <p>
-          调查 1000 人得到支持率 52%，误差范围大约 ±3%，真实支持率可能在 49%–55% 之间；如果区间跨过 50%，就不能断言“超过半数支持”。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>样本量 n = {sampleSize}，置信水平 = {confidence}%（z = {z}）</span>
         <span>标准误 σ/√n = {standardError.toFixed(3)}</span>
@@ -1080,6 +1080,12 @@ function JointIndependentCard() {
   const conditionalHigher = pBgivenA > pBgivenNotA;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：下雨与带伞</strong>
+        <p>
+          下雨时带伞的概率 P(B|A)=0.8，不下雨时带伞概率只有 0.2，两者不同，说明下雨和带伞不独立；而连续掷两次骰子，第一次点数不影响第二次，才是独立事件。
+        </p>
+      </div>
       <p>
         联合分布 P(A,B) 描述两个事件同时发生的概率；边缘概率 P(A)=ΣᵦP(A,B)。如果 P(A,B)=P(A)·P(B)（等价于 P(B|A)=P(B)），说明 A 与 B 相互独立，一个事件发生不影响另一个。互斥（不能同时发生）不等于独立。
       </p>
@@ -1123,12 +1129,6 @@ function JointIndependentCard() {
             </tr>
           </tbody>
         </table>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：下雨与带伞</strong>
-        <p>
-          下雨时带伞的概率 P(B|A)=0.8，不下雨时带伞概率只有 0.2，两者不同，说明下雨和带伞不独立；而连续掷两次骰子，第一次点数不影响第二次，才是独立事件。
-        </p>
       </div>
       <div className="basics-readout">
         <span>P(A,B) = {jointAB.toFixed(3)}</span>
@@ -1184,6 +1184,12 @@ function CovarianceCard() {
   const direction = correlation > 0 ? '正' : correlation < 0 ? '负' : '无';
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：身高与体重</strong>
+        <p>
+          身高越高的人往往体重越大（正相关）；空调销量与气温正相关；而鞋码和数学成绩几乎无关（相关系数接近 0）。
+        </p>
+      </div>
       <p>
         协方差（Covariance）衡量两个变量是否同增同减：Cov(X,Y) 为正表示同向变化，为负表示反向变化。它受量纲影响很大，所以通常除以两个标准差得到相关系数 r ∈ [−1, 1]。相关系数只衡量线性关系，不代表因果。
       </p>
@@ -1223,12 +1229,6 @@ function CovarianceCard() {
           <span>相关系数 r = {correlation.toFixed(1)}</span>
           <input type="range" min="-1" max="1" step="0.1" value={correlation} onChange={(event) => setCorrelation(Number(event.target.value))} />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：身高与体重</strong>
-        <p>
-          身高越高的人往往体重越大（正相关）；空调销量与气温正相关；而鞋码和数学成绩几乎无关（相关系数接近 0）。
-        </p>
       </div>
       <div className="basics-readout">
         <span>相关系数 r = {correlation.toFixed(2)}</span>
@@ -1279,6 +1279,12 @@ function LlnCltCard() {
   const meanX = plotLeft + ((3.5 - 1) / 5) * (plotRight - plotLeft);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：抽样调查</strong>
+        <p>
+          只问 1 个人平均身高，结果很极端；问 100 个人取平均，波动就小得多，而且多次抽样得到的平均值大致服从钟形正态分布。
+        </p>
+      </div>
       <p>
         大数定律（LLN）说明样本量越大，样本均值越接近真实期望；中心极限定理（CLT）进一步说明，无论原始分布是什么形状，大量独立随机变量的均值分布都会趋近正态分布，波动大小约等于标准差除以 √n。
       </p>
@@ -1334,12 +1340,6 @@ function LlnCltCard() {
           </text>
         </svg>
       </figure>
-      <div className="basics-example">
-        <strong>生活例子：抽样调查</strong>
-        <p>
-          只问 1 个人平均身高，结果很极端；问 100 个人取平均，波动就小得多，而且多次抽样得到的平均值大致服从钟形正态分布。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>原始骰子分布：均值 μ = 3.5，σ = 1.71</span>
         <span>当前样本量 n = {sampleSize}</span>
@@ -1370,6 +1370,12 @@ function MarkovChainCard() {
   const labels = ['晴天 ☀', '雨天 ☔'];
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：天气预报</strong>
+        <p>
+          如果今天晴天，明天 80% 继续晴、20% 下雨；如果今天下雨，明天 30% 转晴、70% 继续雨。预测明天只需要知道今天天气，不必追溯上周天气。
+        </p>
+      </div>
       <p>
         马尔可夫性（Markov Property）表示：系统下一步状态只取决于当前状态，不需要更早的历史。满足这个性质的状态序列叫马尔可夫链（Markov Chain），它用状态和状态转移概率描述随机过程，是 HMM、强化学习和自回归模型的基础假设。
       </p>
@@ -1436,12 +1442,6 @@ function MarkovChainCard() {
           </div>
         ))}
       </div>
-      <div className="basics-example">
-        <strong>生活例子：天气预报</strong>
-        <p>
-          如果今天晴天，明天 80% 继续晴、20% 下雨；如果今天下雨，明天 30% 转晴、70% 继续雨。预测明天只需要知道今天天气，不必追溯上周天气。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>当前步数 t = {steps}</span>
         <span>P(晴天) = {(distribution[0] * 100).toFixed(1)}%</span>
@@ -1498,6 +1498,12 @@ function ExpectationCard() {
   const bandRight = scaleX(Math.min(maxValue, mean + std));
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：考试成绩与波动</strong>
+        <p>
+          两位同学平均分相同，不代表水平一样：一位每次稳定 80 分（方差小），另一位有时 100 分有时 60 分（方差大）。期望看中心，方差看稳定性。
+        </p>
+      </div>
       <p>
         概率分布告诉我们每个结果出现的可能性，但往往还需要两个数字概括整体：期望（Expectation）是加权平均的中心位置，方差（Variance）是各结果偏离中心距离平方的加权平均，标准差是方差的平方根（与原数据同单位）。
       </p>
@@ -1577,12 +1583,6 @@ function ExpectationCard() {
           </label>
         </div>
       )}
-      <div className="basics-example">
-        <strong>生活例子：考试成绩与波动</strong>
-        <p>
-          两位同学平均分相同，不代表水平一样：一位每次稳定 80 分（方差小），另一位有时 100 分有时 60 分（方差大）。期望看中心，方差看稳定性。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>E[X] = {mean.toFixed(3)}</span>
         <span>Var(X) = {variance.toFixed(3)}</span>

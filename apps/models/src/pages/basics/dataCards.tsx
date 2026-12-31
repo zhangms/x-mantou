@@ -156,6 +156,12 @@ function TokenizationCard() {
     });
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：乐高积木</strong>
+        <p>
+          句子像拼好的乐高模型，Tokenizer 把它拆成一块块积木（Token），每块积木有编号（ID），再用编号取到带颜色的积木（嵌入向量）。
+        </p>
+      </div>
       <p>
         模型无法直接读文字，分词（Tokenization）先把文本切成词元 Token，再查词表把每个 Token 映射成整数 ID。之后嵌入层用 ID 去嵌入表里取对应向量，输入就变成了数字矩阵。实际模型常用子词 BPE/SentencePiece，一个 Token 不一定等于一个词。下面是流程演示：ID 由本页字符哈希生成，向量由哈希派生，仅用于展示形状与查表流程；真实模型的词表 ID 和嵌入向量来自训练。
       </p>
@@ -254,12 +260,6 @@ function TokenizationCard() {
           )}
         </div>
       )}
-      <div className="basics-example">
-        <strong>生活例子：乐高积木</strong>
-        <p>
-          句子像拼好的乐高模型，Tokenizer 把它拆成一块块积木（Token），每块积木有编号（ID），再用编号取到带颜色的积木（嵌入向量）。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>字符数：{text.length}</span>
         <span>Token 数：{tokens.length}</span>
@@ -280,6 +280,12 @@ function DataLeakageCard() {
   const score = isLeak ? 0.98 : 0.86;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：考前偷看试卷</strong>
+        <p>
+          如果平时练习就提前看到了考试原题，模拟考分数会很高，但真正统考未必；数据泄露就像让测试题偷偷参与平时训练。
+        </p>
+      </div>
       <p>
         数据泄露（Data Leakage）是指测试集或验证集的信息在训练阶段被提前看到。最常见的情况是先对全量数据做标准化、填充缺失或特征选择，再划分训练/测试集——测试集信息已经渗入预处理参数，模型评估会虚高。
       </p>
@@ -329,12 +335,6 @@ function DataLeakageCard() {
             : '评估可信，验证分数接近真实上线表现'}
         </span>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：考前偷看试卷</strong>
-        <p>
-          如果平时练习就提前看到了考试原题，模拟考分数会很高，但真正统考未必；数据泄露就像让测试题偷偷参与平时训练。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>{isLeak ? '错误做法：划分前对全量数据 fit 预处理器' : '正确做法：划分后只在训练集 fit，再 transform 验证/测试集'}</span>
         <span>同一模型：泄露评估 {isLeak ? '0.98' : '0.86'} 对比真实泛化</span>
@@ -370,6 +370,12 @@ function FeatureCrossingCard() {
   const midY = scaleY(0.5);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：体感温度</strong>
+        <p>
+          只看温度和只看湿度都不够：同样 30°C，干燥时舒服，潮湿时闷热。把“温度 × 湿度”交叉成新特征，模型才能学出这种联合效果。
+        </p>
+      </div>
       <p>
         特征交叉（Feature Crossing）把两个或多个原始特征组合成新特征，例如 面积 = 长 × 宽、BMI = 体重 / 身高²、体感温度 = 温度 × 湿度。很多规律只在特征同时取某组合时才出现（如 XOR），单独看每个特征线性模型无法分开，加入交互项后就能表达。
       </p>
@@ -551,12 +557,6 @@ function FeatureCrossingCard() {
           </p>
         </div>
       )}
-      <div className="basics-example">
-        <strong>生活例子：体感温度</strong>
-        <p>
-          只看温度和只看湿度都不够：同样 30°C，干燥时舒服，潮湿时闷热。把“温度 × 湿度”交叉成新特征，模型才能学出这种联合效果。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>样本表：[x₁, x₂] → y</span>
         <span>{withInteraction ? '特征向量扩展为 [x₁, x₂, x₁·x₂]' : '只有两个原始特征 [x₁, x₂]'}</span>
@@ -639,6 +639,12 @@ function DataAugmentationCard() {
   );
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：同一道题换数字问法</strong>
+        <p>
+          学会“3 个苹果加 2 个苹果”后，再做“5 支铅笔拿走 2 支”就是数据增强：核心规律不变，表面形式变化，能防止死记某一堆数字。
+        </p>
+      </div>
       <p>
         数据增强（Data Augmentation）通过对现有训练样本做保持语义的变换来生成更多样本：图像可以翻转、裁剪、旋转、加噪，文本可以同义替换或回译。它不增加新标注，却能扩大数据多样性、减少死记训练样本。验证集和测试集不能做随机增强，否则评估会偏离真实分布。
       </p>
@@ -672,12 +678,6 @@ function DataAugmentationCard() {
         {renderGrid(base, '原始样本')}
         <span className="pooling-arrow">→ 增强 →</span>
         {renderGrid(augmented, '增强后样本')}
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：同一道题换数字问法</strong>
-        <p>
-          学会“3 个苹果加 2 个苹果”后，再做“5 支铅笔拿走 2 支”就是数据增强：核心规律不变，表面形式变化，能防止死记某一堆数字。
-        </p>
       </div>
       <div className="basics-readout">
         <span>启用增强：{[useFlip && '翻转', useShift && '平移', useNoise && '加噪'].filter(Boolean).join('、') || '无'}</span>
@@ -714,6 +714,12 @@ function FeatureSelectionCard() {
   };
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：做菜选食材</strong>
+        <p>
+          做一道菜不是把所有食材都放进锅里越好；选对主料（强相关特征）能让味道更好，乱加奇怪配料（噪声特征）反而破坏效果。
+        </p>
+      </div>
       <p>
         特征选择（Feature Selection）是从候选特征中保留真正有预测价值的列、去掉无关噪声和冗余列。无关特征会增加噪声和计算量，还可能让模型死记偶然规律。常用过滤法（相关性/方差）、包裹法（逐步选择）和嵌入法（L1 惩罚、模型重要性）。重要：特征选择只能使用训练部分的数据，不能提前用测试数据。
       </p>
@@ -739,12 +745,6 @@ function FeatureSelectionCard() {
             <span className="fs-pct">{feature.importance.toFixed(2)}</span>
           </button>
         ))}
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：做菜选食材</strong>
-        <p>
-          做一道菜不是把所有食材都放进锅里越好；选对主料（强相关特征）能让味道更好，乱加奇怪配料（噪声特征）反而破坏效果。
-        </p>
       </div>
       <div className="basics-readout">
         <span>已选择 {selectedCount} / {features.length} 个特征</span>
@@ -804,6 +804,12 @@ function SampleFeatureCard() {
   const activeKey = featureKeys[columnIndex];
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：预测房子是否好卖</strong>
+        <p>
+          每套房子是一行样本：面积、房间数、楼层是特征；是否快速卖出（1/0）是标签。我们想让模型根据前 3 列预测最后一列。
+        </p>
+      </div>
       <p>
         机器学习的数据通常是一张表：每一行是一个样本（Sample），每一列是一个特征（Feature），需要预测的目标列叫标签（Label，记作 y）。模型接收的特征组成矩阵 X，形状是“样本数 × 特征数”。
       </p>
@@ -867,12 +873,6 @@ function SampleFeatureCard() {
           </tbody>
         </table>
       </figure>
-      <div className="basics-example">
-        <strong>生活例子：预测房子是否好卖</strong>
-        <p>
-          每套房子是一行样本：面积、房间数、楼层是特征；是否快速卖出（1/0）是标签。我们想让模型根据前 3 列预测最后一列。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>
           选中样本 s{rowIndex + 1} 的特征向量 x = [
@@ -892,6 +892,12 @@ function OneHotCard() {
   const [selected, setSelected] = useState(0);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：给颜色贴编号牌</strong>
+        <p>
+          红、绿、蓝没有大小顺序，用 [1,0,0]、[0,1,0]、[0,0,1] 三个坐标牌表示，避免模型误以为蓝色比绿色“更大”。
+        </p>
+      </div>
       <p>
         很多模型只能接收数字。类别特征不能直接用 0、1、2 表示——这会让模型以为“蓝 &gt; 绿 &gt; 红”且距离相等。独热编码（One-Hot Encoding）为每个类别分配一个位置：选中的类别对应 1，其余全为 0。
       </p>
@@ -976,6 +982,12 @@ function DataCleaningCard() {
   }, [mode]);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：整理体检表</strong>
+        <p>
+          体检表里有人年龄漏填、有人身高写成 300cm：先把缺失值补上，把明显异常值修正或截断，再开始分析。
+        </p>
+      </div>
       <p>
         真实数据常有缺失值（空值、?、NaN）和异常值（录入错误或极端个例）。缺失值可以删除行或按列用均值/中位数填补；异常值可用检测算法发现后修正或截断（缩尾）。先清洗再建模，比直接换更复杂模型更有效。
       </p>

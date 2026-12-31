@@ -50,15 +50,15 @@ function RegularizationCard() {
   const maxWeight = Math.max(...baseWeights);
   return (
     <article className="basics-card">
-      <p>
-        模型太复杂时会把训练数据里的噪声也记住。正则化（Regularization）在损失里加上对权重的惩罚：L2 让所有权重平滑收缩但很少变成 0；L1 会把不重要的权重直接压成 0，产生稀疏（Sparsity）特征选择。惩罚强度由 λ 控制，也叫正则化系数（Regularization Strength）。
-      </p>
       <div className="basics-example">
         <strong>生活例子：复习考试</strong>
         <p>
           只背题库会把偶然出现的数字也背下来（过拟合）。L2 像把知识整体压缩、保留趋势；L1 像直接删掉没用的知识点，只留下真正重要的考点，因此会产生稀疏权重。
         </p>
       </div>
+      <p>
+        模型太复杂时会把训练数据里的噪声也记住。正则化（Regularization）在损失里加上对权重的惩罚：L2 让所有权重平滑收缩但很少变成 0；L1 会把不重要的权重直接压成 0，产生稀疏（Sparsity）特征选择。惩罚强度由 λ 控制，也叫正则化系数（Regularization Strength）。
+      </p>
       <code className="formula">L = 原损失 + λ·Σw² (L2) · L = 原损失 + λ·Σ|w| (L1)</code>
       <figure className="basics-figure">
         <svg viewBox="0 0 300 150" role="img" aria-label="L1 菱形约束产生稀疏解，L2 圆形约束平滑收缩">
@@ -152,15 +152,15 @@ function OverfittingCard() {
         : '过拟合 Overfitting';
   return (
     <article className="basics-card">
-      <p>
-        训练集（Training Set）用来拟合参数，验证集（Validation Set）用来选择复杂度：模型太简单时训练和验证损失都高，是欠拟合（Underfitting）；太复杂时训练损失继续下降但验证损失开始上升，模型在记忆噪声，是过拟合（Overfitting）。测试集（Test Set）只在最后评估一次。
-      </p>
       <div className="basics-example">
         <strong>生活例子：做题与模拟考</strong>
         <p>
           把练习册答案死记硬背，练习（训练集）全对，但换一套新题（验证集）就不会；模拟考用来调整复习深度，高考（测试集）只在最后考一次。
         </p>
       </div>
+      <p>
+        训练集（Training Set）用来拟合参数，验证集（Validation Set）用来选择复杂度：模型太简单时训练和验证损失都高，是欠拟合（Underfitting）；太复杂时训练损失继续下降但验证损失开始上升，模型在记忆噪声，是过拟合（Overfitting）。测试集（Test Set）只在最后评估一次。
+      </p>
       <figure className="basics-figure">
         <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="随模型复杂度变化的训练与验证损失曲线">
           <line x1={plotLeft} y1={plotBottom} x2={plotRight} y2={plotBottom} stroke="var(--border)" />
@@ -222,15 +222,15 @@ function MetricsCard() {
   const f1 = precision + recall > 0 ? (2 * precision * recall) / (precision + recall) : 0;
   return (
     <article className="basics-card">
-      <p>
-        分类阈值（Threshold）决定把哪些样本判为正类：调高阈值更保守，精确率（Precision）可能上升但召回率（Recall）下降；调低阈值则相反。两类数量差很多时，准确率会被多数类带偏，所以还要结合精确率、召回率和 F1 一起看。
-      </p>
       <div className="basics-example">
         <strong>生活例子：疾病筛查</strong>
         <p>
           提高召回率高就是“宁可多查也别漏掉病人”，代价是误报增多；提高精确率高就是“查出来的人里真有病的比例高”，但可能漏掉一些患者。阈值就是这个平衡旋钮。
         </p>
       </div>
+      <p>
+        分类阈值（Threshold）决定把哪些样本判为正类：调高阈值更保守，精确率（Precision）可能上升但召回率（Recall）下降；调低阈值则相反。两类数量差很多时，准确率会被多数类带偏，所以还要结合精确率、召回率和 F1 一起看。
+      </p>
       <code className="formula">Precision = TP/(TP+FP) · Recall = TP/(TP+FN) · F1 = 2PR/(P+R)</code>
       <figure className="basics-figure">
         <svg viewBox="0 0 300 76" role="img" aria-label="样本分数分布与分类阈值">
@@ -348,6 +348,12 @@ function DataSplitCard() {
   const blocks = Array.from({ length: 10 }, (_, index) => index);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：模拟考与高考</strong>
+        <p>
+          练习题用来学习（训练集），模拟考/月考用来调整复习策略和估分（验证集），真正的高考只考一次（测试集）。如果提前偷看高考题，成绩就不再代表真实水平。
+        </p>
+      </div>
       <p>
         模型在训练集上拟合参数，在验证集（Validation Set）上选模型设置和停止时机，最后只在测试集（Test Set）上评估一次。三部分数据各司其职，谁也不能代替谁。
       </p>
@@ -376,12 +382,6 @@ function DataSplitCard() {
             测试集 10%
           </span>
         </div>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：模拟考与高考</strong>
-        <p>
-          练习题用来学习（训练集），模拟考/月考用来调整复习策略和估分（验证集），真正的高考只考一次（测试集）。如果提前偷看高考题，成绩就不再代表真实水平。
-        </p>
       </div>
     </article>
   );
@@ -418,6 +418,12 @@ function RegressionMetricsCard() {
     .join(' ');
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：预测房价</strong>
+        <p>
+          预测房价误差 10 万和误差 100 万，在 MSE 里惩罚相差 100 倍；MAE 更关心典型误差；R² 回答“比永远猜平均房价好多少”，跨数据集比较更方便。
+        </p>
+      </div>
       <p>
         回归指标衡量预测值与真实值差多少：MAE 是平均绝对误差，对大误差不敏感；MSE 把误差平方所以重罚大误差；RMSE 开根号后回到原单位；R² 表示模型比“直接猜平均值”好多少，1 是完美，0 相当于猜均值。
       </p>
@@ -456,12 +462,6 @@ function RegressionMetricsCard() {
             onChange={(event) => setOffset(Number(event.target.value))}
           />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：预测房价</strong>
-        <p>
-          预测房价误差 10 万和误差 100 万，在 MSE 里惩罚相差 100 倍；MAE 更关心典型误差；R² 回答“比永远猜平均房价好多少”，跨数据集比较更方便。
-        </p>
       </div>
       <div className="basics-readout">
         <span>MAE {mae.toFixed(2)}</span>
@@ -522,6 +522,12 @@ function RocAucCard() {
   const sy = (value: number): number => plotBottom - value * (plotBottom - plotTop);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：垃圾邮件拦截排序</strong>
+        <p>
+          模型给每封邮件打“垃圾概率”分数，不管最终阈值定在哪，只要垃圾邮件分数普遍高于正常邮件，AUC 就高；阈值只决定这封邮件现在进收件箱还是垃圾箱。
+        </p>
+      </div>
       <p>
         ROC 曲线把所有可能的阈值都试一遍：横轴是假阳性率 FPR（负样本中误报比例），纵轴是真阳性率 TPR（正样本中命中比例）。对角线相当于随机猜，曲线越往左上凸说明排序能力越强；AUC 是曲线下面积，1 是完美，0.5 是随机。
       </p>
@@ -560,12 +566,6 @@ function RocAucCard() {
             onChange={(event) => setThreshold(Number(event.target.value))}
           />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：垃圾邮件拦截排序</strong>
-        <p>
-          模型给每封邮件打“垃圾概率”分数，不管最终阈值定在哪，只要垃圾邮件分数普遍高于正常邮件，AUC 就高；阈值只决定这封邮件现在进收件箱还是垃圾箱。
-        </p>
       </div>
       <div className="basics-readout">
         <span>当前阈值 TPR {current.tpr.toFixed(2)} / FPR {current.fpr.toFixed(2)}</span>
@@ -609,6 +609,12 @@ function BiasVarianceCard() {
   ];
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：背题 vs 只记公式</strong>
+        <p>
+          只记公式的学生（太简单）做什么题都按固定套路，偏差大；把练习册每道题答案都背下来（太复杂）换个数字就不会，方差大；理解方法并适度练习，总误差最小。
+        </p>
+      </div>
       <p>
         泛化误差可以拆成三部分：偏差（Bias，模型假设太简单导致的系统性偏差）、方差（Variance，对训练数据扰动太敏感）和不可约噪声。模型越复杂偏差下降但方差上升，总误差呈 U 形，最佳复杂度在中间。
       </p>
@@ -655,12 +661,6 @@ function BiasVarianceCard() {
           />
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：背题 vs 只记公式</strong>
-        <p>
-          只记公式的学生（太简单）做什么题都按固定套路，偏差大；把练习册每道题答案都背下来（太复杂）换个数字就不会，方差大；理解方法并适度练习，总误差最小。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>总误差 = {total(complexity).toFixed(3)}</span>
         <span>{complexity < 25 ? '欠拟合（高偏差）' : complexity > 65 ? '过拟合（高方差）' : '复杂度较平衡'}</span>
@@ -695,6 +695,12 @@ function EnsembleCard() {
   const sx = (value: number): number => 30 + ((value - 3.5) / 3) * 250;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：请多个医生会诊</strong>
+        <p>
+          一个医生的判断可能受个人偏好影响（方差大）；请 5 个独立医生投票，偶然偏差会互相抵消。若前一个医生漏看了细节，后一个医生专门补查他的遗漏，就是 Boosting 的思路。
+        </p>
+      </div>
       <p>
         集成学习（Ensemble Learning）组合多个模型的预测：Bagging 让多个模型并行独立训练再投票/平均，主要降低方差；Boosting 让模型串行训练，每一步拟合前面模型的残差，主要降低偏差。随机森林是 Bagging，AdaBoost 与梯度提升树是 Boosting。
       </p>
@@ -743,12 +749,6 @@ function EnsembleCard() {
           <small>降低偏差 Bias ↓</small>
         </div>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：请多个医生会诊</strong>
-        <p>
-          一个医生的判断可能受个人偏好影响（方差大）；请 5 个独立医生投票，偶然偏差会互相抵消。若前一个医生漏看了细节，后一个医生专门补查他的遗漏，就是 Boosting 的思路。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>单模型误差 = {singleError.toFixed(2)}</span>
         <span>集成误差 = {ensembleError.toFixed(2)}</span>
@@ -791,6 +791,12 @@ function DropoutCard() {
   const outputY = (index: number): number => 50 + index * 40;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：团队不能只依赖一个明星</strong>
+        <p>
+          如果一个项目每次都靠同一个人完成，他一旦请假项目就停摆；Dropout 像每次随机让几个成员休息，逼着每个人都能顶上，团队整体更稳健。
+        </p>
+      </div>
       <p>
         Dropout 正则化在每次训练前向时随机让一部分神经元“失活”（输出置 0），迫使网络不能过度依赖某些特定神经元。每次迭代相当于训练一个不同的子网络，最终推理时使用完整网络，像把许多子网络集成起来，能有效缓解过拟合。
       </p>
@@ -857,12 +863,6 @@ function DropoutCard() {
           重新随机失活
         </button>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：团队不能只依赖一个明星</strong>
-        <p>
-          如果一个项目每次都靠同一个人完成，他一旦请假项目就停摆；Dropout 像每次随机让几个成员休息，逼着每个人都能顶上，团队整体更稳健。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>隐藏层激活 {active.filter(Boolean).length} / {hiddenCount}</span>
         <span>随机种子 Seed = {seed}</span>
@@ -893,6 +893,12 @@ function ClassImbalanceCard() {
   ];
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：疾病筛查</strong>
+        <p>
+          1000 人里只有 10 个病人，全判健康也有 99% 准确率，却漏掉了所有病人；这时要看召回率，不能只看准确率。
+        </p>
+      </div>
       <p>
         类别不平衡（Class Imbalance）指正负样本数量差距悬殊。此时准确率会被多数类主导：100 个样本中 95 个负类、5 个正类，全部猜负也有 95% 准确率，却一个正样本都没找到，召回率为 0。应结合精确率、召回率、F1 等指标评估，并通过重采样、类别权重或调整阈值应对。
       </p>
@@ -975,6 +981,12 @@ function CalibrationCard() {
         : '温度 > 1：预测概率过度保守（偏向 0.5）';
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：天气预报</strong>
+        <p>
+          预报“今天下雨概率 70%”，如果历史上这类预报中确实大约 7 成下了雨，说明预报校准良好；如果每次报 70% 却只有 3 成下雨，就是过度自信，需要校准。
+        </p>
+      </div>
       <p>
         概率校准（Calibration）衡量模型输出的概率是否等于真实发生频率：模型说“70% 正类”，那批样本中应约有 70% 真正为正。可靠性图横轴是预测概率、纵轴是实际频率，越贴近对角线越校准。温度缩放等校准方法能修正过度自信的概率。
       </p>
@@ -1017,12 +1029,6 @@ function CalibrationCard() {
           <span>温度 T = {temperature.toFixed(1)}</span>
           <input type="range" min="0.5" max="2" step="0.1" value={temperature} onChange={(event) => setTemperature(Number(event.target.value))} />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：天气预报</strong>
-        <p>
-          预报“今天下雨概率 70%”，如果历史上这类预报中确实大约 7 成下了雨，说明预报校准良好；如果每次报 70% 却只有 3 成下雨，就是过度自信，需要校准。
-        </p>
       </div>
       <div className="basics-readout">
         <span>温度 T = {temperature.toFixed(2)}</span>
@@ -1070,6 +1076,12 @@ function PrCurveCard() {
     .join(' ');
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：癌症筛查</strong>
+        <p>
+          医学筛查漏诊代价很高，医生会调低阈值提高召回率（尽量不漏掉病人），同时接受精确率下降（更多误报需复检）；PR 曲线把这种权衡一目了然地画出来。
+        </p>
+      </div>
       <p>
         PR 曲线（Precision-Recall Curve）以召回率为横轴、精确率为纵轴，逐个阈值计算并连线。曲线下方的面积叫平均精度 AP（或 PR-AUC）。在正类极少的不平衡数据中，ROC 可能看起来不错，但 PR 曲线直接反映少数正类的精确率与召回率，更敏感。
       </p>
@@ -1110,12 +1122,6 @@ function PrCurveCard() {
           <span>分类阈值 = {threshold.toFixed(2)}</span>
           <input type="range" min="0.2" max="0.95" step="0.05" value={threshold} onChange={(event) => setThreshold(Number(event.target.value))} />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：癌症筛查</strong>
-        <p>
-          医学筛查漏诊代价很高，医生会调低阈值提高召回率（尽量不漏掉病人），同时接受精确率下降（更多误报需复检）；PR 曲线把这种权衡一目了然地画出来。
-        </p>
       </div>
       <div className="basics-readout">
         <span>正类 5 个，负类 95 个（正类比例 5%）</span>
@@ -1187,6 +1193,12 @@ function EarlyStoppingCard() {
         : `超过 patience=${patience}，应触发早停并回滚到第 ${bestEpoch} 轮`;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：复习刷题不要刷过头</strong>
+        <p>
+          刷模拟题时前几套越练越熟，但刷到后面开始死记这套题，正式考试反而掉分。早停就是发现“模拟考成绩不再提高”时立刻停下，使用之前最好的状态。
+        </p>
+      </div>
       <p>
         早停（Early Stopping）是一种简单有效的正则化方法：训练过程中持续监控验证集损失，当验证损失连续若干轮（patience）不再下降时停止训练，并恢复验证损失最低那一轮的模型权重。训练损失仍在下降但验证损失开始上升，说明模型开始过拟合。
       </p>
@@ -1252,12 +1264,6 @@ function EarlyStoppingCard() {
           <input type="range" min="1" max="20" step="1" value={epoch} onChange={(event) => setEpoch(Number(event.target.value))} />
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：复习刷题不要刷过头</strong>
-        <p>
-          刷模拟题时前几套越练越熟，但刷到后面开始死记这套题，正式考试反而掉分。早停就是发现“模拟考成绩不再提高”时立刻停下，使用之前最好的状态。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>当前 epoch = {epoch}</span>
         <span>训练损失 = {currentTrain.toFixed(3)}</span>
@@ -1286,6 +1292,12 @@ function CrossValidationCard() {
   const mean = scores.reduce((sum, value) => sum + value, 0) / scores.length;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：多场考试取平均</strong>
+        <p>
+          只看一次模拟考容易高估或低估水平；把题库分成 5 份轮流出题，取 5 次平均分，更能反映真实能力。
+        </p>
+      </div>
       <p>
         K 折交叉验证（K-Fold Cross-Validation）把训练数据平均分成 K 份，每次取其中 1 份当验证集、其余 K-1 份当训练集，轮流进行 K 次并记录验证成绩，最后取平均值。这样能减少单次划分的偶然性，评估模型更稳定。
       </p>
@@ -1327,12 +1339,6 @@ function CrossValidationCard() {
           </button>
         ))}
       </div>
-      <div className="basics-example">
-        <strong>生活例子：多场考试取平均</strong>
-        <p>
-          只看一次模拟考容易高估或低估水平；把题库分成 5 份轮流出题，取 5 次平均分，更能反映真实能力。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>高亮的是验证折（其余 {foldCount - 1} 份用于训练）</span>
         <span>
@@ -1357,6 +1363,12 @@ function HyperparameterCard() {
   const selectedScore = scoreAt(selected.lr, selected.depth);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：烤箱调温度和时间</strong>
+        <p>
+          食谱参数要自己试：温度太低烤不熟、太高会焦，时间同理。超参数搜索就是用验证集当“试吃”，找到最合适的组合，测试集是最后给客人上的正式一餐。
+        </p>
+      </div>
       <p>
         超参数（Hyperparameter）是训练开始前人为设定的参数，例如学习率、决策树最大深度、随机森林树的数量。它们不会被梯度下降自动学习，而是通过在验证集上比较不同组合来选择（如网格搜索 Grid Search）。
       </p>
@@ -1400,12 +1412,6 @@ function HyperparameterCard() {
             })}
           </div>
         ))}
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：烤箱调温度和时间</strong>
-        <p>
-          食谱参数要自己试：温度太低烤不熟、太高会焦，时间同理。超参数搜索就是用验证集当“试吃”，找到最合适的组合，测试集是最后给客人上的正式一餐。
-        </p>
       </div>
       <div className="basics-readout">
         <span>

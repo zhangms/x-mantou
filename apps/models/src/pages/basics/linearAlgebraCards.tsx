@@ -30,6 +30,46 @@ function MatrixMeaningCard() {
   const totals = [7, 5, 5, 7, 7, 10];
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：三家门店同时备料</strong>
+        <p>
+          每家门店卖出三种套餐的数量排成 3×3 矩阵 A，每种套餐所需的两种原料（面粉、牛奶）排成 3×2 矩阵 B。A×B 一次算出每家门店的面粉和牛奶总需求量，结果矩阵 C 的每个格子都是“某门店某套餐销量 × 某套餐某原料用量”的累加。
+        </p>
+        <div className="matrix-equation" role="img" aria-label="三家门店套餐销量矩阵乘以套餐原料矩阵得到各门店原料总需求">
+          <div className="matrix-bracket">
+            <div className="matrix-grid matrix-grid-3">
+              {sales.map((value, index) => (
+                <span className="matrix-cell" key={`sales-${index}`}>
+                  {value}
+                </span>
+              ))}
+            </div>
+          </div>
+          <span className="matrix-op">×</span>
+          <div className="matrix-bracket">
+            <div className="matrix-grid">
+              {recipes.map((value, index) => (
+                <span className="matrix-cell" key={`recipe-${index}`}>
+                  {value}
+                </span>
+              ))}
+            </div>
+          </div>
+          <span className="matrix-op">=</span>
+          <div className="matrix-bracket">
+            <div className="matrix-grid">
+              {totals.map((value, index) => (
+                <span className="matrix-cell matrix-cell-result" key={`total-${index}`}>
+                  {value}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+        <code className="formula">
+          行 1 × 列 1：2×3 + 1×1 + 0×2 = 7（门店 1 的面粉）；行 1 × 列 2：2×2 + 1×1 + 0×4 = 5（门店 1 的牛奶）
+        </code>
+      </div>
       <p>
         矩阵乘法有两个核心意义：第一，它是“批量加权求和”——结果矩阵的每个元素等于左矩阵的一行与右矩阵的一列逐项相乘再相加；第二，它是“变换的复合”——先做左边的线性变换，再做右边的线性变换，整体效果可以用一个矩阵表示。形状规则 (m×k)·(k×n)=(m×n) 保证两边的“内维”对齐。
       </p>
@@ -82,46 +122,6 @@ function MatrixMeaningCard() {
         </svg>
       </figure>
       <div className="basics-example">
-        <strong>生活例子：三家门店同时备料</strong>
-        <p>
-          每家门店卖出三种套餐的数量排成 3×3 矩阵 A，每种套餐所需的两种原料（面粉、牛奶）排成 3×2 矩阵 B。A×B 一次算出每家门店的面粉和牛奶总需求量，结果矩阵 C 的每个格子都是“某门店某套餐销量 × 某套餐某原料用量”的累加。
-        </p>
-        <div className="matrix-equation" role="img" aria-label="三家门店套餐销量矩阵乘以套餐原料矩阵得到各门店原料总需求">
-          <div className="matrix-bracket">
-            <div className="matrix-grid matrix-grid-3">
-              {sales.map((value, index) => (
-                <span className="matrix-cell" key={`sales-${index}`}>
-                  {value}
-                </span>
-              ))}
-            </div>
-          </div>
-          <span className="matrix-op">×</span>
-          <div className="matrix-bracket">
-            <div className="matrix-grid">
-              {recipes.map((value, index) => (
-                <span className="matrix-cell" key={`recipe-${index}`}>
-                  {value}
-                </span>
-              ))}
-            </div>
-          </div>
-          <span className="matrix-op">=</span>
-          <div className="matrix-bracket">
-            <div className="matrix-grid">
-              {totals.map((value, index) => (
-                <span className="matrix-cell matrix-cell-result" key={`total-${index}`}>
-                  {value}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-        <code className="formula">
-          行 1 × 列 1：2×3 + 1×1 + 0×2 = 7（门店 1 的面粉）；行 1 × 列 2：2×2 + 1×1 + 0×4 = 5（门店 1 的牛奶）
-        </code>
-      </div>
-      <div className="basics-example">
         <strong>另一个例子：神经网络的一层</strong>
         <p>
           一批 32 个样本、每个样本 4 个特征，排成 32×4 的输入矩阵 X；权重矩阵 W 是 4×3，那么 X×W 得到 32×3 的输出矩阵，一次算完整批样本对所有 3 个输出神经元的加权求和。
@@ -170,15 +170,15 @@ function MatrixCard() {
   );
   return (
     <article className="basics-card">
-      <p>
-        把矩阵看成一张“变换指令表”：矩阵乘以向量时，每一行都与向量做加权求和。二阶矩阵会把平面上的点、向量和网格整体拉伸、旋转或剪切；神经网络中的一层，本质就是这样的矩阵乘法（Matrix Multiplication）加偏置（Bias）。
-      </p>
       <div className="basics-example">
         <strong>生活例子：手机修图</strong>
         <p>
           把照片横向拉宽 2 倍、纵向压扁一半，可以用矩阵 [[2, 0], [0, 0.5]] 表示；旋转、倾斜也各有矩阵。先旋转再拉伸，整体效果就是两个矩阵相乘。
         </p>
       </div>
+      <p>
+        把矩阵看成一张“变换指令表”：矩阵乘以向量时，每一行都与向量做加权求和。二阶矩阵会把平面上的点、向量和网格整体拉伸、旋转或剪切；神经网络中的一层，本质就是这样的矩阵乘法（Matrix Multiplication）加偏置（Bias）。
+      </p>
       <code className="formula">
         x′ = a·x + b·y · y′ = c·x + d·y · det(M) = ad - bc
       </code>
@@ -296,15 +296,15 @@ function DotCard() {
   const toY = (y: number): number => centerY - y * scale;
   return (
     <article className="basics-card">
-      <p>
-        两个向量逐项相乘再相加，得到的就是点积（Dot Product）。几何上它等于模长乘积乘以夹角余弦：方向越一致点积越大，正交时为零，反向时为负。注意力机制（Attention）里的 Q·K 打分就是点积。
-      </p>
       <div className="basics-example">
         <strong>生活例子：电影口味相似度</strong>
         <p>
           小明给三部电影打分 [5, 3, 1]，小红打 [4, 4, 0]。点积 = 5×4 + 3×4 + 1×0 = 32，数值很大，说明两人的口味方向很一致；如果一人喜欢、一人讨厌，点积就会变小甚至为负。
         </p>
       </div>
+      <p>
+        两个向量逐项相乘再相加，得到的就是点积（Dot Product）。几何上它等于模长乘积乘以夹角余弦：方向越一致点积越大，正交时为零，反向时为负。注意力机制（Attention）里的 Q·K 打分就是点积。
+      </p>
       <code className="formula">a·b = a₁b₁ + a₂b₂ = |a||b|cosθ</code>
       <figure className="basics-figure">
         <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label="两个向量与夹角">
@@ -383,15 +383,15 @@ function EigenCard() {
   }).join(' ');
   return (
     <article className="basics-card">
-      <p>
-        矩阵作用在大多数向量上会同时改变方向和长度，但存在一些特殊方向只被拉伸、不被旋转，这些方向就是特征向量（Eigenvector），拉伸倍数就是特征值（Eigenvalue）。把矩阵分解成“旋转 → 各方向缩放 → 再旋转”，是 PCA、谱聚类等算法的核心。
-      </p>
       <div className="basics-example">
         <strong>生活例子：拉伸橡皮膜</strong>
         <p>
           把一块画了箭头的橡皮膜向两边拉，大多数箭头会歪掉，但有几个特殊方向只被拉长、方向不变，这些方向就是特征向量。反复作用同一个矩阵时，最终增长最快的往往是最大特征值对应的方向，PCA 正是找数据变化最大的方向。
         </p>
       </div>
+      <p>
+        矩阵作用在大多数向量上会同时改变方向和长度，但存在一些特殊方向只被拉伸、不被旋转，这些方向就是特征向量（Eigenvector），拉伸倍数就是特征值（Eigenvalue）。把矩阵分解成“旋转 → 各方向缩放 → 再旋转”，是 PCA、谱聚类等算法的核心。
+      </p>
       <code className="formula">M = Q · Λ · Qᵀ · Mv = λv</code>
       <figure className="basics-figure">
         <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label="特征值对单位圆的拉伸与特征向量方向">
@@ -462,15 +462,15 @@ function NormalizationCard() {
     30 + ((value - lo) / (hi - lo)) * (width - 50);
   return (
     <article className="basics-card">
-      <p>
-        如果某个特征（Feature）取值是 0~10000，另一个是 0~1，数值大的特征会主导计算结果，距离类算法也会偏科。标准化（Standardization）把数据中心化（Centering）并缩放到相近范围，不改变分布形状，只改变坐标尺度。
-      </p>
       <div className="basics-example">
         <strong>生活例子：比较体检指标</strong>
         <p>
           房产数据里“面积 90 平方米”和“房龄 5 年”数值差很多，直接算距离会被面积主导。把每个特征都变成均值 0、标准差 1 后，两者才站在同一把尺子上比较。
         </p>
       </div>
+      <p>
+        如果某个特征（Feature）取值是 0~10000，另一个是 0~1，数值大的特征会主导计算结果，距离类算法也会偏科。标准化（Standardization）把数据中心化（Centering）并缩放到相近范围，不改变分布形状，只改变坐标尺度。
+      </p>
       <code className="formula">z = (x - μ) / σ · x′ = (x - min) / (max - min)</code>
       <figure className="basics-figure">
         <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="标准化前后的数据分布">
@@ -548,15 +548,15 @@ function DistanceCard() {
   const toY = (value: number): number => centerY - value * scale;
   return (
     <article className="basics-card">
-      <p>
-        两点之间最直观的是欧氏距离（Euclidean Distance，直线距离）；曼哈顿距离（Manhattan Distance）只允许沿坐标轴走，更适合网格路径；余弦相似度（Cosine Similarity）只看两个向量的夹角、忽略长度，常用于文本和词向量比较。
-      </p>
       <div className="basics-example">
         <strong>生活例子：送餐与文章相似度</strong>
         <p>
           在十字路口组成的城市里，无人机走直线看欧氏距离，外卖员沿街道拐弯看曼哈顿距离；两篇文章篇幅完全不同，但都高频出现“篮球、球鞋”，余弦相似度依然很高。
         </p>
       </div>
+      <p>
+        两点之间最直观的是欧氏距离（Euclidean Distance，直线距离）；曼哈顿距离（Manhattan Distance）只允许沿坐标轴走，更适合网格路径；余弦相似度（Cosine Similarity）只看两个向量的夹角、忽略长度，常用于文本和词向量比较。
+      </p>
       <code className="formula">
         d₂ = √Σ(xᵢ-yᵢ)² · d₁ = Σ|xᵢ-yᵢ| · cosθ = a·b / (|a||b|)
       </code>
@@ -611,6 +611,12 @@ function ConditionNumberCard() {
   const centerY = 104;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：在极窄的山谷里找最低点</strong>
+        <p>
+          山谷一个方向很陡、另一个方向很平（条件数大），优化时会在平的方向走得很慢、在陡的方向来回震荡；把各方向尺度调均匀，条件数就会变小。
+        </p>
+      </div>
       <p>
         条件数（Condition Number）衡量矩阵对输入误差的放大倍数，对可逆矩阵等于最大奇异值除以最小奇异值。条件数为 1 时最稳定（如旋转、等比缩放）；条件数很大时矩阵接近奇异，输入有一点扰动，解就会被放大很多，数值求逆会不稳定。
       </p>
@@ -661,12 +667,6 @@ function ConditionNumberCard() {
           <span>最大/最小奇异值比 = {stretch.toFixed(1)}</span>
           <input type="range" min="1" max="10" step="0.5" value={stretch} onChange={(event) => setStretch(Number(event.target.value))} />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：在极窄的山谷里找最低点</strong>
-        <p>
-          山谷一个方向很陡、另一个方向很平（条件数大），优化时会在平的方向走得很慢、在陡的方向来回震荡；把各方向尺度调均匀，条件数就会变小。
-        </p>
       </div>
       <div className="basics-readout">
         <span>σmax = {stretch.toFixed(2)}，σmin = 1.00</span>
@@ -734,6 +734,12 @@ function PositiveDefiniteCard() {
           : '不定';
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：碗与马鞍</strong>
+        <p>
+          位于碗底时不管往哪个方向走都会升高（正定）；位于马鞍中间时，沿一个方向升高、沿另一个方向下降（不定）。
+        </p>
+      </div>
       <p>
         二次型是形如 xᵀAx 的二次函数，几何上决定碗、山谷或马鞍的形状。如果对所有非零向量都有 xᵀAx &gt; 0，矩阵 A 称为正定矩阵；对称矩阵正定等价于它的所有特征值都大于 0。
       </p>
@@ -786,12 +792,6 @@ function PositiveDefiniteCard() {
           <span className="pd-legend pd-legend-negative">负区域（下降）</span>
         </div>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：碗与马鞍</strong>
-        <p>
-          位于碗底时不管往哪个方向走都会升高（正定）；位于马鞍中间时，沿一个方向升高、沿另一个方向下降（不定）。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>
           特征值 λ₁ = {eig1.toFixed(2)}，λ₂ = {eig2.toFixed(2)}
@@ -824,6 +824,12 @@ function BasisCard() {
   const e2y = centerY - cos * 62;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：同一地点换导航坐标</strong>
+        <p>
+          同一个地方，用“正北/正东”表示和用“城市街道方向”表示，坐标不同但位置不变。换基就是换一套描述方向。
+        </p>
+      </div>
       <p>
         基（Basis）是一组线性无关的方向，空间中的每个向量都可以唯一表示成这些基向量的线性组合。换基就是换坐标系：向量本身不动，但坐标会随基的方向改变。特征分解和 PCA 都是寻找一组特殊基，让表示变简单。
       </p>
@@ -860,12 +866,6 @@ function BasisCard() {
           <span className="matrix-cell matrix-cell-result">{cos.toFixed(2)}</span>
         </div>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：同一地点换导航坐标</strong>
-        <p>
-          同一个地方，用“正北/正东”表示和用“城市街道方向”表示，坐标不同但位置不变。换基就是换一套描述方向。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>标准坐标 v = [2.00, 1.00]</span>
         <span>
@@ -901,6 +901,12 @@ function ProjectionCard() {
   const pvy = centerY - py * scale;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：太阳下的影子</strong>
+        <p>
+          太阳光线方向是 a，物体的向量是 b，落在地面上的影子就是 b 在 a 方向上的投影；物体与影子之间的垂直高度就是残差。
+        </p>
+      </div>
       <p>
         投影（Projection）把一个向量 b 投到另一个方向 a 上，得到 a 方向上最接近 b 的向量 p。投影系数 t = (a·b)/(a·a)，残差 b − p 与 a 正交（点积为 0）；这正是最小二乘误差最小的几何含义。
       </p>
@@ -940,12 +946,6 @@ function ProjectionCard() {
           <span>b_y = {by.toFixed(1)}</span>
           <input type="range" min="-4" max="4" step="0.1" value={by} onChange={(event) => setBy(Number(event.target.value))} />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：太阳下的影子</strong>
-        <p>
-          太阳光线方向是 a，物体的向量是 b，落在地面上的影子就是 b 在 a 方向上的投影；物体与影子之间的垂直高度就是残差。
-        </p>
       </div>
       <div className="basics-readout">
         <span>a = [3, 1]，b = [{bx.toFixed(1)}, {by.toFixed(1)}]</span>
@@ -1029,6 +1029,12 @@ function InverseCard() {
   const sumY = centerY - (c + d) * scale;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：变形与还原</strong>
+        <p>
+          把照片横向拉宽 2 倍，像素面积变成 2 倍（det=2）；再用逆变换横向压缩一半，就能恢复原图。若把照片压成一条线（det=0），就再也无法恢复原来的细节。
+        </p>
+      </div>
       <p>
         行列式（Determinant）是矩阵对应线性变换的面积缩放倍数，正负表示是否翻转方向。行列式不为 0 时矩阵可逆，逆矩阵 A⁻¹ 能把变换后的向量还原回原向量；行列式为 0 说明变换把空间压扁，信息丢失，无法求逆。
       </p>
@@ -1089,12 +1095,6 @@ function InverseCard() {
       ) : (
         <span className="basics-complete-note">行列式为 0，逆矩阵不存在</span>
       )}
-      <div className="basics-example">
-        <strong>生活例子：变形与还原</strong>
-        <p>
-          把照片横向拉宽 2 倍，像素面积变成 2 倍（det=2）；再用逆变换横向压缩一半，就能恢复原图。若把照片压成一条线（det=0），就再也无法恢复原来的细节。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>det(A) = {a}×{d} − {b}×{c} = {preset.det}</span>
         <span>{preset.det === 0 ? '不可逆（秩亏）' : '可逆，变换能反向还原'}</span>
@@ -1119,6 +1119,12 @@ function NormCard() {
   const py = centerY - y * scale;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：城市路网距离</strong>
+        <p>
+          L1 像只能沿街道横竖走的路程，L2 像直线穿过广场的距离；L∞ 类似只能一次移动一个坐标时最费力的那段。
+        </p>
+      </div>
       <p>
         范数（Norm）是向量长度的度量。L1 范数是各分量绝对值之和（产生稀疏），L2 范数是欧氏长度（平方和开根号），L∞ 范数取绝对值最大的分量。不同范数对应不同的“单位圆”形状。
       </p>
@@ -1190,12 +1196,6 @@ function NormCard() {
           <input type="range" min="-2.5" max="2.5" step="0.1" value={y} onChange={(event) => setY(Number(event.target.value))} />
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：城市路网距离</strong>
-        <p>
-          L1 像只能沿街道横竖走的路程，L2 像直线穿过广场的距离；L∞ 类似只能一次移动一个坐标时最费力的那段。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>‖x‖₁ = {l1.toFixed(2)}</span>
         <span>‖x‖₂ = {l2.toFixed(2)}</span>
@@ -1249,6 +1249,12 @@ function RankCard() {
   const rowColor = ['var(--c1)', 'var(--c2)'];
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：重复的信息</strong>
+        <p>
+          如果表格里“身高（厘米）”和“身高（米）”高度相关，它们提供的是重复信息；秩描述独立信息的数量，删掉冗余列不会损失信息。
+        </p>
+      </div>
       <p>
         矩阵的秩（Rank）是线性无关的行向量或列向量的最大数量，表示矩阵包含多少维独立信息。秩等于矩阵行数时称为满秩，方阵才可逆；秩亏时方程没有唯一解，需要换用其他解法或删掉冗余列。
       </p>
@@ -1306,12 +1312,6 @@ function RankCard() {
           </text>
         </svg>
       </figure>
-      <div className="basics-example">
-        <strong>生活例子：重复的信息</strong>
-        <p>
-          如果表格里“身高（厘米）”和“身高（米）”高度相关，它们提供的是重复信息；秩描述独立信息的数量，删掉冗余列不会损失信息。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>rank(A) = {preset.rank}</span>
         <span>det(A) = {preset.determinant}</span>
@@ -1344,6 +1344,12 @@ function KernelCard() {
   }).join(' ');
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：给数据加一个“高度”维度</strong>
+        <p>
+          一维线上红色点分居两端、蓝色点在中间，没法用一刀切分开；把每个点的高度设为 x² 后，蓝点落在低处、红点落在高处，横着切一刀就分开了。
+        </p>
+      </div>
       <p>
         线性模型只能画直线，但很多数据在一维里被两类点夹在中间、无法用一条直线分开。核技巧（Kernel Trick）把这些点映射到更高维的特征空间，在新空间里一个平面就能分开；RBF 核用距离的指数衰减来度量两点相似度，不需要真的算出高维坐标。
       </p>
@@ -1398,12 +1404,6 @@ function KernelCard() {
           />
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：给数据加一个“高度”维度</strong>
-        <p>
-          一维线上红色点分居两端、蓝色点在中间，没法用一刀切分开；把每个点的高度设为 x² 后，蓝点落在低处、红点落在高处，横着切一刀就分开了。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>γ 越大相似度衰减越快，模型只关注很近的点</span>
       </div>
@@ -1444,6 +1444,12 @@ function EmbeddingCard() {
   const scale = 55;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：给每个词一张“坐标名片”</strong>
+        <p>
+          独热编码像每个词拿着一张只有自己座位号的票，词与词之间完全没有相似度；词嵌入像地图上的坐标，“猫”“狗”挨得近，“鸟”“鱼”挨得近，模型可以直接计算距离与方向。
+        </p>
+      </div>
       <p>
         神经网络不能直接输入文字，必须先编码成数字。独热编码（One-Hot Encoding）用一个长度等于词表大小的稀疏向量表示词，不同词之间完全正交、看不出相似度；词嵌入（Embedding）则把每个词学成一个低维稠密向量，语义相近的词在空间中靠得更近。
       </p>
@@ -1520,12 +1526,6 @@ function EmbeddingCard() {
           </select>
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：给每个词一张“坐标名片”</strong>
-        <p>
-          独热编码像每个词拿着一张只有自己座位号的票，词与词之间完全没有相似度；词嵌入像地图上的坐标，“猫”“狗”挨得近，“鸟”“鱼”挨得近，模型可以直接计算距离与方向。
-        </p>
-      </div>
       <div className="basics-readout">
         {words.map((word, index) => (
           <span key={word}>
@@ -1580,6 +1580,12 @@ function LeastSquaresCard() {
     plotBottom - (value / 9) * (plotBottom - plotTop);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：用直线预测房价</strong>
+        <p>
+          数据点不会刚好落在一条直线上，最小二乘选择让所有竖直误差平方和最小的直线；如果两个特征完全线性相关（秩不足），就存在无数条同样的最优线，必须加惩罚项或删掉冗余特征。
+        </p>
+      </div>
       <p>
         当方程个数多于未知数、没有精确解时，最小二乘（Least Squares）找让残差平方和最小的参数。线性回归的解是正规方程 w = (XᵀX)⁻¹Xᵀy；矩阵的秩（Rank）决定 XᵀX 是否可逆，特征共线时它不可逆，就加上一个惩罚项 λI 变成稳定可逆。
       </p>
@@ -1634,12 +1640,6 @@ function LeastSquaresCard() {
         >
           跳到最优解
         </button>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：用直线预测房价</strong>
-        <p>
-          数据点不会刚好落在一条直线上，最小二乘选择让所有竖直误差平方和最小的直线；如果两个特征完全线性相关（秩不足），就存在无数条同样的最优线，必须加惩罚项或删掉冗余特征。
-        </p>
       </div>
       <div className="basics-readout">
         <span>当前 SSE = {currentSse.toFixed(2)}</span>
@@ -1698,6 +1698,12 @@ function SvdCard() {
   );
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：压缩一张表格</strong>
+        <p>
+          如果一张评分表大部分信息只由“用户偏好”和“物品风格”两个方向决定，SVD 能找到这两个主方向；只存最大的两个奇异值就能重建大部分值，丢掉的两个小奇异值只带来一点误差。
+        </p>
+      </div>
       <p>
         奇异值分解（Singular Value Decomposition, SVD）把任意矩阵写成 A = UΣVᵀ，每一项 σᵢuᵢvᵢᵀ 是按重要性排序的秩 1 外积。只保留最大的 r 项得到最佳低秩近似：压缩图片、推荐系统隐因子和 PCA 都依赖它。
       </p>
@@ -1727,12 +1733,6 @@ function SvdCard() {
             onChange={(event) => setRank(Number(event.target.value))}
           />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：压缩一张表格</strong>
-        <p>
-          如果一张评分表大部分信息只由“用户偏好”和“物品风格”两个方向决定，SVD 能找到这两个主方向；只存最大的两个奇异值就能重建大部分值，丢掉的两个小奇异值只带来一点误差。
-        </p>
       </div>
       <div className="basics-readout">
         <span>奇异值 σ = [1.00, 0.60]</span>

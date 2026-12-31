@@ -139,6 +139,12 @@ function SentenceVectorCard() {
   };
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：四位评委打分</strong>
+        <p>
+          四位评委分别给四个维度打分排成 4×4 表格：平均池化像取每位评委打分的平均（保留 4 个维度）；最大池化像记录每个维度的最高分；最后 Token 像只听最后一位评委总结；拼接则是把所有评分表原样排成 16 列，句子一长维度就跟着变长。
+        </p>
+      </div>
       <p>
         分词并经过嵌入/Transformer 后，一句话得到的是一张“Token 数 × 向量维度”的矩阵。要让整句话变成固定维度的一个向量，常见做法是池化：平均池化对每一维求均值、最大池化每维取最大值、最后 Token 或 [CLS] 取指定位置、拼接 Flatten 把所有 Token 首尾相连。标准 Transformer 通常使用池化，而不是直接拼接。
       </p>
@@ -193,12 +199,6 @@ function SentenceVectorCard() {
           </div>
         </div>
       </figure>
-      <div className="basics-example">
-        <strong>生活例子：四位评委打分</strong>
-        <p>
-          四位评委分别给四个维度打分排成 4×4 表格：平均池化像取每位评委打分的平均（保留 4 个维度）；最大池化像记录每个维度的最高分；最后 Token 像只听最后一位评委总结；拼接则是把所有评分表原样排成 16 列，句子一长维度就跟着变长。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>输入矩阵：{tokens.length} 个 Token × 4 维</span>
         <span>当前方法：{methodLabel}</span>
@@ -231,6 +231,12 @@ function AttentionCard() {
   const scale = 55;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：听一句话时抓关键词</strong>
+        <p>
+          “今天北京下暴雨，带伞出门”里，“暴雨”“伞”对理解句意最重要，注意力会给它们更高权重；最终表示是各词含义按权重的混合，而不是只看最后一个词。
+        </p>
+      </div>
       <p>
         注意力（Attention）先给每个候选词打一个相关性分数，经过 Softmax 变成权重，再对所有值向量（Value）做加权求和。权重高的词对当前输出贡献大，就像听人说话时把注意力集中在关键词上。
       </p>
@@ -317,12 +323,6 @@ function AttentionCard() {
           </label>
         ))}
       </div>
-      <div className="basics-example">
-        <strong>生活例子：听一句话时抓关键词</strong>
-        <p>
-          “今天北京下暴雨，带伞出门”里，“暴雨”“伞”对理解句意最重要，注意力会给它们更高权重；最终表示是各词含义按权重的混合，而不是只看最后一个词。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>混合输出 = [{mixedX.toFixed(2)}, {mixedY.toFixed(2)}]</span>
         <span>权重之和 = 1.00</span>
@@ -368,6 +368,12 @@ function PositionalCard() {
   const size = 250;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：排队时记住自己的位置</strong>
+        <p>
+          如果所有人只报“职业”不报座位号，教练分不清队列顺序；位置编码像给每个人别上不同频率闪烁的灯牌，不同位置波形不同，模型就能区分第 1 个词和第 5 个词。
+        </p>
+      </div>
       <p>
         自注意力（Self-Attention）本身不关心顺序：把词序打乱，输出集合不变。位置编码（Positional Encoding）给每个位置生成一组不同的向量，与词嵌入相加，让模型知道“谁在前谁在后”。常用正弦/余弦函数产生固定编码，也可以使用可学习的向量表。
       </p>
@@ -424,12 +430,6 @@ function PositionalCard() {
           />
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：排队时记住自己的位置</strong>
-        <p>
-          如果所有人只报“职业”不报座位号，教练分不清队列顺序；位置编码像给每个人别上不同频率闪烁的灯牌，不同位置波形不同，模型就能区分第 1 个词和第 5 个词。
-        </p>
-      </div>
       <div className="basics-readout">
         {encodings[position].slice(0, 4).map((value, index) => (
           <span key={index}>
@@ -450,6 +450,12 @@ function ResidualCard() {
   const height = 170;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：楼梯 vs 直达电梯</strong>
+        <p>
+          没有残差的深层网络像只能走楼梯，每层都可能削弱信号；残差连接像每层都配一部直达电梯，原始信号和梯度可以绕过多层直接到达，同时仍能选择走楼梯学习新特征。
+        </p>
+      </div>
       <p>
         在很深的网络里，普通堆叠的每一层都要重新传递信息，梯度容易衰减或爆炸。残差连接（Residual Connection / Skip Connection）把模块输出 F(x) 与原始输入 x 相加：y = x + F(x)。这样前向信息有一条直达通道，反向梯度也多了恒等项 1，优化深层网络容易得多。
       </p>
@@ -507,12 +513,6 @@ function ResidualCard() {
           />
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：楼梯 vs 直达电梯</strong>
-        <p>
-          没有残差的深层网络像只能走楼梯，每层都可能削弱信号；残差连接像每层都配一部直达电梯，原始信号和梯度可以绕过多层直接到达，同时仍能选择走楼梯学习新特征。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>普通堆叠梯度倍率 ≈ {plain.toExponential(2)}</span>
         <span>残差连接梯度倍率 ≈ {residual.toExponential(2)}</span>
@@ -537,6 +537,12 @@ function AutoregressiveCard() {
   const probabilities = exps.map((value) => value / total);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：输入法续写</strong>
+        <p>
+          打完“我今天”后，输入法会根据前文逐个预测下一个词，再把猜出的词接回前文继续猜。
+        </p>
+      </div>
       <p>
         自回归（Autoregressive）模型把一句话的概率拆成“每个位置在已知前文时预测下一个词”的乘积。训练时用真实前文预测下一个词（教师强制），生成时把刚预测出的词接回输入，循环得到整段文本；Transformer 用因果掩码保证每个位置只能看到自己左侧的词。
       </p>
@@ -634,6 +640,12 @@ function QkvCard() {
   const weights = exps.map((value) => value / total);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：检索图书馆藏书</strong>
+        <p>
+          查询像你在书目检索系统输入的关键词，键像每本书的标签，值像书的正文内容；系统先算你的查询与每个标签有多匹配（Q·K），再按匹配度把最相关的书内容加权汇总给你。
+        </p>
+      </div>
       <p>
         注意力计算前，每个输入表示会经过三个投影矩阵：查询 Query 表示“我现在想找什么”，键 Key 表示“我能被怎样匹配”，值 Value 表示“如果被选中我提供什么”。查询和所有键做缩放点积得到相关性分数，Softmax 归一化成权重后对值向量加权求和。
       </p>
@@ -684,12 +696,6 @@ function QkvCard() {
             ))}
           </select>
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：检索图书馆藏书</strong>
-        <p>
-          查询像你在书目检索系统输入的关键词，键像每本书的标签，值像书的正文内容；系统先算你的查询与每个标签有多匹配（Q·K），再按匹配度把最相关的书内容加权汇总给你。
-        </p>
       </div>
       <div className="basics-readout">
         <span>当前查询：{tokens[query]}</span>
@@ -757,6 +763,12 @@ function MultiHeadCard() {
   const [selectedHead, setSelectedHead] = useState(0);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：三个人同时读同一句话</strong>
+        <p>
+          读“小明把书给了他”时，一人关注语法主谓宾（头 1），一人追踪“他”指谁（头 2），一人理解整句含义（头 3）；三人各自记下重点，最后拼在一起得到完整理解。
+        </p>
+      </div>
       <p>
         多头注意力（Multi-Head Attention）把同一组 Q、K、V 通过不同权重矩阵投影到多个子空间，每个头独立计算一次注意力，最后把所有头的结果拼接起来再做一次线性变换。这样模型可以同时关注不同关系：有的头关注相邻词，有的头关注指代对象，有的头关注整句语义。
       </p>
@@ -796,12 +808,6 @@ function MultiHeadCard() {
           </span>
         ))}
       </div>
-      <div className="basics-example">
-        <strong>生活例子：三个人同时读同一句话</strong>
-        <p>
-          读“小明把书给了他”时，一人关注语法主谓宾（头 1），一人追踪“他”指谁（头 2），一人理解整句含义（头 3）；三人各自记下重点，最后拼在一起得到完整理解。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>头数量 h = 3</span>
         <span>当前查看：{heads[selectedHead].label}</span>
@@ -830,6 +836,12 @@ function AttentionMaskCard() {
   const visibleKeys = tokens.filter((_, col) => !isMasked(selectedRow, col));
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：考试不能翻后面的页</strong>
+        <p>
+          做第 1 题时不能翻看第 5 题的答案（因果掩码）；空白草稿纸（PAD）也不应该干扰答题（padding 掩码）。
+        </p>
+      </div>
       <p>
         注意力掩码（Attention Masking）用一个 0/1 矩阵告诉模型哪些位置可以被关注。最常见的因果掩码把未来位置（列号大于当前行号）屏蔽掉，让每个 Token 只能看自己和之前的 Token，这样训练时可并行计算又不会偷看答案；Padding 掩码则屏蔽补齐用的占位符。
       </p>
@@ -895,12 +907,6 @@ function AttentionMaskCard() {
           ))}
         </div>
       </figure>
-      <div className="basics-example">
-        <strong>生活例子：考试不能翻后面的页</strong>
-        <p>
-          做第 1 题时不能翻看第 5 题的答案（因果掩码）；空白草稿纸（PAD）也不应该干扰答题（padding 掩码）。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>当前模式：{mode === 'causal' ? '因果掩码' : mode === 'none' ? '无掩码' : 'Padding 掩码'}</span>
         <span>
@@ -949,6 +955,12 @@ function FeedForwardCard() {
   const maxHidden = Math.max(...hidden, 0.01);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：小组讨论</strong>
+        <p>
+          开会时每个人先各自整理自己的思路（FFN 独立加工每个 Token），再一起交流汇总（注意力在 Token 之间传递信息）；两种操作交替进行，模型既懂上下文又理解每个词的深层含义。
+        </p>
+      </div>
       <p>
         前馈网络（Feed-Forward Network，FFN，又称 MLP 层）对序列中的每个位置独立做两层线性变换：先把维度扩大（如 4 维 → 8 维），经过激活函数引入非线性，再降回原维度。它不混合不同 Token，只负责加工每个 Token 自身的特征；Transformer 中注意力负责跨 Token 交流，FFN 负责逐 Token 深度加工。
       </p>
@@ -1003,12 +1015,6 @@ function FeedForwardCard() {
           </div>
         </div>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：小组讨论</strong>
-        <p>
-          开会时每个人先各自整理自己的思路（FFN 独立加工每个 Token），再一起交流汇总（注意力在 Token 之间传递信息）；两种操作交替进行，模型既懂上下文又理解每个词的深层含义。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>当前输入 Token：「{presets[selected].label}」，4 维向量</span>
         <span>隐藏层 8 维，ReLU 把负值变成 0</span>
@@ -1028,6 +1034,12 @@ function EncoderDecoderCard() {
   const context = [0.74, -0.36, 0.58];
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：现场翻译</strong>
+        <p>
+          译员先听完整句中文并在脑中形成语义摘要（编码器上下文），再用英文一个词接一个词地说出翻译。
+        </p>
+      </div>
       <p>
         编码器-解码器（Encoder-Decoder / Seq2Seq）由两部分组成：编码器一次性读入完整输入序列，把它压缩成上下文表示（Context）；解码器再基于上下文和已经生成的 Token，逐步生成输出序列。Transformer 翻译模型、摘要模型和语音识别都采用这种结构。
       </p>
@@ -1105,12 +1117,6 @@ function EncoderDecoderCard() {
             <span>{index < step ? '已生成' : index === step ? '下一个' : '待生成'}</span>
           </div>
         ))}
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：现场翻译</strong>
-        <p>
-          译员先听完整句中文并在脑中形成语义摘要（编码器上下文），再用英文一个词接一个词地说出翻译。
-        </p>
       </div>
       <div className="basics-readout">
         <span>源序列：{sourceTokens.join(' → ')}</span>

@@ -151,6 +151,12 @@ function OnOffPolicyCard() {
   const isOffPolicy = mode === 'off-policy';
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：学开车</strong>
+        <p>
+          自己边开边根据当前驾驶习惯调整（on-policy，数据必须来自当前自己）；看教练录像学习并更新自己的驾驶策略（off-policy，行为来自教练，目标是自己），后者还能反复回放旧录像（经验回放）。
+        </p>
+      </div>
       <p>
         同策略（On-policy）指采样数据的策略和正在更新的策略是同一个，例如 SARSA 用实际执行的下一个动作 a′ 更新；异策略（Off-policy）指用另一个行为策略采集数据，去更新目标策略，例如 Q-Learning 用 max Q(s′,a*) 作为目标，因此可以复用旧经验与经验回放。
       </p>
@@ -201,12 +207,6 @@ function OnOffPolicyCard() {
           <text x="150" y="138" textAnchor="middle" className="chart-tick">训练数据来源</text>
         </svg>
       </figure>
-      <div className="basics-example">
-        <strong>生活例子：学开车</strong>
-        <p>
-          自己边开边根据当前驾驶习惯调整（on-policy，数据必须来自当前自己）；看教练录像学习并更新自己的驾驶策略（off-policy，行为来自教练，目标是自己），后者还能反复回放旧录像（经验回放）。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>{isOffPolicy ? 'Off-policy：行为策略 ≠ 目标策略' : 'On-policy：行为策略 = 目标策略'}</span>
         <span>{isOffPolicy ? '可以用经验回放、离线数据，样本效率更高' : '数据必须由当前策略产生，旧数据过期'}</span>
@@ -227,6 +227,12 @@ function ActorCriticCard() {
   const variance = isActorCritic ? 0.32 : 0.82;
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：运动员与教练</strong>
+        <p>
+          运动员（Actor）负责尝试投篮动作，教练（Critic）在旁边根据比赛局面判断“这次出手比预期好多少”，把评价反馈给运动员。没有教练时，只能等最终输赢才反思，学习慢且波动大。
+        </p>
+      </div>
       <p>
         Actor-Critic（演员-评论家）结合了策略梯度和值函数：Actor 是策略网络，负责输出动作概率并更新策略；Critic 是价值网络，负责估计当前状态的价值 V(s) 或优势 A(s,a)，给 Actor 提供“这个动作比预期好多少”的低方差反馈信号。PPO 与 RLHF 都采用 Actor-Critic 思想。
       </p>
@@ -284,12 +290,6 @@ function ActorCriticCard() {
           <span className="softmax-value">{variance.toFixed(2)}</span>
         </div>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：运动员与教练</strong>
-        <p>
-          运动员（Actor）负责尝试投篮动作，教练（Critic）在旁边根据比赛局面判断“这次出手比预期好多少”，把评价反馈给运动员。没有教练时，只能等最终输赢才反思，学习慢且波动大。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>{isActorCritic ? '启用 Critic：用优势 δ 代替整段回报' : '无 Critic：用采样累计回报估计梯度'}</span>
         <span>梯度方差相对估计：{variance.toFixed(2)}</span>
@@ -323,6 +323,12 @@ function QValueCard() {
   const maxQ = Math.max(...currentQ);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：下棋时评估每一手</strong>
+        <p>
+          V(s) 像“这个棋局目前整体怎么样”，Q(s,a) 像“如果我现在走这一步会怎样”；优势 A 则回答“这一步比当前局面平均水平更好还是更差”。
+        </p>
+      </div>
       <p>
         Q 值 Q(s,a) 表示在状态 s 采取动作 a 后能获得的期望累计回报，同时依赖状态和动作；状态价值 V(s) 则概括状态本身有多好。优势函数 A(s,a) = Q(s,a) − V(s) 表示这个动作比状态基准水平好多少，是 Actor-Critic 与 RLHF 中降低策略梯度方差的核心量。
       </p>
@@ -360,12 +366,6 @@ function QValueCard() {
             <span className="softmax-value">{currentQ[index].toFixed(2)}</span>
           </div>
         ))}
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：下棋时评估每一手</strong>
-        <p>
-          V(s) 像“这个棋局目前整体怎么样”，Q(s,a) 像“如果我现在走这一步会怎样”；优势 A 则回答“这一步比当前局面平均水平更好还是更差”。
-        </p>
       </div>
       <div className="basics-readout">
         <span>当前状态 s{selected}：V(s) = {currentV.toFixed(2)}</span>
@@ -453,6 +453,12 @@ function PolicyGradientCard() {
   };
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：练习投篮方式</strong>
+        <p>
+          你有三种投篮方式（动作 A/B/C）。每次选一种试投，命中得分高就下次更倾向这种姿势，没中就减少选择；策略梯度就是这样靠奖励直接调整动作概率。
+        </p>
+      </div>
       <p>
         策略（Policy）是状态到动作概率分布的映射。策略梯度方法直接调整策略参数：执行动作并拿到奖励后，用“奖励 × log 概率的梯度”更新，让高回报动作出现的概率变大、低回报动作变小，而不是先估计 Q 值。
       </p>
@@ -487,12 +493,6 @@ function PolicyGradientCard() {
             <span className="softmax-value">{(probabilities[index] * 100).toFixed(1)}%</span>
           </div>
         ))}
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：练习投篮方式</strong>
-        <p>
-          你有三种投篮方式（动作 A/B/C）。每次选一种试投，命中得分高就下次更倾向这种姿势，没中就减少选择；策略梯度就是这样靠奖励直接调整动作概率。
-        </p>
       </div>
       <div className="basics-readout">
         <span>已训练 {state.steps} 步</span>
@@ -543,6 +543,12 @@ function RlLoopCard() {
   };
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：学骑自行车</strong>
+        <p>
+          身体感受车把是否倾斜（状态），转方向或刹车（动作），保持平衡得到“没摔倒”的奖励；练久了大脑就学会在什么状态做什么动作。
+        </p>
+      </div>
       <p>
         强化学习（Reinforcement Learning）里，智能体（Agent）观察环境（Environment）给出的状态，选择一个动作（Action），环境返回奖励（Reward）和下一状态（Next State），循环反复。智能体没有“正确答案”标签，只能通过奖励学会策略（Policy）。
       </p>
@@ -589,12 +595,6 @@ function RlLoopCard() {
         <button type="button" className="secondary" onClick={reset}>
           重置
         </button>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：学骑自行车</strong>
-        <p>
-          身体感受车把是否倾斜（状态），转方向或刹车（动作），保持平衡得到“没摔倒”的奖励；练久了大脑就学会在什么状态做什么动作。
-        </p>
       </div>
       <div className="basics-readout">
         <span>当前状态 s = {position}</span>
@@ -648,6 +648,12 @@ function ExplorationCard() {
   }, [epsilon]);
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：找最好吃的餐厅</strong>
+        <p>
+          一直去已知最好吃的那家是“利用”；偶尔尝试新开的餐厅是“探索”。只利用可能错过真正更好的店，只探索则总是吃到不熟悉的菜。
+        </p>
+      </div>
       <p>
         探索（Exploration）是尝试未知动作以获取信息，利用（Exploitation）是选择当前看起来最好的动作获取收益。ε-贪心策略以概率 ε 随机探索、以概率 1-ε 选当前估计最好的臂；ε 太小会困在次优选择，太大会浪费收益。
       </p>
@@ -685,12 +691,6 @@ function ExplorationCard() {
           />
         </label>
       </div>
-      <div className="basics-example">
-        <strong>生活例子：找最好吃的餐厅</strong>
-        <p>
-          一直去已知最好吃的那家是“利用”；偶尔尝试新开的餐厅是“探索”。只利用可能错过真正更好的店，只探索则总是吃到不熟悉的菜。
-        </p>
-      </div>
       <div className="basics-readout">
         <span>真实均值：{simulation.means.join(' / ')}</span>
         <span>400 次平均奖励 = {simulation.averageReward.toFixed(3)}</span>
@@ -705,6 +705,12 @@ function ValueBellmanCard() {
   const values = Array.from({ length: 4 }, (_, index) => 10 * gamma ** (3 - index));
   return (
     <article className="basics-card">
+      <div className="basics-example">
+        <strong>生活例子：为了期末奖励而复习</strong>
+        <p>
+          离目标越远，未来奖励需要乘更多次折扣因子，当前价值越低；γ 越接近 1 表示越有耐心看重长期回报，γ 接近 0 表示只在乎眼前奖励。
+        </p>
+      </div>
       <p>
         值函数（Value Function）衡量一个状态有多好，定义为从该状态开始能获得的折扣累计回报。贝尔曼方程把它拆成“即时奖励 + 折扣 × 下一状态价值”：当前价值只依赖于一步奖励与下一状态的价值，因此可以递归求解。
       </p>
@@ -757,12 +763,6 @@ function ValueBellmanCard() {
             onChange={(event) => setGamma(Number(event.target.value))}
           />
         </label>
-      </div>
-      <div className="basics-example">
-        <strong>生活例子：为了期末奖励而复习</strong>
-        <p>
-          离目标越远，未来奖励需要乘更多次折扣因子，当前价值越低；γ 越接近 1 表示越有耐心看重长期回报，γ 接近 0 表示只在乎眼前奖励。
-        </p>
       </div>
       <div className="basics-readout">
         {values.map((value, index) => (

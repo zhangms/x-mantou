@@ -332,8 +332,8 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
   },
   activation: {
     level: 'core',
-    memory: '激活函数给线性计算加上非线性，让网络能画曲线。',
-    pitfall: '以为层数越多越强；没有激活函数，多层线性网络等价于一层。',
+    memory: '激活函数给每一步计算加一个弯折，让模型能画曲线。',
+    pitfall: '以为层数越多越强；没有激活函数，叠很多层也等价于只有一层。',
     selfCheck: 'ReLU 对负数输入输出什么？',
   },
   'decision-boundary': {
