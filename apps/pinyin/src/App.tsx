@@ -3,7 +3,7 @@ import { Icon, type IconName } from './components/Icon';
 import { Mascot } from './components/Mascot';
 import { SceneBackground } from './components/SceneBackground';
 import { SpaceBackground } from './components/SpaceBackground';
-import { PINYIN_GROUPS, TOTAL_ITEMS } from './data/pinyin';
+import { TOTAL_ITEMS } from './data/pinyin';
 import {
   recordActiveSeconds,
   recordBlend,
@@ -15,28 +15,25 @@ import { useProgress } from './lib/progress';
 import { useSettings } from './lib/settings';
 import { sfx } from './lib/sfx';
 import { stopSpeech, unlockSpeech } from './lib/speech';
-import { LearnPage } from './pages/LearnPage';
+import { MapPage } from './pages/MapPage';
+import { TonePage } from './pages/TonePage';
 import { BlendPage } from './pages/BlendPage';
 import { QuizPage } from './pages/QuizPage';
 
-type ViewId = 'learn' | 'advanced' | 'blend' | 'quiz';
+type ViewId = 'map' | 'tone' | 'blend' | 'quiz';
 type ThemeId = 'candy' | 'space';
 
 const THEME_KEY = 'pinyin.theme.v1';
 
-const BASIC_GROUP_IDS: Record<string, true> = { 'simple-finals': true, initials: true };
-const BASIC_GROUPS = PINYIN_GROUPS.filter((group) => BASIC_GROUP_IDS[group.id]);
-const ADVANCED_GROUPS = PINYIN_GROUPS.filter((group) => !BASIC_GROUP_IDS[group.id]);
-
 const VIEWS: { id: ViewId; label: string; icon: IconName; pageTitle: string }[] = [
-  { id: 'learn', label: '认一认', icon: 'book', pageTitle: '认一认' },
-  { id: 'advanced', label: '进阶认读', icon: 'cards', pageTitle: '进阶认读' },
+  { id: 'map', label: '闯关', icon: 'map', pageTitle: '闯关地图' },
+  { id: 'tone', label: '声调', icon: 'music', pageTitle: '声调' },
   { id: 'blend', label: '拼一拼', icon: 'puzzle', pageTitle: '拼一拼' },
   { id: 'quiz', label: '练一练', icon: 'trophy', pageTitle: '练一练' },
 ];
 
 export function App() {
-  const [view, setView] = useState<ViewId>('learn');
+  const [view, setView] = useState<ViewId>('map');
   const { settings, updateSettings } = useSettings();
   const progress = useProgress();
   const sessionRecorded = useRef(false);
@@ -103,7 +100,7 @@ export function App() {
             </span>
             <div>
               <h1>拼音小课堂</h1>
-              <p className="brand-sub">听一听 · 读一读 · 拼一拼</p>
+              <p className="brand-sub">拼音大冒险 · 闯关 · 听读 · 拼一拼</p>
             </div>
           </div>
           <div className="header-actions">
@@ -170,23 +167,12 @@ export function App() {
         ))}
       </nav>
 
-      <main id="content" className="page" tabIndex={-1}>
+      <main id="content" className={view === 'map' ? 'page page-map' : 'page'} tabIndex={-1}>
         <div key={view} className="view-stage">
-          {view === 'learn' && (
-            <LearnPage
-              groups={BASIC_GROUPS}
-              learned={progress.learned}
-              onToggleLearned={progress.toggleLearned}
-            />
+          {view === 'map' && (
+            <MapPage learned={progress.learned} onComplete={progress.markLearned} />
           )}
-          {view === 'advanced' && (
-            <LearnPage
-              groups={ADVANCED_GROUPS}
-              learned={progress.learned}
-              onToggleLearned={progress.toggleLearned}
-              variant="advanced"
-            />
-          )}
+          {view === 'tone' && <TonePage />}
           {view === 'blend' && <BlendPage onBlend={() => recordBlend()} />}
           {view === 'quiz' && (
             <QuizPage

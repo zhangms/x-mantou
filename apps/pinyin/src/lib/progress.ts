@@ -48,7 +48,7 @@ export interface ProgressApi {
   learned: Set<string>;
   quizBest: number;
   quizRecent: number[];
-  toggleLearned: (id: string) => void;
+  markLearned: (id: string) => void;
   recordQuiz: (score: number) => void;
 }
 
@@ -59,13 +59,10 @@ export function useProgress(): ProgressApi {
     saveProgress(state);
   }, [state]);
 
-  const toggleLearned = useCallback((id: string) => {
+  const markLearned = useCallback((id: string) => {
     setState((prev) => {
-      const has = prev.learned.includes(id);
-      return {
-        ...prev,
-        learned: has ? prev.learned.filter((value) => value !== id) : [...prev.learned, id],
-      };
+      if (prev.learned.includes(id)) return prev;
+      return { ...prev, learned: [...prev.learned, id] };
     });
   }, []);
 
@@ -83,7 +80,7 @@ export function useProgress(): ProgressApi {
     learned,
     quizBest: state.quizBest,
     quizRecent: state.recentScores,
-    toggleLearned,
+    markLearned,
     recordQuiz,
   };
 }

@@ -20,7 +20,9 @@ export type IconName =
   | 'candy'
   | 'chevronDown'
   | 'chevronUp'
-  | 'pencil';
+  | 'pencil'
+  | 'map'
+  | 'lock';
 
 const ICONS: Record<IconName, ReactNode> = {
   book: (
@@ -136,6 +138,20 @@ const ICONS: Record<IconName, ReactNode> = {
       <path d="M9.2 18h5.6" />
       <path d="M10.4 21h3.2" />
       <path d="M12 3a6 6 0 0 0-4 10.4c.7.6 1 1.4 1 2.6h6c0-1.2.3-2 1-2.6A6 6 0 0 0 12 3z" />
+    </>
+  ),
+  map: (
+    <>
+      <path d="M9 4.6L3.6 6.8v12.6L9 17.2l6 2.2 5.4-2.2V4.6L15 6.8 9 4.6z" />
+      <path d="M9 4.6v12.6" />
+      <path d="M15 6.8v12.6" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5" y="10.4" width="14" height="10.2" rx="2.6" />
+      <path d="M8.2 10.4V8a3.8 3.8 0 0 1 7.6 0v2.4" />
+      <path d="M12 14.4v2" />
     </>
   ),
 };
