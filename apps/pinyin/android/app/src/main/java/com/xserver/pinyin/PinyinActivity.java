@@ -54,6 +54,7 @@ public class PinyinActivity extends Activity {
     private void showPage() {
         webView = new WebView(this);
         webView.setBackgroundColor(PAGE_BACKGROUND);
+        webView.setAlpha(0f);
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -91,8 +92,18 @@ public class PinyinActivity extends Activity {
                 super.onPageFinished(view, url);
                 view.requestApplyInsets();
                 applySafeAreaInsets(view.getRootWindowInsets());
+                if (view.getAlpha() < 1f) {
+                    view.animate().cancel();
+                    view.animate().alpha(1f).setDuration(200).start();
+                }
             }
         });
+        webView.postDelayed(() -> {
+            if (webView != null && webView.getAlpha() < 1f) {
+                webView.animate().cancel();
+                webView.animate().alpha(1f).setDuration(140).start();
+            }
+        }, 2400);
         webView.loadUrl("http://127.0.0.1:" + server.port() + "/index.html");
     }
 
