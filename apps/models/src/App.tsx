@@ -167,9 +167,10 @@ const readViewFromUrl = (): View => {
   if (groupId && MODEL_GROUPS.some((group) => group.id === groupId)) {
     return { kind: 'group', id: groupId };
   }
-  const requested = Number(params.get('page'));
+  const pageParam = params.get('page');
+  const requested = pageParam === null ? Number.NaN : Number(pageParam);
   if (!Number.isInteger(requested)) {
-    return { kind: 'model', page: 1 };
+    return { kind: 'basics-path' };
   }
   return {
     kind: 'model',
@@ -186,6 +187,15 @@ const readTheme = (): Theme => {
     return window.localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';
   } catch {
     return 'dark';
+  }
+};
+
+const pushUrl = (url: URL) => {
+  try {
+    window.history.pushState({}, '', url);
+  } catch {
+    // Some mobile browsers reject History API updates for local file:// HTML.
+    // Keep navigation working with in-memory view state.
   }
 };
 
@@ -297,7 +307,7 @@ export function App() {
     } else {
       url.searchParams.set('page', String(nextPage));
     }
-    window.history.pushState({}, '', url);
+    pushUrl(url);
     setView({ kind: 'model', page: nextPage });
     window.scrollTo(0, 0);
   };
@@ -316,7 +326,7 @@ export function App() {
     url.searchParams.delete('basicCompare');
     url.searchParams.delete('basicGlossary');
     url.searchParams.set('group', groupId);
-    window.history.pushState({}, '', url);
+    pushUrl(url);
     setView({ kind: 'group', id: groupId });
     window.scrollTo(0, 0);
   };
@@ -335,7 +345,7 @@ export function App() {
     url.searchParams.delete('basicCompare');
     url.searchParams.delete('basicGlossary');
     url.searchParams.set('basics', conceptId);
-    window.history.pushState({}, '', url);
+    pushUrl(url);
     setView({ kind: 'basics', id: conceptId });
     window.scrollTo(0, 0);
   };
@@ -354,7 +364,7 @@ export function App() {
     url.searchParams.delete('basicCompare');
     url.searchParams.delete('basicGlossary');
     url.searchParams.set('basicGroup', groupId);
-    window.history.pushState({}, '', url);
+    pushUrl(url);
     setView({ kind: 'basic-group', id: groupId });
     window.scrollTo(0, 0);
   };
@@ -373,7 +383,7 @@ export function App() {
     url.searchParams.delete('basicCompare');
     url.searchParams.delete('basicGlossary');
     url.searchParams.set('basicPath', '1');
-    window.history.pushState({}, '', url);
+    pushUrl(url);
     setView({ kind: 'basics-path' });
     window.scrollTo(0, 0);
   };
@@ -392,7 +402,7 @@ export function App() {
     url.searchParams.delete('basicCompare');
     url.searchParams.delete('basicGlossary');
     url.searchParams.set('basicQuiz', '1');
-    window.history.pushState({}, '', url);
+    pushUrl(url);
     setView({ kind: 'basics-quiz' });
     window.scrollTo(0, 0);
   };
@@ -411,7 +421,7 @@ export function App() {
     url.searchParams.delete('basicCompare');
     url.searchParams.delete('basicGlossary');
     url.searchParams.set('basicCards', '1');
-    window.history.pushState({}, '', url);
+    pushUrl(url);
     setView({ kind: 'basics-cards' });
     window.scrollTo(0, 0);
   };
@@ -430,7 +440,7 @@ export function App() {
     url.searchParams.delete('basicCards');
     url.searchParams.delete('basicGlossary');
     url.searchParams.set('basicCompare', '1');
-    window.history.pushState({}, '', url);
+    pushUrl(url);
     setView({ kind: 'basics-compare' });
     window.scrollTo(0, 0);
   };
@@ -449,7 +459,7 @@ export function App() {
     url.searchParams.delete('basicCards');
     url.searchParams.delete('basicCompare');
     url.searchParams.set('basicGlossary', '1');
-    window.history.pushState({}, '', url);
+    pushUrl(url);
     setView({ kind: 'basics-glossary' });
     window.scrollTo(0, 0);
   };
