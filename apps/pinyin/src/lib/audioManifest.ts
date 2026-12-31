@@ -116,6 +116,8 @@ export const TEXT_AUDIO: Record<string, string[]> = {
   "爱": ["pinyin/ai4.mp3"],
   "爱心": ["teacher/a315033a1fa3.mp3"],
   "八": ["pinyin/ba1.mp3"],
+  "拔": ["pinyin/ba2.mp3"],
+  "把": ["pinyin/ba3.mp3"],
   "爸": ["pinyin/ba4.mp3"],
   "爸爸": ["teacher/745c951a1faa.mp3"],
   "白云": ["teacher/f9c2371d8442.mp3"],

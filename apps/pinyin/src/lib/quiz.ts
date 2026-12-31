@@ -19,7 +19,9 @@ export interface QuizQuestion {
 
 export const QUIZ_LENGTH = 10;
 
-const INITIAL_POOL = PINYIN_GROUPS.find((group) => group.id === 'initials')!.items.map((item) => item.pinyin);
+const INITIAL_POOL = PINYIN_GROUPS.filter(
+  (group) => group.id === 'initials' || group.id === 'initials-bpmf',
+).flatMap((group) => group.items.map((item) => item.pinyin));
 const FINAL_POOL = [...new Set(BLENDS.map((blend) => blend.final))];
 
 function shuffle<T>(list: readonly T[]): T[] {

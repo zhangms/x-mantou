@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { buildLevelOptions, LEVELS, type LevelDef } from '../lib/levels';
+import { buildToneOptions, randomReviewTone, TONE_META, TONE_REVIEW_WORDS } from '../data/tones';
 import { motionForWord } from '../lib/pictures';
 import { sfx } from '../lib/sfx';
 import { CARD_SPEAK_DELAY_MS, speak, stopSpeech } from '../lib/speech';
@@ -37,16 +38,41 @@ export function LevelDialog({
   const replayTimerRef = useRef<number | null>(null);
   const learnIntroDoneRef = useRef(false);
   const [phase, setPhase] = useState<Phase>('learn');
-  const [options] = useState(() => buildLevelOptions(level));
+  const [options] = useState(() => (level.item.tone ? [] : buildLevelOptions(level)));
   const [wrongOption, setWrongOption] = useState<string | null>(null);
   const [wrongTick, setWrongTick] = useState(0);
   const [feedback, setFeedback] = useState('');
   const [motionTick, setMotionTick] = useState(0);
   const [confettiKey, setConfettiKey] = useState(0);
+  const [toneDrawTick, setToneDrawTick] = useState(0);
+  const [reviewTone] = useState(() =>
+    level.item.tone?.review ? randomReviewTone() : null,
+  );
 
-  const { pinyin, say, example } = level.item;
+  const { pinyin, say, example, tone: toneExercise } = level.item;
+  const isToneReview = Boolean(toneExercise?.review);
+  const effectiveTone =
+    toneExercise && isToneReview && reviewTone ? { ...toneExercise, ...reviewTone } : toneExercise;
+  const reviewWord = effectiveTone
+    ? TONE_REVIEW_WORDS[`${effectiveTone.base}-${effectiveTone.tone}`]
+    : undefined;
+  const displayPinyin = reviewWord?.pinyin ?? pinyin;
+  const displaySay = reviewWord?.say ?? say;
+  const displayExample = reviewWord
+    ? { word: reviewWord.word, pinyin: reviewWord.wordPinyin }
+    : example;
+  const toneOptions = effectiveTone ? buildToneOptions(effectiveTone.base) : [];
+  const targetTone = effectiveTone
+    ? TONE_META.find((meta) => meta.tone === effectiveTone.tone)
+    : undefined;
+  const isToneLevel = Boolean(toneExercise);
+  const promptText = displaySay;
+  const promptClipKey = isToneLevel ? displaySay : pinyin;
   const nextLevel = LEVELS[level.index + 1];
-  const canTrace = level.group.id === 'simple-finals' || level.group.id === 'initials';
+  const canTrace =
+    level.group.id === 'simple-finals' ||
+    level.group.id === 'initials' ||
+    level.group.id === 'initials-bpmf';
 
   function clearTimers() {
     if (autoTimerRef.current !== null) {
@@ -76,17 +102,19 @@ export function LevelDialog({
     if (phase === 'play') {
       autoTimerRef.current = window.setTimeout(() => {
         autoTimerRef.current = null;
-        speak(say, 0.85, pinyin);
+        if (isToneLevel) setToneDrawTick((tick) => tick + 1);
+        speak(promptText, 0.85, promptClipKey);
       }, 320);
     } else if (phase === 'learn' && !learnIntroDoneRef.current) {
       autoTimerRef.current = window.setTimeout(() => {
         autoTimerRef.current = null;
         learnIntroDoneRef.current = true;
-        speak(say, 0.85, pinyin);
+        if (isToneLevel) setToneDrawTick((tick) => tick + 1);
+        speak(promptText, 0.85, promptClipKey);
       }, CARD_SPEAK_DELAY_MS);
     }
     return clearTimers;
-  }, [phase, say, pinyin]);
+  }, [phase, promptText, promptClipKey, isToneLevel]);
 
   useEffect(
     () => () => {
@@ -99,14 +127,18 @@ export function LevelDialog({
   function playPinyin() {
     clearTimers();
     sfx.tap();
-    speak(say, 0.85, pinyin);
+    if (isToneLevel) setToneDrawTick((tick) => tick + 1);
+    speak(promptText, 0.85, promptClipKey);
   }
 
   function playExample() {
     clearTimers();
     setMotionTick((tick) => tick + 1);
     sfx.tap();
-    speak(example.word);
+    if (isToneLevel) {
+      setToneDrawTick((tick) => tick + 1);
+      speak(displaySay, 0.85, displaySay);
+    } else speak(displayExample.word);
   }
 
   function startChallenge() {
@@ -115,13 +147,17 @@ export function LevelDialog({
     sfx.pop();
     setWrongOption(null);
     setFeedback('');
+    setToneDrawTick(0);
     setPhase('play');
   }
 
   function choose(option: string) {
     if (phase !== 'play') return;
     clearTimers();
-    if (option === pinyin) {
+    const isCorrect = effectiveTone
+      ? option === String(effectiveTone.tone)
+      : option === pinyin;
+    if (isCorrect) {
       sfx.star();
       setFeedback('答对了！');
       setConfettiKey(Date.now());
@@ -135,7 +171,8 @@ export function LevelDialog({
     sfx.wrong();
     replayTimerRef.current = window.setTimeout(() => {
       replayTimerRef.current = null;
-      speak(say, 0.85, pinyin);
+      if (isToneLevel) setToneDrawTick((tick) => tick + 1);
+      speak(promptText, 0.85, promptClipKey);
     }, 750);
   }
 
@@ -158,12 +195,18 @@ export function LevelDialog({
 
   const titleText =
     phase === 'play'
-      ? '听一听，选出正确的拼音'
+      ? isToneLevel
+        ? '听一听，选出正确的声调'
+        : '听一听，选出正确的拼音'
       : phase === 'success'
         ? '闯关成功！'
         : phase === 'trace'
           ? `写一写 · ${pinyin}`
-          : `第 ${level.index + 1} 关，认识 ${pinyin}`;
+          : isToneReview
+            ? `第 ${level.index + 1} 关，声调大挑战`
+            : isToneLevel && targetTone
+              ? `第 ${level.index + 1} 关，认识声调 · ${targetTone.name}`
+              : `第 ${level.index + 1} 关，认识 ${pinyin}`;
 
   return (
     <dialog
@@ -209,38 +252,56 @@ export function LevelDialog({
               className="level-showcase"
               style={{ '--level-accent': level.theme.color } as CSSProperties}
             >
-              <p className="level-pinyin">{pinyin}</p>
+              <p className="level-pinyin">{displayPinyin}</p>
+              {targetTone && (
+                <div className={`level-tone-hint tone-card-${targetTone.id}`}>
+                  <svg
+                    key={`learn-tone-${toneDrawTick}`}
+                    className={`level-tone-contour${toneDrawTick > 0 ? ' is-playing' : ''}`}
+                    viewBox="0 0 100 54"
+                    aria-hidden="true"
+                  >
+                    <path d={targetTone.contour} pathLength={100} />
+                  </svg>
+                  <span>
+                    {targetTone.name} · {targetTone.shape}
+                  </span>
+                </div>
+              )}
               <button
                 type="button"
                 className="dialog-picture level-picture"
-                aria-label={`点一点，看${example.word}动一动，听词语`}
+                aria-label={`点一点，看${displayExample.word}动一动，听词语`}
                 onClick={playExample}
               >
                 <span
                   key={motionTick}
-                  className={`dialog-emoji level-emoji motion motion-${motionForWord(example.word)} is-playing`}
+                  className={`dialog-emoji level-emoji motion motion-${motionForWord(displayExample.word)} is-playing`}
                   aria-hidden="true"
                 >
-                  <Illustration word={example.word} />
+                  <Illustration word={displayExample.word} />
                 </span>
                 <span className="dialog-picture-badge" aria-hidden="true">
                   <Icon name="speaker" />
                 </span>
               </button>
               <p className="dialog-example level-example">
-                <strong>{example.word}</strong>
-                <span>{example.pinyin}</span>
+                <strong>{displayExample.word}</strong>
+                <span>{displayExample.pinyin}</span>
               </p>
             </div>
 
             <div className="level-learn-actions">
               <SpeakerButton
                 className="icon-action icon-action-primary level-listen-button"
-                text={say}
-                label={`听一听 ${pinyin}`}
+                text={promptText}
+                label={isToneLevel ? `听一听 ${displaySay}` : `听一听 ${displayPinyin}`}
                 caption="听一听"
-                clipKey={pinyin}
-                onPlay={clearTimers}
+                clipKey={promptClipKey}
+                onPlay={() => {
+                  clearTimers();
+                  if (isToneLevel) setToneDrawTick((tick) => tick + 1);
+                }}
               />
               {canTrace && (
                 <button
@@ -272,13 +333,17 @@ export function LevelDialog({
         {phase === 'play' && (
           <>
             <h2 id="level-title" className="level-question">
-              听一听，选出正确的拼音
+              {isToneLevel ? '听一听，选出正确的声调' : '听一听，选出正确的拼音'}
             </h2>
-            <p className="level-question-sub">听清楚声音，再点一点下面的拼音宝宝。</p>
+            <p className="level-question-sub">
+              {isToneLevel
+                ? '听清楚声音的高低变化，点一点对应的声调。'
+                : '听清楚声音，再点一点下面的拼音宝宝。'}
+            </p>
             <button
               type="button"
               className="level-listen-big"
-              aria-label={`再听一次 ${pinyin}`}
+              aria-label={`再听一次 ${isToneLevel ? displaySay : displayPinyin}`}
               onClick={playPinyin}
             >
               <span className="level-listen-icon" aria-hidden="true">
@@ -286,19 +351,59 @@ export function LevelDialog({
               </span>
               <span>听一听</span>
             </button>
-            <div className="level-options" role="group" aria-label="选择拼音">
-              {options.map((option) => (
-                <button
-                  key={`${option}-${wrongOption === option ? wrongTick : 0}`}
-                  type="button"
-                  className={`level-option pinyin-${option.length}${wrongOption === option ? ' is-wrong' : ''}`}
-                  aria-label={option}
-                  onClick={() => choose(option)}
+            {isToneLevel && targetTone && (
+              <div
+                className={`level-tone-trace-wrap tone-card-${targetTone.id}`}
+                aria-hidden="true"
+              >
+                <svg
+                  key={`play-tone-${toneDrawTick}`}
+                  className={`level-tone-trace${toneDrawTick > 0 ? ' is-playing' : ''}`}
+                  viewBox="0 0 100 54"
                 >
-                  {option}
-                </button>
-              ))}
-            </div>
+                  <path d={targetTone.contour} pathLength={100} />
+                </svg>
+              </div>
+            )}
+            {isToneLevel ? (
+              <div className="level-tone-options" role="group" aria-label="选择声调">
+                {toneOptions.map((option) => (
+                  <button
+                    key={`${option.id}-${wrongOption === String(option.tone) ? wrongTick : 0}`}
+                    type="button"
+                    className={`tone-card tone-card-${option.id} level-tone-card${
+                      wrongOption === String(option.tone) ? ' is-wrong' : ''
+                    }`}
+                    aria-label={`${option.name}，${option.pinyin}，${option.shape}`}
+                    onClick={() => choose(String(option.tone))}
+                  >
+                    <span className="tone-pinyin">{option.pinyin}</span>
+                    <span className="tone-contour-wrap" aria-hidden="true">
+                      <svg className="tone-contour" viewBox="0 0 100 54">
+                        <path d={option.contour} pathLength={100} />
+                      </svg>
+                    </span>
+                    <span className="tone-name" aria-hidden="true">
+                      {option.name}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="level-options" role="group" aria-label="选择拼音">
+                {options.map((option) => (
+                  <button
+                    key={`${option}-${wrongOption === option ? wrongTick : 0}`}
+                    type="button"
+                    className={`level-option pinyin-${option.length}${wrongOption === option ? ' is-wrong' : ''}`}
+                    aria-label={option}
+                    onClick={() => choose(option)}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+            )}
             <p className={`level-feedback${wrongOption ? ' is-wrong' : ''}`} role="status" aria-live="polite">
               {feedback || '听一听，选一选'}
             </p>
@@ -311,6 +416,7 @@ export function LevelDialog({
                   clearTimers();
                   setWrongOption(null);
                   setFeedback('');
+                  setToneDrawTick(0);
                   setPhase('learn');
                 }}
               >
@@ -334,8 +440,8 @@ export function LevelDialog({
             </div>
             <Mascot className="level-success-mascot" />
             <p className="level-success-word">
-              <strong>{pinyin}</strong>
-              <span>{example.word}</span>
+              <strong>{displayPinyin}</strong>
+              <span>{displayExample.word}</span>
             </p>
             {nextUnlocked && nextLevel ? (
               <p className="level-success-unlock">

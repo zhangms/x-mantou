@@ -141,6 +141,40 @@ function loadIllustrationImage(word: string): Promise<HTMLImageElement | null> {
   return promise;
 }
 
+const LEVEL_BACKDROPS: Record<string, string> = {
+  b: '#bfe2ff',
+  p: '#ffe6a8',
+  m: '#ffd1dc',
+  f: '#d9ccff',
+};
+
+const BACKDROP_CYCLE = [
+  '#ffe6a8',
+  '#ffd2d9',
+  '#dcd2ff',
+  '#c8e8ff',
+  '#cdf1df',
+  '#ffe1c2',
+  '#f6d7ee',
+  '#d6e8c9',
+];
+
+function mixHexWithWhite(hex: string, whiteRatio: number): string {
+  const value = parseInt(hex.slice(1), 16);
+  const r = (value >> 16) & 255;
+  const g = (value >> 8) & 255;
+  const b = value & 255;
+  const mix = (channel: number) => Math.round(channel + (255 - channel) * whiteRatio);
+  return `#${[mix(r), mix(g), mix(b)].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+}
+
+function nodeBackdropColor(level: LevelDef, state: NodeState): string {
+  const base =
+    LEVEL_BACKDROPS[level.item.pinyin] ?? BACKDROP_CYCLE[level.index % BACKDROP_CYCLE.length];
+  // Locked stickers stay softer while still keeping their own colour.
+  return state === 'locked' ? mixHexWithWhite(base, 0.34) : base;
+}
+
 function drawNodeToken(
   canvas: HTMLCanvasElement,
   level: LevelDef,
@@ -154,7 +188,6 @@ function drawNodeToken(
   const palette =
     state === 'cleared'
       ? {
-          backdrop: '#dcfbf0',
           pill: '#22b98f',
           pillStroke: '#ffffff',
           ink: '#ffffff',
@@ -164,7 +197,6 @@ function drawNodeToken(
         }
       : state === 'current'
         ? {
-            backdrop: '#fff3c4',
             pill: '#ffb01f',
             pillStroke: '#fff8dc',
             ink: '#5a2d00',
@@ -173,7 +205,6 @@ function drawNodeToken(
             markStroke: '#7a4300',
           }
         : {
-            backdrop: '#f3eefb',
             pill: '#d7d0ea',
             pillStroke: '#ffffff',
             ink: '#625a7e',
@@ -181,6 +212,7 @@ function drawNodeToken(
             markFill: '#8a82a3',
             markStroke: '#8a82a3',
           };
+  const backdropColor = nodeBackdropColor(level, state);
 
   const cx = 144;
   const cy = 108;
@@ -210,7 +242,7 @@ function drawNodeToken(
   ctx.shadowOffsetY = 10;
   drawScallop(1, '#ffffff');
   ctx.restore();
-  drawScallop(0.88, palette.backdrop);
+  drawScallop(0.88, backdropColor);
 
   // Scalloped inner highlight
   ctx.save();
@@ -498,12 +530,26 @@ function createTerrainTexture(
         flowers: ['#ff9cb4', '#ffd45e', '#fff7ee', '#ffb06b'],
         earth: '#d9b47d',
       },
+      'initials-bpmf': {
+        base: ['#d6ebd0', '#c5e3c8', '#b9dccb'],
+        wash: ['#f8ecd2', '#c9e8e3', '#e8f5dd'],
+        grass: ['#7fb56b', '#6ea867', '#9cc97f'],
+        flowers: ['#ff99ad', '#ffd45e', '#ffffff', '#84c8ff'],
+        earth: '#ead3a8',
+      },
       initials: {
         base: ['#d6ebd0', '#c5e3c8', '#b9dccb'],
         wash: ['#f8ecd2', '#c9e8e3', '#e8f5dd'],
         grass: ['#7fb56b', '#6ea867', '#9cc97f'],
         flowers: ['#ff99ad', '#ffd45e', '#ffffff', '#84c8ff'],
         earth: '#ead3a8',
+      },
+      tones: {
+        base: ['#f7e9bb', '#f0db9f', '#e8cf92'],
+        wash: ['#fff6d4', '#ffe2ac', '#f9dec4'],
+        grass: ['#93bd64', '#80ae5e', '#a6cb7c'],
+        flowers: ['#ff9fb8', '#ffd45e', '#ffffff', '#8fc9ff'],
+        earth: '#dfc38d',
       },
       'compound-finals': {
         base: ['#e2efc8', '#d7e8bc', '#e6e2c2'],
@@ -1635,6 +1681,8 @@ export function GameMap({
 
     const regionKinds: Record<string, string> = {
       'simple-finals': 'meadow',
+      'initials-bpmf': 'harbor',
+      tones: 'tones',
       initials: 'harbor',
       'compound-finals': 'valley',
       'front-nasal-finals': 'mountain',
@@ -1643,6 +1691,7 @@ export function GameMap({
     };
     const pondPalette: Record<string, [string, string]> = {
       meadow: ['#8fd8ff', '#d9f5ff'],
+      tones: ['#9fe7d8', '#e5fbf5'],
       harbor: ['#7fd4ff', '#d6f4ff'],
       valley: ['#a6d8ff', '#e3f6ff'],
       mountain: ['#9bd2ff', '#e2f4ff'],
@@ -1683,7 +1732,10 @@ export function GameMap({
       const lx = landmarkSide * 3.55;
       const lz = sideZ;
       if (kind === 'meadow') addWindmill(lx, lz, 0.88, theme);
-      else if (kind === 'harbor') addToyBlocks(lx, lz, 1.02, ['#ff8fb8', '#ffd45e', '#8fd3ff']);
+      else if (kind === 'tones') {
+        addRainbow(lx, P + 0.06, lz, 0.86, ['#ff8fb8', '#ffd45e', '#8fd3ff', '#8ee3c1']);
+        addWindChime(lx + 0.25, lz + 0.35, 0.82);
+      } else if (kind === 'harbor') addToyBlocks(lx, lz, 1.02, ['#ff8fb8', '#ffd45e', '#8fd3ff']);
       else if (kind === 'valley') addRainbow(lx, P + 0.06, lz, 0.9, ['#ff8fb8', '#ffd45e', '#8fd3ff', '#8ee3c1']);
       else if (kind === 'mountain') addMountains(lx, lz, 0.9, ['#b7a4ff', '#9b8cff', '#d4c4ff']);
       else if (kind === 'forest') {
@@ -1698,7 +1750,7 @@ export function GameMap({
       const pondColors = pondPalette[kind] ?? pondPalette.meadow;
       addPond(pondX, pondZ, 0.52, 0.32, pondColors[0], pondColors[1]);
       if (kind === 'harbor') addBoat(pondX + 0.04, pondZ, 0.62, '#ff9f5a', '#ffffff');
-      if (kind === 'meadow' || kind === 'valley' || kind === 'forest' || kind === 'castle') {
+      if (kind === 'meadow' || kind === 'tones' || kind === 'valley' || kind === 'forest' || kind === 'castle') {
         addSheep(pondSide * 2.68, pondZ, 0.68);
       }
 

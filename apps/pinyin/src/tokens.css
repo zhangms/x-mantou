@@ -57,8 +57,6 @@
     "Microsoft YaHei", sans-serif;
   --font-pinyin: "Arial Rounded MT Bold", "Avenir Next", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", sans-serif;
-  --font-pinyin-hand: "Edu QLD Beginner", "Chalkboard SE", "Comic Sans MS", "Kaiti SC",
-    "STKaiti", "KaiTi", cursive;
   --font-body: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui,
     -apple-system, "Segoe UI", sans-serif;
 
@@ -78,7 +76,8 @@
   --nav-active-gradient: linear-gradient(140deg, #6f51ee, #5a3dd6);
   --nav-active-shadow: 0 8px 16px -4px rgb(90 61 214 / 0.6);
   --mobile-nav-active-gradient: linear-gradient(150deg, #7a5cf5, #6042e0);
-  --mobile-nav-active-shadow: 0 4px 0 #4a30bb, 0 8px 16px rgb(124 92 255 / 0.28);
+  --mobile-nav-active-shadow: 0 6px 14px -2px rgb(90 61 214 / 0.34), 0 2px 5px rgb(90 61 214 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.26);
   --app-header-bg: linear-gradient(
     to bottom,
     rgb(255 248 240 / 0.99) 0%,

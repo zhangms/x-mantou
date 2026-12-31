@@ -4,68 +4,7 @@ import { sfx } from '../lib/sfx';
 import { CARD_SPEAK_DELAY_MS, speak } from '../lib/speech';
 import { Icon } from './Icon';
 import { Illustration } from './Illustration';
-
-interface ToneCard {
-  id: string;
-  pinyin: string;
-  name: string;
-  sign: string;
-  shape: string;
-  word: string;
-  say: string;
-  contour: string;
-}
-
-interface ToneSet {
-  id: string;
-  cards: ToneCard[];
-}
-
-const CONTOURS = {
-  t1: 'M10 20 L90 20',
-  t2: 'M10 42 L90 10',
-  t3: 'M10 16 Q34 46 54 30 Q72 16 90 14',
-  t4: 'M10 10 L90 44',
-};
-
-const TONE_SETS: ToneSet[] = [
-  {
-    id: 'ma',
-    cards: [
-      { id: 't1', pinyin: 'mā', name: '第一声', sign: 'ˉ', shape: '又平又长', word: '妈', say: '妈', contour: CONTOURS.t1 },
-      { id: 't2', pinyin: 'má', name: '第二声', sign: 'ˊ', shape: '往上扬', word: '麻', say: '麻', contour: CONTOURS.t2 },
-      { id: 't3', pinyin: 'mǎ', name: '第三声', sign: 'ˇ', shape: '拐个弯', word: '马', say: '马', contour: CONTOURS.t3 },
-      { id: 't4', pinyin: 'mà', name: '第四声', sign: 'ˋ', shape: '往下落', word: '骂', say: '骂', contour: CONTOURS.t4 },
-    ],
-  },
-  {
-    id: 'mi',
-    cards: [
-      { id: 't1', pinyin: 'mī', name: '第一声', sign: 'ˉ', shape: '又平又长', word: '咪', say: '咪', contour: CONTOURS.t1 },
-      { id: 't2', pinyin: 'mí', name: '第二声', sign: 'ˊ', shape: '往上扬', word: '谜', say: '谜', contour: CONTOURS.t2 },
-      { id: 't3', pinyin: 'mǐ', name: '第三声', sign: 'ˇ', shape: '拐个弯', word: '米', say: '米', contour: CONTOURS.t3 },
-      { id: 't4', pinyin: 'mì', name: '第四声', sign: 'ˋ', shape: '往下落', word: '蜜', say: '蜜', contour: CONTOURS.t4 },
-    ],
-  },
-  {
-    id: 'hu',
-    cards: [
-      { id: 't1', pinyin: 'hū', name: '第一声', sign: 'ˉ', shape: '又平又长', word: '呼', say: '呼', contour: CONTOURS.t1 },
-      { id: 't2', pinyin: 'hú', name: '第二声', sign: 'ˊ', shape: '往上扬', word: '湖', say: '湖', contour: CONTOURS.t2 },
-      { id: 't3', pinyin: 'hǔ', name: '第三声', sign: 'ˇ', shape: '拐个弯', word: '虎', say: '虎', contour: CONTOURS.t3 },
-      { id: 't4', pinyin: 'hù', name: '第四声', sign: 'ˋ', shape: '往下落', word: '户', say: '户', contour: CONTOURS.t4 },
-    ],
-  },
-  {
-    id: 'qi',
-    cards: [
-      { id: 't1', pinyin: 'qī', name: '第一声', sign: 'ˉ', shape: '又平又长', word: '七', say: '七', contour: CONTOURS.t1 },
-      { id: 't2', pinyin: 'qí', name: '第二声', sign: 'ˊ', shape: '往上扬', word: '旗', say: '旗', contour: CONTOURS.t2 },
-      { id: 't3', pinyin: 'qǐ', name: '第三声', sign: 'ˇ', shape: '拐个弯', word: '起', say: '起', contour: CONTOURS.t3 },
-      { id: 't4', pinyin: 'qì', name: '第四声', sign: 'ˋ', shape: '往下落', word: '气', say: '气', contour: CONTOURS.t4 },
-    ],
-  },
-];
+import { TONE_SETS, type ToneCard } from '../data/tones';
 
 const RULES = [
   { title: '有 a 先找 a', examples: 'māo 猫、bān 斑' },

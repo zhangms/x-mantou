@@ -159,6 +159,27 @@ const ART: Record<PictureId, ReactNode> = {
       <path d="M24 52v4M36 52v4" stroke={ORANGE} strokeWidth="2.5" strokeLinecap="round" />
     </>
   ),
+  swan: (
+    <>
+      {/* water ripples */}
+      <path d="M6 55c5-2 10-2 15 0M34 56c5-2 10-2 16 0" fill="none" stroke="#8fd0f0" strokeWidth="2.4" strokeLinecap="round" />
+      {/* graceful body with upturned tail */}
+      <path d="M9 43c0-8 9-14 21-13 8 0 14 4 15 10 0 5-5 8-13 9-10 1-21 0-23-6z" fill="#ffffff" />
+      <path d="M11 39c-4-3-7-3-9-1 3 1 5 3 6 6z" fill="#ffffff" />
+      {/* layered wing */}
+      <path d="M14 37c5-5 15-7 25-3 4 2 2 6-4 8-7 2-16 1-21-3z" fill="#e8f1ff" />
+      <path d="M18 39c5 2 11 2 17-1M21 36c4 2 8 2 13 0" fill="none" stroke="#bcd2f2" strokeWidth="1.8" strokeLinecap="round" />
+      {/* long S-curved neck */}
+      <path d="M37 38c1-8-4-12-3-19 1-6 8-8 12-4" fill="none" stroke="#ffffff" strokeWidth="8.5" strokeLinecap="round" />
+      <path d="M37 37c1-7-3-11-2-17 1-5 6-7 10-4" fill="none" stroke="#eef5ff" strokeWidth="3" strokeLinecap="round" />
+      {/* head, beak and eye */}
+      <circle cx="47" cy="17" r="6" fill="#ffffff" />
+      <path d="M52 16l8 3-8 3z" fill={ORANGE} />
+      <circle cx="49" cy="15.5" r="1.5" fill={INK} />
+      <circle cx="49.5" cy="15" r="0.5" fill="#ffffff" />
+      <circle cx="45" cy="20" r="1.8" fill={CHEEK} opacity="0.8" />
+    </>
+  ),
   turtle: (
     <>
       <path d="M16 47v5M26 48v5M36 47v5M44 45v5" stroke="#6cc67e" strokeWidth="5" strokeLinecap="round" />
@@ -824,6 +845,27 @@ const ART: Record<PictureId, ReactNode> = {
       <circle cx="17" cy="8" r="3.5" fill="#ffe27a" />
     </>
   ),
+  pull: (
+    <>
+      <ellipse cx="32" cy="55" rx="17" ry="5" fill="#c98f5e" opacity="0.4" />
+      <path d="M36 26c5 3 7 8 6 13-2 6-9 9-16 8-7-1-11-7-9-15 2-6 8-9 14-8 2 0 4 1 5 2z" fill="#fff4e6" />
+      <path d="M23 47c4 2 12 2 17-1" fill="none" stroke="#e8c39e" strokeWidth="2" strokeLinecap="round" />
+      <path d="M31 18c-3-6-1-11 1-12 2 3 4 5 3 11" fill={GREEN} />
+      <path d="M33 18c1-6 5-8 8-7-1 3-1 6-5 9" fill="#7fe08f" />
+      <path d="M30 19c-5-4-8-4-11-2 2 2 4 5 9 5" fill="#4bb56a" />
+      <path d="M49 28l5-4M49 35l5 1M50 21l4-5" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+    </>
+  ),
+  torch: (
+    <>
+      <ellipse cx="32" cy="57" rx="14" ry="4" fill="#c98f5e" opacity="0.35" />
+      <rect x="28" y="31" width="8" height="24" rx="4" fill={BROWN} transform="rotate(10 32 43)" />
+      <path d="M33 14c6 6 10 10 7 17-1 4-5 6-9 5-5 1-9-3-8-9 1-4 5-7 6-11 1 3 2 2 4-2z" fill={ORANGE} />
+      <path d="M32 24c3 3 4 6 2 9-1 2-4 2-5 0-1-3 1-5 3-9z" fill={YELLOW} />
+      <circle cx="48" cy="18" r="2.2" fill={YELLOW} />
+      <circle cx="15" cy="22" r="1.8" fill={ORANGE} />
+    </>
+  ),
   wind: (
     <>
       <path d="M8 22h28c6 0 8-4 6-8-2-3-6-3-8 0M8 32h40c6 0 8 5 5 9-2 3-6 3-8 0M8 42h20c5 0 7 4 4 7-2 2-5 2-7 0" fill="none" stroke="#5fd6b8" strokeWidth="4" strokeLinecap="round" />
@@ -847,22 +889,37 @@ const ART: Record<PictureId, ReactNode> = {
   ),
 };
 
+const NUMBER_DIGITS: Record<string, string> = {
+  一: '1',
+  二: '2',
+  三: '3',
+  四: '4',
+  五: '5',
+  六: '6',
+  七: '7',
+  八: '8',
+  九: '9',
+  十: '10',
+};
+
 function NumberTile({ word }: { word: string }) {
+  const digit = NUMBER_DIGITS[word] ?? word;
   return (
     <>
-      <rect x="8" y="16" width="48" height="34" rx="12" fill="#ffe07c" />
-      <circle cx="14" cy="14" r="4" fill="#ff8fa3" />
-      <circle cx="50" cy="14" r="4" fill="#74c0ff" />
+      <rect x="7" y="10" width="50" height="46" rx="16" fill="#ffe07c" />
+      <rect x="12" y="15" width="40" height="36" rx="11" fill="#fff3bd" opacity="0.9" />
+      <circle cx="14" cy="12" r="4" fill="#ff8fa3" />
+      <circle cx="50" cy="12" r="4" fill="#74c0ff" />
       <text
         x="32"
         y="44"
         textAnchor="middle"
-        fontSize="30"
+        fontSize={digit.length > 1 ? 27 : 35}
         fontWeight="900"
         fill="#7a5200"
         style={{ fontFamily: 'var(--font-display)' }}
       >
-        {word}
+        {digit}
       </text>
     </>
   );

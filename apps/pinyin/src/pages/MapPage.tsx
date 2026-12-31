@@ -309,7 +309,13 @@ export function MapPage({ learned, onComplete }: MapPageProps) {
                 className="map-card-badge"
                 style={{ '--region-color': currentLevel.theme.color } as CSSProperties}
               >
-                <span className="map-card-pinyin">{currentLevel.item.pinyin}</span>
+                <span
+                  className={`map-card-pinyin${
+                    currentLevel.item.pinyin.length >= 4 ? ' is-long' : ''
+                  }`}
+                >
+                  {currentLevel.item.pinyin}
+                </span>
                 <span className="map-card-pic" aria-hidden="true">
                   <Illustration word={currentLevel.item.example.word} />
                 </span>
@@ -318,10 +324,20 @@ export function MapPage({ learned, onComplete }: MapPageProps) {
                 <p className="map-card-kicker">
                   第 {currentLevel.index + 1} 关 · {currentLevel.group.title} · {currentLevel.theme.worldName}
                 </p>
-                <h2 className="map-card-title">认识 {currentLevel.item.pinyin}</h2>
+                <h2 className="map-card-title">
+                  {currentLevel.item.tone?.review
+                    ? '声调大挑战'
+                    : `认识 ${currentLevel.item.pinyin}`}
+                </h2>
                 <p className="map-card-sub">
-                  例词：{currentLevel.item.example.word}
-                  <span> {currentLevel.item.example.pinyin}</span>
+                  {currentLevel.item.tone?.review ? (
+                    '听一听读音，选出正确的声调'
+                  ) : (
+                    <>
+                      例词：{currentLevel.item.example.word}
+                      <span> {currentLevel.item.example.pinyin}</span>
+                    </>
+                  )}
                 </p>
               </div>
               <button

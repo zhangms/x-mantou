@@ -5,10 +5,10 @@ import { speak, unlockSpeech } from '../lib/speech';
 import { Icon } from './Icon';
 
 const W = 320;
-const H = 240;
-const LINES = [40, 92, 160, 212];
+const H = 300;
+const LINES = [38, 86, 198, 264];
 const BASELINE = LINES[2];
-const FONT_SIZE = 160;
+const FONT_SIZE = 220;
 const PASS_COVERAGE = 0.6;
 const REVIEW_DELAY_MS = 1200;
 
@@ -21,8 +21,8 @@ type Stroke = Point[];
 
 function pinyinFont(): string {
   const family =
-    getComputedStyle(document.documentElement).getPropertyValue('--font-pinyin-hand').trim() || 'cursive';
-  return `700 ${FONT_SIZE}px ${family}`;
+    getComputedStyle(document.documentElement).getPropertyValue('--font-pinyin').trim() || 'sans-serif';
+  return `900 ${FONT_SIZE}px ${family}`;
 }
 
 function drawBase(ctx: CanvasRenderingContext2D, pinyin: string) {
@@ -63,11 +63,11 @@ function drawStrokes(ctx: CanvasRenderingContext2D, strokes: Stroke[]) {
   ctx.lineJoin = 'round';
   ctx.strokeStyle = '#6b4ce6';
   ctx.fillStyle = '#6b4ce6';
-  ctx.lineWidth = 10;
+  ctx.lineWidth = 12;
   for (const stroke of strokes) {
     if (stroke.length === 1) {
       ctx.beginPath();
-      ctx.arc(stroke[0].x, stroke[0].y, 5, 0, Math.PI * 2);
+      ctx.arc(stroke[0].x, stroke[0].y, 6, 0, Math.PI * 2);
       ctx.fill();
       continue;
     }
@@ -103,11 +103,11 @@ function traceCoverage(pinyin: string, strokes: Stroke[]): number {
   inkedCtx.lineJoin = 'round';
   inkedCtx.strokeStyle = '#000';
   inkedCtx.fillStyle = '#000';
-  inkedCtx.lineWidth = 30;
+  inkedCtx.lineWidth = 36;
   for (const stroke of strokes) {
     if (stroke.length === 1) {
       inkedCtx.beginPath();
-      inkedCtx.arc(stroke[0].x, stroke[0].y, 15, 0, Math.PI * 2);
+      inkedCtx.arc(stroke[0].x, stroke[0].y, 18, 0, Math.PI * 2);
       inkedCtx.fill();
       continue;
     }

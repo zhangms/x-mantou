@@ -35,6 +35,7 @@ export type PictureId =
   | 'head'
   | 'angry'
   | 'goose'
+  | 'swan'
   | 'turtle'
   | 'fish'
   | 'rabbit'
@@ -100,6 +101,8 @@ export type PictureId =
   | 'honey'
   | 'flag'
   | 'wind'
+  | 'pull'
+  | 'torch'
   | 'walk'
   | 'up';
 
@@ -117,6 +120,7 @@ export const PICTURE_MOTION: Record<PictureId, MotionKind> = {
   head: 'wiggle',
   angry: 'shake',
   goose: 'swim',
+  swan: 'float',
   turtle: 'swim',
   fish: 'swim',
   rabbit: 'hop',
@@ -182,6 +186,8 @@ export const PICTURE_MOTION: Record<PictureId, MotionKind> = {
   honey: 'bounce',
   flag: 'flutter',
   wind: 'sway',
+  pull: 'bounce',
+  torch: 'flicker',
   walk: 'gallop',
   up: 'float',
 };
@@ -193,6 +199,8 @@ export const PICTURE_BY_WORD: Record<string, PictureId> = {
   妈: 'mother',
   外婆: 'grandma',
   爸爸: 'man',
+  拔: 'pull',
+  火把: 'torch',
   我: 'child',
   弟弟: 'younger',
   哥哥: 'brother',
@@ -214,7 +222,7 @@ export const PICTURE_BY_WORD: Record<string, PictureId> = {
   气: 'wind',
   // Animals
   鹅: 'goose',
-  天鹅: 'goose',
+  天鹅: 'swan',
   乌龟: 'turtle',
   鱼: 'fish',
   鲤鱼: 'fish',

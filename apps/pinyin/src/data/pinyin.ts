@@ -1,8 +1,18 @@
+import type { ToneNumber } from '../lib/tone';
+
 export type GroupTone = 'blue' | 'orange' | 'pink' | 'purple' | 'green';
 
 export interface PinyinExample {
   word: string;
   pinyin: string;
+}
+
+export interface ToneExercise {
+  /** Plain syllable such as 'ba' or 'ma' whose four tones are the choices. */
+  base: string;
+  tone: ToneNumber;
+  /** Mixed ba/ma challenge: pick a random base and tone when opened. */
+  review?: boolean;
 }
 
 export interface PinyinItem {
@@ -11,6 +21,8 @@ export interface PinyinItem {
   /** Text handed to speech synthesis so the letter is read the way it is taught. */
   say: string;
   example: PinyinExample;
+  /** Present on tone-learning challenge levels. */
+  tone?: ToneExercise;
 }
 
 export interface PinyinGroup {
@@ -78,15 +90,94 @@ export const PINYIN_GROUPS: PinyinGroup[] = [
     ],
   },
   {
-    id: 'initials',
-    title: '声母',
-    hint: '声母读得又轻又短，和韵母手拉手，就能拼成音节。',
+    id: 'initials-bpmf',
+    title: '声母 b p m f',
+    hint: '先认识 b、p、m、f 四个声母，读得又轻又短。',
     tone: 'blue',
     items: [
       { id: 'initial:b', pinyin: 'b', say: '玻', example: { word: '笔', pinyin: 'bǐ' } },
       { id: 'initial:p', pinyin: 'p', say: '坡', example: { word: '苹果', pinyin: 'píng guǒ' } },
       { id: 'initial:m', pinyin: 'm', say: '摸', example: { word: '妈妈', pinyin: 'mā ma' } },
       { id: 'initial:f', pinyin: 'f', say: '佛', example: { word: '飞机', pinyin: 'fēi jī' } },
+    ],
+  },
+  {
+    id: 'tones',
+    title: '声调',
+    hint: '学完 b、p、m、f，用 ba 和 ma 的四声听一听、选一选。',
+    tone: 'green',
+    items: [
+      {
+        id: 'tone:ba-1',
+        pinyin: 'bā',
+        say: '八',
+        example: { word: '八', pinyin: 'bā' },
+        tone: { base: 'ba', tone: 1 },
+      },
+      {
+        id: 'tone:ba-2',
+        pinyin: 'bá',
+        say: '拔',
+        example: { word: '拔', pinyin: 'bá' },
+        tone: { base: 'ba', tone: 2 },
+      },
+      {
+        id: 'tone:ba-3',
+        pinyin: 'bǎ',
+        say: '把',
+        example: { word: '火把', pinyin: 'huǒ bǎ' },
+        tone: { base: 'ba', tone: 3 },
+      },
+      {
+        id: 'tone:ba-4',
+        pinyin: 'bà',
+        say: '爸',
+        example: { word: '爸爸', pinyin: 'bà ba' },
+        tone: { base: 'ba', tone: 4 },
+      },
+      {
+        id: 'tone:ma-1',
+        pinyin: 'mā',
+        say: '妈',
+        example: { word: '妈妈', pinyin: 'mā ma' },
+        tone: { base: 'ma', tone: 1 },
+      },
+      {
+        id: 'tone:ma-2',
+        pinyin: 'má',
+        say: '麻',
+        example: { word: '麻', pinyin: 'má' },
+        tone: { base: 'ma', tone: 2 },
+      },
+      {
+        id: 'tone:ma-3',
+        pinyin: 'mǎ',
+        say: '马',
+        example: { word: '马', pinyin: 'mǎ' },
+        tone: { base: 'ma', tone: 3 },
+      },
+      {
+        id: 'tone:ma-4',
+        pinyin: 'mà',
+        say: '骂',
+        example: { word: '骂', pinyin: 'mà' },
+        tone: { base: 'ma', tone: 4 },
+      },
+      {
+        id: 'tone:review',
+        pinyin: 'bā·mā',
+        say: '八',
+        example: { word: '星星', pinyin: 'bā·mā' },
+        tone: { base: 'ba', tone: 1, review: true },
+      },
+    ],
+  },
+  {
+    id: 'initials',
+    title: '声母',
+    hint: '剩下的声母读得又轻又短，和韵母手拉手，就能拼成音节。',
+    tone: 'blue',
+    items: [
       { id: 'initial:d', pinyin: 'd', say: '得', example: { word: '弟弟', pinyin: 'dì di' } },
       { id: 'initial:t', pinyin: 't', say: '特', example: { word: '兔子', pinyin: 'tù zi' } },
       { id: 'initial:n', pinyin: 'n', say: '讷', example: { word: '鸟', pinyin: 'niǎo' } },
@@ -108,6 +199,7 @@ export const PINYIN_GROUPS: PinyinGroup[] = [
       { id: 'initial:w', pinyin: 'w', say: '乌', example: { word: '蜗牛', pinyin: 'wō niú' } },
     ],
   },
+
   {
     id: 'compound-finals',
     title: '复韵母',
