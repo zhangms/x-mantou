@@ -463,7 +463,7 @@ function NormalizationCard() {
   return (
     <article className="basics-card">
       <p>
-        如果某个特征（Feature）取值是 0~10000，另一个是 0~1，梯度下降（Gradient Descent）会被大尺度特征主导，距离类算法也会偏科。标准化（Standardization）把数据中心化（Centering）并缩放到相近范围，不改变分布形状，只改变坐标尺度。
+        如果某个特征（Feature）取值是 0~10000，另一个是 0~1，数值大的特征会主导计算结果，距离类算法也会偏科。标准化（Standardization）把数据中心化（Centering）并缩放到相近范围，不改变分布形状，只改变坐标尺度。
       </p>
       <div className="basics-example">
         <strong>生活例子：比较体检指标</strong>
@@ -665,13 +665,13 @@ function ConditionNumberCard() {
       <div className="basics-example">
         <strong>生活例子：在极窄的山谷里找最低点</strong>
         <p>
-          山谷一个方向很陡、另一个方向很平（条件数大），梯度下降会在平的方向走得很慢、在陡的方向来回震荡；标准化让各方向尺度接近，条件数变小。
+          山谷一个方向很陡、另一个方向很平（条件数大），优化时会在平的方向走得很慢、在陡的方向来回震荡；把各方向尺度调均匀，条件数就会变小。
         </p>
       </div>
       <div className="basics-readout">
         <span>σmax = {stretch.toFixed(2)}，σmin = 1.00</span>
         <span>条件数 κ(A) = {stretch.toFixed(2)}</span>
-        <span>{stretch <= 2 ? '条件数较小：数值稳定' : stretch <= 5 ? '条件数中等：误差会被放大' : '条件数很大：接近病态，需标准化或正则化'}</span>
+        <span>{stretch <= 2 ? '条件数较小：数值稳定' : stretch <= 5 ? '条件数中等：误差会被放大' : '条件数很大：接近病态，需调整尺度或加惩罚项'}</span>
         <span>输入 1% 扰动最多可能放大为约 {(stretch * 1).toFixed(1)}% 解误差</span>
       </div>
     </article>
@@ -1250,7 +1250,7 @@ function RankCard() {
   return (
     <article className="basics-card">
       <p>
-        矩阵的秩（Rank）是线性无关的行向量或列向量的最大数量，表示矩阵包含多少维独立信息。秩等于矩阵行数时称为满秩，方阵才可逆；秩亏时方程没有唯一解，需要伪逆或正则化。
+        矩阵的秩（Rank）是线性无关的行向量或列向量的最大数量，表示矩阵包含多少维独立信息。秩等于矩阵行数时称为满秩，方阵才可逆；秩亏时方程没有唯一解，需要换用其他解法或删掉冗余列。
       </p>
       <code className="formula">rank(A) = 行空间维数 = 列空间维数 · 满秩方阵 ⇔ det(A) ≠ 0</code>
       <div className="basics-actions">
@@ -1581,7 +1581,7 @@ function LeastSquaresCard() {
   return (
     <article className="basics-card">
       <p>
-        当方程个数多于未知数、没有精确解时，最小二乘（Least Squares）找让残差平方和最小的参数。线性回归的解是正规方程 w = (XᵀX)⁻¹Xᵀy；矩阵的秩（Rank）决定 XᵀX 是否可逆，特征共线时它不可逆，就加上岭回归的 λI 变成稳定可逆。
+        当方程个数多于未知数、没有精确解时，最小二乘（Least Squares）找让残差平方和最小的参数。线性回归的解是正规方程 w = (XᵀX)⁻¹Xᵀy；矩阵的秩（Rank）决定 XᵀX 是否可逆，特征共线时它不可逆，就加上一个惩罚项 λI 变成稳定可逆。
       </p>
       <code className="formula">
         min ‖Xw - y‖² → w = (XᵀX)⁻¹Xᵀy · 秩不足时用 (XᵀX + λI)⁻¹Xᵀy
@@ -1638,7 +1638,7 @@ function LeastSquaresCard() {
       <div className="basics-example">
         <strong>生活例子：用直线预测房价</strong>
         <p>
-          数据点不会刚好落在一条直线上，最小二乘选择让所有竖直误差平方和最小的直线；如果两个特征完全线性相关（秩不足），就存在无数条同样的最优线，必须加正则化或删掉冗余特征。
+          数据点不会刚好落在一条直线上，最小二乘选择让所有竖直误差平方和最小的直线；如果两个特征完全线性相关（秩不足），就存在无数条同样的最优线，必须加惩罚项或删掉冗余特征。
         </p>
       </div>
       <div className="basics-readout">

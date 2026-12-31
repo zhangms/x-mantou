@@ -99,8 +99,8 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
   'least-squares': {
     level: 'advanced',
     memory: '最小二乘找让残差平方和最小的参数，正规方程需要 XᵀX 可逆。',
-    pitfall: '特征共线导致秩不足时仍硬求逆，应该删特征或加正则化。',
-    selfCheck: '岭回归为什么能解决 XᵀX 不可逆的问题？',
+    pitfall: '特征共线导致秩不足时仍硬求逆，应该删特征或加惩罚项。',
+    selfCheck: 'XᵀX 不可逆时，最小二乘解还唯一吗？可以怎么处理？',
   },
   eigen: {
     level: 'advanced',
@@ -123,8 +123,8 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
   normalization: {
     level: 'core',
     memory: '标准化把每个特征变成均值 0、方差 1，让不同量纲公平参与计算。',
-    pitfall: '在划分训练/测试集之前用全量数据算均值方差，造成数据泄漏。',
-    selfCheck: 'KNN 为什么对特征尺度特别敏感？',
+    pitfall: '在划分训练/测试集之前用全量数据算均值方差，会让测试信息提前泄露。',
+    selfCheck: '距离类算法为什么对特征尺度特别敏感？',
   },
   'pr-curve': {
     level: 'core',
@@ -189,7 +189,7 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
   'policy-gradient': {
     level: 'core',
     memory: '策略梯度不学 Q 值，而是用“奖励 × log 概率的梯度”直接提高高回报动作的概率。',
-    pitfall: '只用单次探索的即时奖励更新而忽略高方差；策略梯度需要基线、优势函数或 PPO 裁剪来稳定训练。',
+    pitfall: '只用单次探索的即时奖励更新而忽略高方差；策略梯度需要基线、优势函数或限制更新幅度来稳定训练。',
     selfCheck: '策略梯度更新后，获得高奖励的动作被选中的概率会变大还是变小？',
   },
   expectation: {
@@ -201,7 +201,7 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
   distribution: {
     level: 'core',
     memory: '伯努利描述二值事件，高斯描述围绕均值对称的连续值。',
-    pitfall: '不管数据形态随便选分布，会让似然函数和损失函数与实际不符。',
+    pitfall: '不管数据形态随便选分布，会让似然函数和误差衡量方式与实际不符。',
     selfCheck: '逻辑回归的标签服从哪种分布？',
   },
   softmax: {
@@ -237,7 +237,7 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
   gini: {
     level: 'advanced',
     memory: 'Gini 不纯度和信息增益都奖励把节点划分得更纯。',
-    pitfall: '只看划分后的纯度不看子节点样本量，导致只剩一个样本的过拟合划分。',
+    pitfall: '只看划分后的纯度不看子节点样本量，可能把少量样本单独切开，换一批数据就不准。',
     selfCheck: '节点全是一类时 Gini 不纯度是多少？',
   },
   sampling: {
@@ -255,7 +255,7 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
   'feature-crossing': {
     level: 'core',
     memory: '特征交叉把多个特征组合成新特征（x₁·x₂、比值、差值），显式表达单独特征看不出的交互关系。',
-    pitfall: '盲目组合所有特征导致维度爆炸和过拟合；交叉特征必须在训练集内构造并筛选。',
+    pitfall: '盲目组合所有特征会让特征数量爆炸、模型容易死记训练样本；交叉特征要少而精。',
     selfCheck: 'XOR 问题中，线性模型为什么单独用 x₁、x₂ 无法分开四类点？加入 x₁·x₂ 后呢？',
   },
   'multi-head': {
@@ -290,14 +290,14 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
   },
   'feature-selection': {
     level: 'core',
-    memory: '特征选择保留重要特征、剔除噪声冗余；必须在训练数据或交叉验证内部完成，防止泄露。',
-    pitfall: '先用全量数据算特征重要性再划分训练/测试集，会让测试集信息泄露导致评估虚高。',
-    selfCheck: 'L1 正则化为什么天然具有一定的特征选择作用？',
+    memory: '特征选择保留重要特征、剔除噪声冗余；只能使用训练部分的数据，不能提前看测试数据。',
+    pitfall: '先用全部数据算特征重要性，再划分训练和测试数据，会让测试信息提前混入，评估偏高。',
+    selfCheck: '为什么特征选择要在划分训练/测试数据之后、只用训练部分来做？',
   },
   'encoder-decoder': {
     level: 'core',
     memory: '编码器读完整输入序列生成上下文向量，解码器根据上下文和已生成 Token 逐步输出目标序列。',
-    pitfall: '以为解码器能一次看到完整输出；训练时用 teacher forcing，但推理时必须一个 Token 一个 Token 自回归生成。',
+    pitfall: '以为解码器能一次看到完整输出；训练时可以直接给正确的前一个词，但推理时必须一个词一个词自己生成。',
     selfCheck: '机器翻译中编码器和解码器各自负责什么？',
   },
   'gradient-clipping': {
@@ -309,7 +309,7 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
   'sequence-state': {
     level: 'core',
     memory: '序列模型每一步读入一个 Token，用隐藏状态 hₜ = f(hₜ₋₁, xₜ) 记住历史并传给下一步。',
-    pitfall: '以为隐藏状态越长记忆越好；普通 RNN 会有梯度消失，长依赖需要 LSTM/GRU 或注意力机制。',
+    pitfall: '以为隐藏状态越长记忆越好；普通 RNN 记不住太长的上文，长依赖需要专门的门控结构或注意力。',
     selfCheck: 'RNN 处理句子时，当前隐藏状态依赖哪两部分信息？',
   },
   'early-stopping': {
@@ -346,25 +346,25 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
     level: 'advanced',
     memory: 'Batch Norm 跨样本归一化，Layer Norm 跨特征归一化。',
     pitfall: '把 Batch Norm 和 Layer Norm 的统计维度搞反，或训练/推理时统计量处理不当。',
-    selfCheck: 'Transformer 为什么更常用 Layer Norm 而不是 Batch Norm？',
+    selfCheck: '处理长度不固定的序列时，为什么 Layer Norm 更常用？',
   },
   convolution: {
     level: 'core',
-    memory: '卷积用共享小窗口滑动提取局部特征，池化压缩尺寸。',
+    memory: '卷积用共享小窗口滑动提取局部特征，输出一张新的特征图。',
     pitfall: '以为卷积核是每个位置都不同；参数共享正是它省参数的关键。',
     selfCheck: '3×3 卷积核在 5×5 输入上滑动，输出特征图多大？',
   },
   positional: {
     level: 'advanced',
-    memory: '位置编码把顺序信息注入表示，弥补自注意力不感知顺序的缺陷。',
+    memory: '位置编码把顺序信息注入表示，让模型知道词的先后顺序。',
     pitfall: '以为把位置编码加到词嵌入上以后，打乱输入顺序模型仍然分不清。',
-    selfCheck: '自注意力为什么需要位置编码？',
+    selfCheck: '句子中词的先后顺序为什么需要额外表示？',
   },
   qkv: {
     level: 'advanced',
     memory: 'Q 想找什么，K 提供匹配标签，V 是取回的内容。',
     pitfall: '把 Q、K、V 当成同一个向量；它们来自不同投影矩阵，作用完全不同。',
-    selfCheck: '注意力权重是用什么和什么做点积得到的？',
+    selfCheck: 'Q 和 K 做点积得到的是什么分数？',
   },
   attention: {
     level: 'core',
@@ -501,7 +501,7 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
   convexity: {
     level: 'advanced',
     memory: '凸函数像碗，局部最优就是全局最优；非凸函数可能有很多谷底。',
-    pitfall: '以为梯度下降一定找到全局最优，非凸问题结果依赖初始点和学习率。',
+    pitfall: '以为优化算法一定找到全局最优，非凸问题结果依赖初始点和学习率。',
     selfCheck: '线性回归的均方误差损失是凸函数吗？',
   },
   'gradient-descent': {
@@ -530,9 +530,9 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
   },
   'data-split': {
     level: 'core',
-    memory: '训练集学参数，验证集调超参，测试集最后评一次。',
-    pitfall: '用测试集调参或做特征选择，导致评估结果虚高（数据泄漏）。',
-    selfCheck: 'K 折交叉验证每一折中验证集占多少？',
+    memory: '训练集学参数，验证集调模型设置，测试集最后评一次。',
+    pitfall: '用测试集调参或做特征选择，导致评估结果虚高。',
+    selfCheck: '训练集、验证集、测试集分别用来做什么？',
   },
   overfitting: {
     level: 'core',
@@ -543,7 +543,7 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
   'bias-variance': {
     level: 'advanced',
     memory: '模型太简单偏差高，太复杂方差高；总误差是两者权衡。',
-    pitfall: '只会一味增加模型复杂度，忽略了方差上升和更多数据/正则化的作用。',
+    pitfall: '只会一味增加模型复杂度，忽略了方差上升和更多数据/约束模型的作用。',
     selfCheck: '随机森林主要通过降低偏差还是方差来提升效果？',
   },
   ensemble: {
@@ -567,7 +567,7 @@ export const BASIC_GUIDES: Record<string, BasicGuide> = {
   metrics: {
     level: 'core',
     memory: '精确率看“报出来的准不准”，召回率看“该找的有没有漏”。',
-    pitfall: '类别不平衡时只看准确率，或只优化一个指标忽略业务代价。',
+    pitfall: '两类样本数量差很多时只看准确率，或只优化一个指标忽略业务代价。',
     selfCheck: '把阈值调高时，召回率通常上升还是下降？',
   },
   'regression-metrics': {

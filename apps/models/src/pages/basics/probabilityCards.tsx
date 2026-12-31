@@ -114,7 +114,7 @@ function SoftmaxCard() {
       </div>
       <div className="basics-readout">
         <span>概率之和 = {probabilities.reduce((sum, value) => sum + value, 0).toFixed(2)}</span>
-        <span>真实类别概率越接近 1，交叉熵损失越接近 0</span>
+        <span>真实类别概率越接近 1，交叉熵越接近 0</span>
       </div>
     </article>
   );

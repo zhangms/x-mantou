@@ -1109,7 +1109,7 @@ function EncoderDecoderCard() {
       <div className="basics-example">
         <strong>生活例子：现场翻译</strong>
         <p>
-          译员先听完整句中文并在脑中形成语义摘要（编码器上下文），再用英文一个词接一个词地说出翻译（解码器自回归生成）。
+          译员先听完整句中文并在脑中形成语义摘要（编码器上下文），再用英文一个词接一个词地说出翻译。
         </p>
       </div>
       <div className="basics-readout">
@@ -1118,7 +1118,7 @@ function EncoderDecoderCard() {
         <span>
           已生成：{step === 0 ? '（空）' : targetTokens.slice(0, step).join(' ')}
         </span>
-        <span>训练时用真实前缀（teacher forcing），推理时用自己的预测前缀</span>
+        <span>训练时直接给正确的前一个词，推理时只能用自己的预测</span>
       </div>
     </article>
   );

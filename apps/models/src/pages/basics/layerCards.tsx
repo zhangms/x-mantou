@@ -188,12 +188,12 @@ function ConvolutionCard() {
   return (
     <article className="basics-card">
       <p>
-        卷积（Convolution）用同一个 3×3 卷积核（Kernel）在输入上滑动，每个位置把窗口内数字与核逐项相乘再求和，得到输出特征图（Feature Map）。卷积核参数在所有位置共享，因此能用很少参数捕捉边缘、纹理；池化（Pooling）再对局部区域取最大值或平均值，缩小尺寸并保留最显著特征。
+        卷积（Convolution）用同一个 3×3 卷积核（Kernel）在输入上滑动，每个位置把窗口内数字与核逐项相乘再求和，得到输出特征图（Feature Map）。卷积核参数在所有位置共享，因此能用很少参数捕捉边缘、纹理。
       </p>
       <div className="basics-example">
         <strong>生活例子：找照片里的竖线</strong>
         <p>
-          拿一个 3×3 的“小印章”（卷积核）在照片上逐格滑动，每次把覆盖的像素与印章数字相乘求和，就能得到一条边缘特征图。池化像缩小缩略图，每 2×2 块只留下最明显的那个数。
+          拿一个 3×3 的“小印章”（卷积核）在照片上逐格滑动，每次把覆盖的像素与印章数字相乘求和，就能得到一条边缘特征图。
         </p>
       </div>
       <code className="formula">out[i,j] = Σₘ Σₙ input[i+m, j+n] · kernel[m,n]</code>
@@ -793,7 +793,7 @@ function SequenceStateCard() {
         <span>
           隐藏状态 h = [{hidden.map((value) => value.toFixed(2)).join(', ')}]
         </span>
-        <span>普通 RNN 长序列易梯度消失，长记忆用 LSTM/GRU 或注意力</span>
+        <span>普通 RNN 记不住太长的上文；长记忆可以用 LSTM/GRU 这类门控结构</span>
       </div>
     </article>
   );
@@ -918,7 +918,7 @@ function LinearLayerCard() {
         <span>
           y₂ = 0.5x₁ + 1.0x₂ − 0.3 = {y2.toFixed(2)}
         </span>
-        <span>线性层没有非线性；后面需要接激活函数</span>
+        <span>线性层没有非线性；后面需要再接一个弯折变换</span>
       </div>
     </article>
   );

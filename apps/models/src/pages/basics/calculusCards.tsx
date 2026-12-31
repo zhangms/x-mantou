@@ -167,7 +167,7 @@ function TaylorCard() {
   return (
     <article className="basics-card">
       <p>
-        泰勒展开（Taylor Expansion）在 x₀ 附近用多项式逼近原函数：一阶展开是一条切线，二阶展开多了一个二次曲率项。离 x₀ 越近近似越准；梯度下降用一阶近似，牛顿法用二阶近似。
+        泰勒展开（Taylor Expansion）在 x₀ 附近用多项式逼近原函数：一阶展开是一条切线，二阶展开多了一个二次曲率项。离 x₀ 越近近似越准；用直线近似还是加入弯曲修正，思想都来自这里。
       </p>
       <code className="formula">
         f(x) ≈ f(x₀) + f′(x₀)(x - x₀) + ½ f″(x₀)(x - x₀)²

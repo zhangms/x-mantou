@@ -478,7 +478,7 @@ function GradientVanishCard() {
   return (
     <article className="basics-card">
       <p>
-        反向传播时，梯度要沿每层链式相乘：如果每层的缩放系数小于 1，深层梯度会指数级衰减到 0（梯度消失）；大于 1 则会指数级放大（梯度爆炸）。残差连接、归一化、合适的初始化与梯度裁剪能让深层网络稳定训练。
+        反向传播时，梯度要沿每层链式相乘：如果每层的缩放系数小于 1，深层梯度会指数级衰减到 0（梯度消失）；大于 1 则会指数级放大（梯度爆炸）。残差连接、归一化和合适的初始化能让深层网络稳定训练。
       </p>
       <code className="formula">
         ∂L/∂w₁ = ∏ₗ ∂hₗ₊₁/∂hₗ · 梯度大小 ≈ gain^depth
@@ -610,7 +610,7 @@ function ConvexityCard() {
   return (
     <article className="basics-card">
       <p>
-        凸函数（Convex Function）的形状像一个碗，任意两点连线都在函数上方，只有一个全局最小值；非凸函数（Non-convex）有很多山谷，梯度下降结果会依赖初始位置。逻辑回归、线性回归损失是凸的，深度网络是非凸的。
+        凸函数（Convex Function）的形状像一个碗，任意两点连线都在函数上方，只有一个全局最小值；非凸函数（Non-convex）有很多山谷，从不同起点出发可能停在不同的谷底。逻辑回归、线性回归损失是凸的，深度网络是非凸的。
       </p>
       <code className="formula">
         凸：f(λx+(1-λ)y) ≤ λf(x)+(1-λ)f(y) · 凸函数局部最优 = 全局最优

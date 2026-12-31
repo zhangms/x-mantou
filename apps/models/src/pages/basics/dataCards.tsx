@@ -338,7 +338,7 @@ function DataLeakageCard() {
       <div className="basics-readout">
         <span>{isLeak ? '错误做法：划分前对全量数据 fit 预处理器' : '正确做法：划分后只在训练集 fit，再 transform 验证/测试集'}</span>
         <span>同一模型：泄露评估 {isLeak ? '0.98' : '0.86'} 对比真实泛化</span>
-        <span>预处理、特征选择、超参数选择都必须防止使用验证/测试集信息</span>
+        <span>预处理、特征选择、模型设置选择都必须防止使用验证/测试集信息</span>
       </div>
     </article>
   );
@@ -640,7 +640,7 @@ function DataAugmentationCard() {
   return (
     <article className="basics-card">
       <p>
-        数据增强（Data Augmentation）通过对现有训练样本做保持语义的变换来生成更多样本：图像可以翻转、裁剪、旋转、加噪，文本可以同义替换或回译。它不增加新标注，却能扩大数据多样性、减少过拟合。验证集和测试集不能做随机增强，否则评估会偏离真实分布。
+        数据增强（Data Augmentation）通过对现有训练样本做保持语义的变换来生成更多样本：图像可以翻转、裁剪、旋转、加噪，文本可以同义替换或回译。它不增加新标注，却能扩大数据多样性、减少死记训练样本。验证集和测试集不能做随机增强，否则评估会偏离真实分布。
       </p>
       <code className="formula">
         增强只在训练集 → 多样变化 → 模型学到更稳定特征；测试集保持原始
@@ -715,7 +715,7 @@ function FeatureSelectionCard() {
   return (
     <article className="basics-card">
       <p>
-        特征选择（Feature Selection）是从候选特征中保留真正有预测价值的列、去掉无关噪声和冗余列。无关特征会增加过拟合风险和计算量，还可能让模型学到偶然规律。常用过滤法（相关性/方差）、包裹法（逐步选择）和嵌入法（L1 正则、树模型重要性）。重要：特征选择只能使用训练集或交叉验证内部数据，否则会造成数据泄露。
+        特征选择（Feature Selection）是从候选特征中保留真正有预测价值的列、去掉无关噪声和冗余列。无关特征会增加噪声和计算量，还可能让模型死记偶然规律。常用过滤法（相关性/方差）、包裹法（逐步选择）和嵌入法（L1 惩罚、模型重要性）。重要：特征选择只能使用训练部分的数据，不能提前用测试数据。
       </p>
       <code className="formula">
         特征重要性排序 → 选择 top-k 或阈值筛选 → 只用验证/测试集评估最终模型
@@ -751,9 +751,9 @@ function FeatureSelectionCard() {
         <span>验证集估计分数 = {score.toFixed(2)}</span>
         <span>
           {selectedCount <= 2
-            ? '特征太少：可能欠拟合，信息不足'
+            ? '特征太少：信息不足，模型学不到规律'
             : selectedCount >= 4
-              ? '包含低重要性/噪声特征：可能引入过拟合'
+              ? '包含低重要性/噪声特征：可能让模型死记噪声'
               : '特征数量较合适：保留主要信息'}
         </span>
         <span>特征重要性必须在训练集上计算，避免测试集泄露</span>

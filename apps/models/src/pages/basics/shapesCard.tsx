@@ -210,7 +210,7 @@ export function ShapesCard() {
       <div className="basics-example">
         <strong>转置（Transpose）：行列互换</strong>
         <p>
-          转置把矩阵的第 i 行变成第 i 列，形状 (m, n) 变成 (n, m)。它满足 (Aᵀ)ᵀ = A，以及矩阵乘积的转置 (A·B)ᵀ = Bᵀ·Aᵀ；注意力里的 Q·Kᵀ 就是用转置让 K 的列和 Q 的行对齐。
+          转置把矩阵的第 i 行变成第 i 列，形状 (m, n) 变成 (n, m)。它满足 (Aᵀ)ᵀ = A，以及矩阵乘积的转置 (A·B)ᵀ = Bᵀ·Aᵀ。
         </p>
         <div className="matrix-work">
           <div>
@@ -280,7 +280,7 @@ export function ShapesCard() {
       <div className="basics-example">
         <strong>变形（Reshape / Flatten）：换个形状看同一组数</strong>
         <p>
-          变形只改变维度的排列，不改变元素总数和内存中的行优先（Row-major）顺序；Flatten 就是把高维张量拉平成一条一维向量，常见于卷积层到全连接层之间。
+          变形只改变维度的排列，不改变元素总数和内存中的行优先（Row-major）顺序；Flatten 就是把高维张量拉平成一条一维向量。
         </p>
         <div className="matrix-work">
           <div>
@@ -357,8 +357,6 @@ export function ShapesCard() {
         </div>
       </div>
       <div className="basics-readout">
-        <span>向量范数 L1 Norm: ‖[3,4]‖₁ = 7</span>
-        <span>L2 Norm: ‖[3,4]‖₂ = 5</span>
         <span>元素总数 = 各维长度相乘</span>
       </div>
     </article>

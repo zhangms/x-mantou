@@ -12,7 +12,7 @@ const STAGES: Stage[] = [
     label: '数据特征',
     english: 'Data',
     representative: 'sample-feature',
-    concepts: ['sample-feature', 'data-cleaning', 'one-hot', 'tokenization', 'feature-selection', 'data-augmentation', 'shapes'],
+    concepts: ['sample-feature', 'data-split', 'data-leakage', 'data-cleaning', 'one-hot', 'tokenization', 'feature-selection', 'data-augmentation', 'shapes'],
   },
   {
     id: 'linear',
@@ -33,14 +33,14 @@ const STAGES: Stage[] = [
     label: '概率建模',
     english: 'Probability',
     representative: 'softmax',
-    concepts: ['distribution', 'expectation', 'joint-independent', 'covariance', 'softmax', 'sampling', 'lln-clt', 'confidence-interval', 'mle', 'em', 'bayes', 'markov', 'probability', 'gini'],
+    concepts: ['distribution', 'expectation', 'joint-independent', 'covariance', 'bayes', 'probability', 'softmax', 'gini', 'sampling', 'lln-clt', 'confidence-interval', 'mle', 'em', 'markov'],
   },
   {
     id: 'network',
     label: '网络结构',
     english: 'Network',
     representative: 'activation',
-    concepts: ['linear-layer', 'activation', 'decision-boundary', 'feature-crossing', 'normalization-layer', 'convolution', 'pooling', 'sequence-state', 'positional', 'qkv', 'attention-mask', 'attention', 'multi-head', 'feed-forward', 'residual', 'transformer-block', 'sentence-vector', 'encoder-decoder', 'autoregressive', 'weight-initialization'],
+    concepts: ['linear-layer', 'activation', 'decision-boundary', 'feature-crossing', 'normalization-layer', 'convolution', 'pooling', 'sequence-state', 'positional', 'qkv', 'attention', 'attention-mask', 'multi-head', 'feed-forward', 'residual', 'transformer-block', 'sentence-vector', 'autoregressive', 'encoder-decoder'],
   },
   {
     id: 'loss',
@@ -61,21 +61,21 @@ const STAGES: Stage[] = [
     label: '参数更新',
     english: 'Optimize',
     representative: 'gradient-descent',
-    concepts: ['convexity', 'gradient-descent', 'optimizer', 'lr-schedule', 'gradient-vanishing', 'gradient-clipping'],
+    concepts: ['convexity', 'gradient-descent', 'optimizer', 'lr-schedule', 'gradient-vanishing', 'weight-initialization', 'gradient-clipping'],
   },
   {
     id: 'evaluate',
     label: '泛化评估',
     english: 'Evaluate',
     representative: 'metrics',
-    concepts: ['data-split', 'data-leakage', 'cross-validation', 'hyperparameter', 'overfitting', 'bias-variance', 'ensemble', 'regularization', 'dropout', 'early-stopping', 'metrics', 'class-imbalance', 'roc-auc', 'pr-curve', 'calibration', 'regression-metrics'],
+    concepts: ['cross-validation', 'hyperparameter', 'overfitting', 'bias-variance', 'ensemble', 'regularization', 'dropout', 'early-stopping', 'metrics', 'class-imbalance', 'roc-auc', 'pr-curve', 'calibration', 'regression-metrics'],
   },
   {
     id: 'rl',
     label: '强化学习',
     english: 'Reinforcement',
     representative: 'rl-loop',
-    concepts: ['rl-loop', 'exploration', 'value-bellman', 'q-value', 'on-off-policy', 'policy-gradient', 'actor-critic'],
+    concepts: ['rl-loop', 'exploration', 'value-bellman', 'q-value', 'policy-gradient', 'on-off-policy', 'actor-critic'],
   },
 ];
 

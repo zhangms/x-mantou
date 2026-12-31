@@ -223,7 +223,7 @@ function MetricsCard() {
   return (
     <article className="basics-card">
       <p>
-        分类阈值（Threshold）决定把哪些样本判为正类：调高阈值更保守，精确率（Precision）可能上升但召回率（Recall）下降；调低阈值则相反。准确率（Accuracy）会被类别不平衡（Class Imbalance）误导，所以还要结合精确率、召回率和 F1 一起看。
+        分类阈值（Threshold）决定把哪些样本判为正类：调高阈值更保守，精确率（Precision）可能上升但召回率（Recall）下降；调低阈值则相反。两类数量差很多时，准确率会被多数类带偏，所以还要结合精确率、召回率和 F1 一起看。
       </p>
       <div className="basics-example">
         <strong>生活例子：疾病筛查</strong>
@@ -345,16 +345,14 @@ function MetricsCard() {
 
 
 function DataSplitCard() {
-  const [folds, setFolds] = useState(5);
   const blocks = Array.from({ length: 10 }, (_, index) => index);
-  const foldRows = Array.from({ length: folds }, (_, fold) => fold);
   return (
     <article className="basics-card">
       <p>
-        模型在训练集上拟合参数，在验证集（Validation Set）上选超参数和早停，最后只在测试集（Test Set）上评估一次。K 折交叉验证把数据分成 K 份，轮流拿 1 份做验证、其余做训练，结果更稳定，也能避免偶然分到好验证集。
+        模型在训练集上拟合参数，在验证集（Validation Set）上选模型设置和停止时机，最后只在测试集（Test Set）上评估一次。三部分数据各司其职，谁也不能代替谁。
       </p>
       <code className="formula">
-        训练集 Training Set · 验证集 Validation Set · 测试集 Test Set · K-Fold Cross-Validation
+        训练集 Training Set · 验证集 Validation Set · 测试集 Test Set
       </code>
       <div className="basics-example">
         <strong>数据划分示意</strong>
@@ -380,42 +378,9 @@ function DataSplitCard() {
         </div>
       </div>
       <div className="basics-example">
-        <strong>{folds} 折交叉验证（每次高亮验证折）</strong>
-        <div
-          className="kfold-grid"
-          style={{ gridTemplateColumns: `repeat(${folds}, minmax(0, 1fr))` }}
-        >
-          {foldRows.map((fold) =>
-            Array.from({ length: folds }, (_, column) => (
-              <span
-                key={`fold-${fold}-${column}`}
-                className={
-                  column === fold ? 'kfold-cell kfold-cell-validation' : 'kfold-cell'
-                }
-              >
-                {column === fold ? '验证' : '训练'}
-              </span>
-            )),
-          )}
-        </div>
-      </div>
-      <div className="basics-controls">
-        <label className="basics-control">
-          <span>折数 K = {folds}</span>
-          <input
-            type="range"
-            min="3"
-            max="5"
-            step="1"
-            value={folds}
-            onChange={(event) => setFolds(Number(event.target.value))}
-          />
-        </label>
-      </div>
-      <div className="basics-example">
         <strong>生活例子：模拟考与高考</strong>
         <p>
-          练习题用来学习（训练集），模拟考/月考用来调整复习策略和估分（验证集），真正的高考只考一次（测试集）。如果提前偷看高考题，成绩就不再代表真实水平，这就是数据泄漏（Data Leakage）。
+          练习题用来学习（训练集），模拟考/月考用来调整复习策略和估分（验证集），真正的高考只考一次（测试集）。如果提前偷看高考题，成绩就不再代表真实水平。
         </p>
       </div>
     </article>
@@ -929,7 +894,7 @@ function ClassImbalanceCard() {
   return (
     <article className="basics-card">
       <p>
-        类别不平衡（Class Imbalance）指正负样本数量差距悬殊。此时准确率会被多数类主导：100 个样本中 95 个负类、5 个正类，全部猜负也有 95% 准确率，却一个正样本都没找到，召回率为 0。应结合精确率、召回率、F1、AUC 评估，并通过重采样、类别权重或调整阈值应对。
+        类别不平衡（Class Imbalance）指正负样本数量差距悬殊。此时准确率会被多数类主导：100 个样本中 95 个负类、5 个正类，全部猜负也有 95% 准确率，却一个正样本都没找到，召回率为 0。应结合精确率、召回率、F1 等指标评估，并通过重采样、类别权重或调整阈值应对。
       </p>
       <code className="formula">精确率 = TP/(TP+FP) · 召回率 = TP/(TP+FN) · F1 = 2PR/(P+R)</code>
       <div className="basics-controls">
