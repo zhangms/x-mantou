@@ -69,7 +69,7 @@ export function LearnPage({ groups, learned, onToggleLearned, variant = 'basic' 
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
     sfx.tap();
-    speak(`${item.say}，${item.example.word}`);
+    speak(item.say);
   }
 
   function toggleSelectedLearned() {
@@ -295,8 +295,8 @@ export function LearnPage({ groups, learned, onToggleLearned, variant = 'basic' 
                 <div className="dialog-actions">
                   <SpeakerButton
                     className="icon-action icon-action-primary icon-action-xl"
-                    text={`${selection.item.say}，${selection.item.example.word}`}
-                    label={`听一听 ${selection.item.pinyin}，${selection.item.example.word}`}
+                    text={selection.item.say}
+                    label={`听一听 ${selection.item.pinyin}`}
                     caption="听一听"
                   />
                 </div>
