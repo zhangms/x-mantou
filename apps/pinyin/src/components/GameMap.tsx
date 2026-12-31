@@ -606,6 +606,25 @@ function createTerrainTexture(
     softBlob(cx, cy, rx, ry, palette.base[0], 0.96);
     softBlob(cx, cy, rx * 0.8, ry * 0.86, palette.base[0], 0.35);
 
+    // Wavy side lobes so tall regions never read as a straight vertical strip.
+    const sideLobes = 3 + Math.round(planeLength / 8);
+    const lobeRadiusY = clamp(ry * 0.18, 40, 145);
+    for (let i = 0; i < sideLobes; i += 1) {
+      const t = (i + 0.5) / sideLobes;
+      const y = cy + (t - 0.5) * ry * 1.28 + (rng() - 0.5) * 24;
+      for (const side of [-1, 1]) {
+        if (rng() < 0.14) continue;
+        softBlob(
+          cx + side * rx * (0.56 + (rng() - 0.5) * 0.12),
+          y,
+          rx * (0.32 + rng() * 0.1),
+          lobeRadiusY * (0.8 + rng() * 0.5),
+          palette.base[(i + (side > 0 ? 1 : 0)) % 2 === 0 ? 1 : 2],
+          0.38,
+        );
+      }
+    }
+
     // Painted texture and botanical details inside the clearing.
     ctx.save();
     ctx.beginPath();
@@ -1091,9 +1110,14 @@ export function GameMap({
     ground.position.set(0, 0.095, -190);
     scene.add(ground);
 
+    const patchMaterials: THREE.MeshBasicMaterial[] = [];
     const applyGroundTheme = () => {
       const isSpace = document.documentElement.dataset.theme === 'space';
       groundMat.color.set(isSpace ? '#2e3870' : '#dcebc9');
+      // Moonlit meadow clearing in space theme; bright pastel in candy theme.
+      for (const material of patchMaterials) {
+        material.color.set(isSpace ? '#cbc7e6' : '#ffffff');
+      }
     };
     applyGroundTheme();
     const themeObserver = new MutationObserver(applyGroundTheme);
@@ -1124,6 +1148,8 @@ export function GameMap({
           depthWrite: false,
         }),
       );
+      terrainMat.color.set(document.documentElement.dataset.theme === 'space' ? '#cbc7e6' : '#ffffff');
+      patchMaterials.push(terrainMat);
       const patchGeo = trackGeometry(new THREE.PlaneGeometry(planeWidth, planeLength));
       patchGeo.rotateX(-Math.PI / 2);
       const patch = new THREE.Mesh(patchGeo, terrainMat);
@@ -1723,6 +1749,29 @@ export function GameMap({
         }
       }
 
+      // Large outer meadow clusters for wide screens (off-screen on phones).
+      {
+        const span = Math.max(1, region.firstRowZ - region.lastRowZ);
+        const wideProps: [number, number, number][] = [
+          [-(7.3 + rng() * 1.3), region.firstRowZ - span * 0.3, 1.15 + rng() * 0.25],
+          [7.3 + rng() * 1.3, region.firstRowZ - span * 0.72, 1.15 + rng() * 0.25],
+        ];
+        for (const [wx, wz, wscale] of wideProps) {
+          if (kind === 'forest' || kind === 'mountain') {
+            addPine(wx, wz, wscale, pickColor(theme.foliage), pickColor(theme.foliage));
+          } else {
+            addTree(wx, wz, wscale, pickColor(theme.foliage), pickColor(theme.foliage));
+          }
+          addBush(
+            wx + (wx < 0 ? 0.85 : -0.85),
+            wz + 0.55,
+            wscale * 0.68,
+            pickColor(theme.foliage),
+            pickColor(theme.flowers),
+          );
+        }
+      }
+
       // One floating star accent per region.
       {
         const anchorLevel =
@@ -2077,7 +2126,7 @@ export function GameMap({
       const halfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
       const aspect = width / Math.max(1, height);
       const distanceForWidth = 4.6 / Math.max(0.25, halfFov * aspect);
-      return Math.max(24.8, distanceForWidth);
+      return Math.max(21.5, distanceForWidth);
     };
 
     const updateWorldPerPixel = () => {
@@ -2152,6 +2201,7 @@ export function GameMap({
     };
 
     const startTravel = (from: number, to: number) => {
+      flingVelocityZ = 0;
       const fromPos = levelPos(from);
       const toPos = levelPos(to);
       const distance = Math.hypot(toPos.x - fromPos.x, toPos.z - fromPos.z);
@@ -2219,12 +2269,18 @@ export function GameMap({
 
     const onMotionChange = () => {
       reducedMotion = motionQuery.matches;
-      if (reducedMotion) displayCameraZ = targetCameraZ;
+      if (reducedMotion) {
+        displayCameraZ = targetCameraZ;
+        flingVelocityZ = 0;
+        if (activeNodeGroup) activeNodeGroup.position.y = 0;
+        if (activeSprite) activeSprite.scale.set(1.755, 1.95, 1);
+      }
       dirty = true;
     };
     motionQuery.addEventListener?.('change', onMotionChange);
 
     focusOnRef.current = (index: number) => {
+      flingVelocityZ = 0;
       if (travel) {
         travel = null;
         travelGroup.visible = false;
@@ -2250,26 +2306,32 @@ export function GameMap({
     const raycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2();
     const canvas = renderer.domElement;
-    const pick = (clientX: number, clientY: number) => {
+    const findHitIndex = (clientX: number, clientY: number): number | null => {
       const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
+      if (!rect.width || !rect.height) return null;
       pointerNdc.set(
         ((clientX - rect.left) / rect.width) * 2 - 1,
         -((clientY - rect.top) / rect.height) * 2 + 1,
       );
       raycaster.setFromCamera(pointerNdc, camera);
       scene.updateMatrixWorld(true);
-      const hits = raycaster.intersectObjects(hitMeshes, false);
-      const first = hits[0];
-      if (!first) return;
+      const first = raycaster.intersectObjects(hitMeshes, false)[0];
+      if (!first) return null;
       const index = first.object.userData.levelIndex;
-      if (typeof index === 'number') onLevelSelectRef.current(index);
+      return typeof index === 'number' ? index : null;
+    };
+
+    const pick = (clientX: number, clientY: number) => {
+      const index = findHitIndex(clientX, clientY);
+      if (index !== null) onLevelSelectRef.current(index);
     };
 
     let pointerDownId: number | null = null;
     let startX = 0;
     let startY = 0;
     let lastY = 0;
+    let lastMoveTime = 0;
+    let flingVelocityZ = 0;
     let startTime = 0;
     let moved = false;
 
@@ -2280,6 +2342,8 @@ export function GameMap({
       startY = event.clientY;
       lastY = event.clientY;
       startTime = performance.now();
+      lastMoveTime = startTime;
+      flingVelocityZ = 0;
       moved = false;
       try {
         canvas.setPointerCapture(event.pointerId);
@@ -2298,7 +2362,12 @@ export function GameMap({
       }
       if (!moved) return;
       // Drag the map with the finger: pulling down brings future levels into view.
-      targetCameraZ = clamp(targetCameraZ - deltaY * worldPerPx, minCameraZ, maxCameraZ);
+      const deltaZ = -deltaY * worldPerPx;
+      const now = performance.now();
+      targetCameraZ = clamp(targetCameraZ + deltaZ, minCameraZ, maxCameraZ);
+      const moveDt = Math.max(8, now - lastMoveTime) / 1000;
+      lastMoveTime = now;
+      flingVelocityZ = clamp(deltaZ / moveDt, -70, 70);
       if (reducedMotion) displayCameraZ = targetCameraZ;
       dirty = true;
       event.preventDefault();
@@ -2316,24 +2385,36 @@ export function GameMap({
       if (!moved && performance.now() - startTime < 700) {
         pick(event.clientX, event.clientY);
       }
+      // Quick flick after dragging keeps gliding briefly.
+      if (!moved || reducedMotion || performance.now() - lastMoveTime > 90) {
+        flingVelocityZ = 0;
+      }
     };
 
     const onPointerCancel = (event: PointerEvent) => {
       if (pointerDownId !== event.pointerId) return;
       pointerDownId = null;
+      flingVelocityZ = 0;
       canvas.style.cursor = '';
     };
 
     const onWheel = (event: WheelEvent) => {
       event.preventDefault();
+      flingVelocityZ = 0;
       const delta = event.deltaMode === 1 ? event.deltaY * 18 : event.deltaY;
       targetCameraZ = clamp(targetCameraZ - delta * 0.012, minCameraZ, maxCameraZ);
       if (reducedMotion) displayCameraZ = targetCameraZ;
       dirty = true;
     };
 
+    const onHoverMove = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || pointerDownId !== null) return;
+      canvas.style.cursor = findHitIndex(event.clientX, event.clientY) !== null ? 'pointer' : '';
+    };
+
     canvas.addEventListener('pointerdown', onPointerDown);
     canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointermove', onHoverMove);
     canvas.addEventListener('pointerup', onPointerUp);
     canvas.addEventListener('pointercancel', onPointerCancel);
     canvas.addEventListener('wheel', onWheel, { passive: false });
@@ -2352,6 +2433,18 @@ export function GameMap({
       const elapsed = (now - clockStart) / 1000;
 
       if (!reducedMotion) {
+        if (!travel && pointerDownId === null && flingVelocityZ !== 0) {
+          targetCameraZ = clamp(targetCameraZ + flingVelocityZ * dt, minCameraZ, maxCameraZ);
+          flingVelocityZ *= Math.exp(-dt * 8.5);
+          if (
+            Math.abs(flingVelocityZ) < 0.6 ||
+            targetCameraZ <= minCameraZ ||
+            targetCameraZ >= maxCameraZ
+          ) {
+            flingVelocityZ = 0;
+          }
+          dirty = true;
+        }
         if (travel) {
           updateTravel(dt);
           placeCamera();
@@ -2471,6 +2564,7 @@ export function GameMap({
       motionQuery.removeEventListener?.('change', onMotionChange);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointermove', onPointerMove);
+      canvas.removeEventListener('pointermove', onHoverMove);
       canvas.removeEventListener('pointerup', onPointerUp);
       canvas.removeEventListener('pointercancel', onPointerCancel);
       canvas.removeEventListener('wheel', onWheel);
