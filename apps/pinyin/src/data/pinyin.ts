@@ -21,7 +21,7 @@ export interface PinyinGroup {
   items: PinyinItem[];
 }
 
-export type BlendGroup = 'simple' | 'compound' | 'nasal' | 'umlaut';
+export type BlendGroup = 'simple' | 'compound' | 'front-nasal' | 'back-nasal' | 'umlaut';
 
 export interface Blend {
   id: string;
@@ -97,13 +97,13 @@ export const PINYIN_GROUPS: PinyinGroup[] = [
       { id: 'initial:j', pinyin: 'j', say: '基', example: { word: '鸡', pinyin: 'jī' } },
       { id: 'initial:q', pinyin: 'q', say: '欺', example: { word: '气球', pinyin: 'qì qiú' } },
       { id: 'initial:x', pinyin: 'x', say: '希', example: { word: '西瓜', pinyin: 'xī guā' } },
+      { id: 'initial:z', pinyin: 'z', say: '资', example: { word: '早上', pinyin: 'zǎo shang' } },
+      { id: 'initial:c', pinyin: 'c', say: '雌', example: { word: '草', pinyin: 'cǎo' } },
+      { id: 'initial:s', pinyin: 's', say: '思', example: { word: '伞', pinyin: 'sǎn' } },
       { id: 'initial:zh', pinyin: 'zh', say: '知', example: { word: '猪', pinyin: 'zhū' } },
       { id: 'initial:ch', pinyin: 'ch', say: '吃', example: { word: '车', pinyin: 'chē' } },
       { id: 'initial:sh', pinyin: 'sh', say: '诗', example: { word: '狮子', pinyin: 'shī zi' } },
       { id: 'initial:r', pinyin: 'r', say: '日', example: { word: '热', pinyin: 'rè' } },
-      { id: 'initial:z', pinyin: 'z', say: '资', example: { word: '早上', pinyin: 'zǎo shang' } },
-      { id: 'initial:c', pinyin: 'c', say: '雌', example: { word: '草', pinyin: 'cǎo' } },
-      { id: 'initial:s', pinyin: 's', say: '思', example: { word: '伞', pinyin: 'sǎn' } },
       { id: 'initial:y', pinyin: 'y', say: '衣', example: { word: '鸭子', pinyin: 'yā zi' } },
       { id: 'initial:w', pinyin: 'w', say: '乌', example: { word: '蜗牛', pinyin: 'wō niú' } },
     ],
@@ -126,9 +126,9 @@ export const PINYIN_GROUPS: PinyinGroup[] = [
     ],
   },
   {
-    id: 'nasal-finals',
-    title: '鼻韵母',
-    hint: '声音从鼻子里出来：前鼻韵母有 n，后鼻韵母有 ng。',
+    id: 'front-nasal-finals',
+    title: '前鼻韵母',
+    hint: '前鼻韵母的尾巴是 n，舌尖轻轻顶上牙床。',
     tone: 'purple',
     items: [
       { id: 'final:an', pinyin: 'an', say: '山', example: { word: '山', pinyin: 'shān' } },
@@ -136,6 +136,14 @@ export const PINYIN_GROUPS: PinyinGroup[] = [
       { id: 'final:in', pinyin: 'in', say: '心', example: { word: '心', pinyin: 'xīn' } },
       { id: 'final:un', pinyin: 'un', say: '春', example: { word: '春天', pinyin: 'chūn tiān' } },
       { id: 'final:ün', pinyin: 'ün', say: '裙', example: { word: '裙子', pinyin: 'qún zi' } },
+    ],
+  },
+  {
+    id: 'back-nasal-finals',
+    title: '后鼻韵母',
+    hint: '后鼻韵母的尾巴是 ng，声音从鼻子后面出来。',
+    tone: 'blue',
+    items: [
       { id: 'final:ang', pinyin: 'ang', say: '羊', example: { word: '羊', pinyin: 'yáng' } },
       { id: 'final:eng', pinyin: 'eng', say: '灯', example: { word: '灯', pinyin: 'dēng' } },
       { id: 'final:ing', pinyin: 'ing', say: '星', example: { word: '星星', pinyin: 'xīng xing' } },
@@ -174,9 +182,9 @@ export const BLENDS: Blend[] = [
   // 单韵母
   { id: 'b-a-1', initial: 'b', final: 'ā', syllable: 'bā', char: '八', word: '八', group: 'simple' },
   { id: 'b-a-4', initial: 'b', final: 'à', syllable: 'bà', char: '爸', word: '爸爸', group: 'simple' },
+  { id: 'p-o-2', initial: 'p', final: 'ó', syllable: 'pó', char: '婆', word: '外婆', group: 'simple' },
   { id: 'm-a-1', initial: 'm', final: 'ā', syllable: 'mā', char: '妈', word: '妈妈', group: 'simple' },
   { id: 'm-a-3', initial: 'm', final: 'ǎ', syllable: 'mǎ', char: '马', word: '马', group: 'simple' },
-  { id: 'p-o-2', initial: 'p', final: 'ó', syllable: 'pó', char: '婆', word: '外婆', group: 'simple' },
   { id: 'd-a-4', initial: 'd', final: 'à', syllable: 'dà', char: '大', word: '大象', group: 'simple' },
   { id: 't-u-4', initial: 't', final: 'ù', syllable: 'tù', char: '兔', word: '兔子', group: 'simple' },
   { id: 'n-i-3', initial: 'n', final: 'ǐ', syllable: 'nǐ', char: '你', word: '你', group: 'simple' },
@@ -193,42 +201,44 @@ export const BLENDS: Blend[] = [
   { id: 'y-a-1', initial: 'y', final: 'ā', syllable: 'yā', char: '鸭', word: '鸭子', group: 'simple' },
   { id: 'w-u-1', initial: 'w', final: 'ū', syllable: 'wū', char: '屋', word: '屋子', group: 'simple' },
 
-  // 复韵母
+  // 复韵母：按 ai、ei、ui、ao、ou、iu、ie、üe、er 的韵母顺序排列
+  { id: 'f-ei-1', initial: 'f', final: 'ēi', syllable: 'fēi', char: '飞', word: '飞机', group: 'compound' },
+  { id: 'sh-ui-3', initial: 'sh', final: 'uǐ', syllable: 'shuǐ', char: '水', word: '水', group: 'compound' },
   { id: 'p-ao-3', initial: 'p', final: 'ǎo', syllable: 'pǎo', char: '跑', word: '跑步', group: 'compound' },
   { id: 'm-ao-1', initial: 'm', final: 'āo', syllable: 'māo', char: '猫', word: '小猫', group: 'compound' },
-  { id: 'f-ei-1', initial: 'f', final: 'ēi', syllable: 'fēi', char: '飞', word: '飞机', group: 'compound' },
+  { id: 'z-ao-3', initial: 'z', final: 'ǎo', syllable: 'zǎo', char: '早', word: '早上', group: 'compound' },
   { id: 'd-ou-4', initial: 'd', final: 'òu', syllable: 'dòu', char: '豆', word: '豆子', group: 'compound' },
   { id: 't-ou-2', initial: 't', final: 'óu', syllable: 'tóu', char: '头', word: '头', group: 'compound' },
+  { id: 'g-ou-3', initial: 'g', final: 'ǒu', syllable: 'gǒu', char: '狗', word: '小狗', group: 'compound' },
   { id: 'n-iu-2', initial: 'n', final: 'iú', syllable: 'niú', char: '牛', word: '小牛', group: 'compound' },
   { id: 'l-iu-4', initial: 'l', final: 'iù', syllable: 'liù', char: '六', word: '六', group: 'compound' },
-  { id: 'g-ou-3', initial: 'g', final: 'ǒu', syllable: 'gǒu', char: '狗', word: '小狗', group: 'compound' },
-  { id: 'sh-ui-3', initial: 'sh', final: 'uǐ', syllable: 'shuǐ', char: '水', word: '水', group: 'compound' },
-  { id: 'x-ie-2', initial: 'x', final: 'ié', syllable: 'xié', char: '鞋', word: '鞋子', group: 'compound' },
   { id: 'q-iu-2', initial: 'q', final: 'iú', syllable: 'qiú', char: '球', word: '皮球', group: 'compound' },
-  { id: 'z-ao-3', initial: 'z', final: 'ǎo', syllable: 'zǎo', char: '早', word: '早上', group: 'compound' },
+  { id: 'x-ie-2', initial: 'x', final: 'ié', syllable: 'xié', char: '鞋', word: '鞋子', group: 'compound' },
 
-  // 鼻韵母
-  { id: 'b-an-1', initial: 'b', final: 'ān', syllable: 'bān', char: '斑', word: '斑马', group: 'nasal' },
-  { id: 'd-an-4', initial: 'd', final: 'àn', syllable: 'dàn', char: '蛋', word: '鸡蛋', group: 'nasal' },
-  { id: 'n-an-2', initial: 'n', final: 'án', syllable: 'nán', char: '男', word: '男孩', group: 'nasal' },
-  { id: 'j-in-1', initial: 'j', final: 'īn', syllable: 'jīn', char: '金', word: '金币', group: 'nasal' },
-  { id: 'x-in-1', initial: 'x', final: 'īn', syllable: 'xīn', char: '心', word: '爱心', group: 'nasal' },
-  { id: 'sh-an-1', initial: 'sh', final: 'ān', syllable: 'shān', char: '山', word: '大山', group: 'nasal' },
-  { id: 'r-en-2', initial: 'r', final: 'én', syllable: 'rén', char: '人', word: '人', group: 'nasal' },
-  { id: 's-an-1', initial: 's', final: 'ān', syllable: 'sān', char: '三', word: '三', group: 'nasal' },
-  { id: 'y-an-2', initial: 'y', final: 'án', syllable: 'yán', char: '盐', word: '盐', group: 'nasal' },
-  { id: 'd-eng-1', initial: 'd', final: 'ēng', syllable: 'dēng', char: '灯', word: '台灯', group: 'nasal' },
-  { id: 'f-eng-1', initial: 'f', final: 'ēng', syllable: 'fēng', char: '风', word: '风', group: 'nasal' },
-  { id: 'l-eng-3', initial: 'l', final: 'ěng', syllable: 'lěng', char: '冷', word: '冷', group: 'nasal' },
-  { id: 'x-ing-1', initial: 'x', final: 'īng', syllable: 'xīng', char: '星', word: '星星', group: 'nasal' },
-  { id: 'q-ing-1', initial: 'q', final: 'īng', syllable: 'qīng', char: '青', word: '青蛙', group: 'nasal' },
-  { id: 'l-ong-2', initial: 'l', final: 'óng', syllable: 'lóng', char: '龙', word: '龙', group: 'nasal' },
-  { id: 'h-ong-2', initial: 'h', final: 'óng', syllable: 'hóng', char: '红', word: '红色', group: 'nasal' },
-  { id: 't-ang-2', initial: 't', final: 'áng', syllable: 'táng', char: '糖', word: '糖果', group: 'nasal' },
-  { id: 'sh-ang-4', initial: 'sh', final: 'àng', syllable: 'shàng', char: '上', word: '上', group: 'nasal' },
-  { id: 'y-ang-2', initial: 'y', final: 'áng', syllable: 'yáng', char: '羊', word: '小羊', group: 'nasal' },
-  { id: 'd-ong-1', initial: 'd', final: 'ōng', syllable: 'dōng', char: '冬', word: '冬天', group: 'nasal' },
-  { id: 's-ong-4', initial: 's', final: 'òng', syllable: 'sòng', char: '送', word: '送礼', group: 'nasal' },
+  // 前鼻韵母：an、en、in、un、ün
+  { id: 'b-an-1', initial: 'b', final: 'ān', syllable: 'bān', char: '斑', word: '斑马', group: 'front-nasal' },
+  { id: 'd-an-4', initial: 'd', final: 'àn', syllable: 'dàn', char: '蛋', word: '鸡蛋', group: 'front-nasal' },
+  { id: 'n-an-2', initial: 'n', final: 'án', syllable: 'nán', char: '男', word: '男孩', group: 'front-nasal' },
+  { id: 's-an-1', initial: 's', final: 'ān', syllable: 'sān', char: '三', word: '三', group: 'front-nasal' },
+  { id: 'sh-an-1', initial: 'sh', final: 'ān', syllable: 'shān', char: '山', word: '大山', group: 'front-nasal' },
+  { id: 'y-an-2', initial: 'y', final: 'án', syllable: 'yán', char: '盐', word: '盐', group: 'front-nasal' },
+  { id: 'r-en-2', initial: 'r', final: 'én', syllable: 'rén', char: '人', word: '人', group: 'front-nasal' },
+  { id: 'j-in-1', initial: 'j', final: 'īn', syllable: 'jīn', char: '金', word: '金币', group: 'front-nasal' },
+  { id: 'x-in-1', initial: 'x', final: 'īn', syllable: 'xīn', char: '心', word: '爱心', group: 'front-nasal' },
+
+  // 后鼻韵母：ang、eng、ing、ong
+  { id: 't-ang-2', initial: 't', final: 'áng', syllable: 'táng', char: '糖', word: '糖果', group: 'back-nasal' },
+  { id: 'sh-ang-4', initial: 'sh', final: 'àng', syllable: 'shàng', char: '上', word: '上', group: 'back-nasal' },
+  { id: 'y-ang-2', initial: 'y', final: 'áng', syllable: 'yáng', char: '羊', word: '小羊', group: 'back-nasal' },
+  { id: 'f-eng-1', initial: 'f', final: 'ēng', syllable: 'fēng', char: '风', word: '风', group: 'back-nasal' },
+  { id: 'd-eng-1', initial: 'd', final: 'ēng', syllable: 'dēng', char: '灯', word: '台灯', group: 'back-nasal' },
+  { id: 'l-eng-3', initial: 'l', final: 'ěng', syllable: 'lěng', char: '冷', word: '冷', group: 'back-nasal' },
+  { id: 'q-ing-1', initial: 'q', final: 'īng', syllable: 'qīng', char: '青', word: '青蛙', group: 'back-nasal' },
+  { id: 'x-ing-1', initial: 'x', final: 'īng', syllable: 'xīng', char: '星', word: '星星', group: 'back-nasal' },
+  { id: 'd-ong-1', initial: 'd', final: 'ōng', syllable: 'dōng', char: '冬', word: '冬天', group: 'back-nasal' },
+  { id: 'l-ong-2', initial: 'l', final: 'óng', syllable: 'lóng', char: '龙', word: '龙', group: 'back-nasal' },
+  { id: 'h-ong-2', initial: 'h', final: 'óng', syllable: 'hóng', char: '红', word: '红色', group: 'back-nasal' },
+  { id: 's-ong-4', initial: 's', final: 'òng', syllable: 'sòng', char: '送', word: '送礼', group: 'back-nasal' },
 
   // 小 ü 规则
   {

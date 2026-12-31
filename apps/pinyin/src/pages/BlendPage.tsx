@@ -10,7 +10,8 @@ import { speak, speakSequence, speechSupported, stopSpeech } from '../lib/speech
 const FILTERS: { id: BlendGroup | 'all'; label: string; icon?: IconName; glyph?: string }[] = [
   { id: 'simple', label: '单韵母', glyph: 'a' },
   { id: 'compound', label: '复韵母', glyph: 'ai' },
-  { id: 'nasal', label: '鼻韵母', glyph: 'an' },
+  { id: 'front-nasal', label: '前鼻韵母', glyph: 'an' },
+  { id: 'back-nasal', label: '后鼻韵母', glyph: 'ang' },
   { id: 'umlaut', label: '小 ü 规则', glyph: 'ü' },
   { id: 'all', label: '全部音节', icon: 'star' },
 ];

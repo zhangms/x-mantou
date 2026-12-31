@@ -20,7 +20,7 @@ import { LearnPage } from './pages/LearnPage';
 import { BlendPage } from './pages/BlendPage';
 import { QuizPage } from './pages/QuizPage';
 
-type ViewId = 'learn' | 'blend' | 'advanced' | 'quiz';
+type ViewId = 'learn' | 'advanced' | 'blend' | 'quiz';
 type ThemeId = 'candy' | 'space';
 
 const THEME_KEY = 'pinyin.theme.v1';
@@ -31,8 +31,8 @@ const ADVANCED_GROUPS = PINYIN_GROUPS.filter((group) => !BASIC_GROUP_IDS[group.i
 
 const VIEWS: { id: ViewId; label: string; icon: IconName; pageTitle: string }[] = [
   { id: 'learn', label: '认一认', icon: 'book', pageTitle: '认一认' },
-  { id: 'blend', label: '拼一拼', icon: 'puzzle', pageTitle: '拼一拼' },
   { id: 'advanced', label: '进阶认读', icon: 'cards', pageTitle: '进阶认读' },
+  { id: 'blend', label: '拼一拼', icon: 'puzzle', pageTitle: '拼一拼' },
   { id: 'quiz', label: '练一练', icon: 'trophy', pageTitle: '练一练' },
 ];
 
@@ -192,7 +192,6 @@ export function App() {
               onToggleLearned={progress.toggleLearned}
             />
           )}
-          {view === 'blend' && <BlendPage onBlend={() => recordBlend()} />}
           {view === 'advanced' && (
             <LearnPage
               groups={ADVANCED_GROUPS}
@@ -201,6 +200,7 @@ export function App() {
               variant="advanced"
             />
           )}
+          {view === 'blend' && <BlendPage onBlend={() => recordBlend()} />}
           {view === 'quiz' && (
             <QuizPage
               quizBest={progress.quizBest}
