@@ -1,3 +1,5 @@
+import { isSoundEnabled } from './settings';
+
 declare global {
   interface Window {
     webkitAudioContext?: typeof AudioContext;
@@ -26,6 +28,7 @@ function tone(
   type: OscillatorType,
   volume: number,
 ): void {
+  if (!isSoundEnabled()) return;
   const ctx = audio();
   if (!ctx) return;
   try {
@@ -49,6 +52,9 @@ function tone(
 export const sfx = {
   tap(): void {
     tone(660, 0, 0.09, 'triangle', 0.06);
+  },
+  collect(): void {
+    tone(880, 0, 0.14, 'sine', 0.06);
   },
   pop(): void {
     tone(520, 0, 0.12, 'sine', 0.08);

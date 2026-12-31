@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 export type IconName =
   | 'book'
+  | 'cards'
   | 'puzzle'
   | 'music'
   | 'trophy'
@@ -14,7 +15,13 @@ export type IconName =
   | 'close'
   | 'refresh'
   | 'check'
-  | 'bulb';
+  | 'bulb'
+  | 'rocket'
+  | 'candy'
+  | 'chevronDown'
+  | 'chevronUp'
+  | 'pencil'
+  | 'settings';
 
 const ICONS: Record<IconName, ReactNode> = {
   book: (
@@ -91,6 +98,44 @@ const ICONS: Record<IconName, ReactNode> = {
       <path d="M4 4.2v4h4" />
       <path d="M4 13a8 8 0 0 0 14.6 4.3L20 15.8" />
       <path d="M20 19.8v-4h-4" />
+    </>
+  ),
+  chevronDown: <path d="M6 9l6 6 6-6" />,
+  chevronUp: <path d="M6 15l6-6 6 6" />,
+  pencil: (
+    <>
+      <path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8z" />
+      <path d="M13.8 7l3.2 3.2" />
+      <path d="M15.8 5L18 2.8a1.4 1.4 0 0 1 2 0l1.2 1.2a1.4 1.4 0 0 1 0 2L19 8.2" />
+    </>
+  ),
+  settings: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8" />
+      <circle cx="12" cy="12" r="8.6" />
+    </>
+  ),
+  rocket: (
+    <>
+      <path d="M12 2.5c2.9 2 4.8 5.5 4.8 9.2 0 1.9-.8 3.8-1.9 5.3H9.1c-1.1-1.5-1.9-3.4-1.9-5.3 0-3.7 1.9-7.2 4.8-9.2z" />
+      <circle cx="12" cy="10" r="1.8" />
+      <path d="M9.2 14.3L6 18.4l3.7-1" />
+      <path d="M14.8 14.3L18 18.4l-3.7-1" />
+      <path d="M10.6 17.6c.3 1.7.8 2.9 1.4 3.7.6-.8 1.1-2 1.4-3.7" />
+    </>
+  ),
+  candy: (
+    <>
+      <rect x="8" y="8.5" width="8" height="7" rx="3.2" />
+      <path d="M8 12L4 9v6l4-3" />
+      <path d="M16 12l4-3v6l-4-3" />
+    </>
+  ),
+  cards: (
+    <>
+      <rect x="4" y="7" width="13" height="13" rx="2.2" />
+      <path d="M8 4.5h9.2A2.8 2.8 0 0 1 20 7.3V16" />
     </>
   ),
   check: <path d="M5 12.5l4.5 4.5L19 7" />,

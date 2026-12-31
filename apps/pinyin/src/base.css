@@ -12,12 +12,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 8% -6%, #ffe1a0 0, transparent 30rem),
-    radial-gradient(circle at 94% -4%, #bcdfff 0, transparent 34rem),
-    radial-gradient(circle at 0% 62%, #ffd3e6 0, transparent 26rem),
-    radial-gradient(circle at 100% 72%, #c5f4e6 0, transparent 28rem),
-    var(--bg);
+  background: var(--page-background);
   color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.5;
@@ -31,8 +26,9 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background-image: radial-gradient(rgb(124 92 255 / 0.13) 1.8px, transparent 2px);
-  background-size: 26px 26px;
+  background-image: var(--page-dots-image);
+  background-position: var(--page-dots-position);
+  background-size: var(--page-dots-size);
   mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
   pointer-events: none;

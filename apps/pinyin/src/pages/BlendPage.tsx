@@ -1,25 +1,30 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon, type IconName } from '../components/Icon';
+import { Illustration } from '../components/Illustration';
 import { PageHero } from '../components/PageHero';
 import { BLENDS, INITIAL_SAY, type BlendGroup } from '../data/pinyin';
-import { motionFor } from '../lib/motion';
+import { motionForWord } from '../lib/pictures';
 import { sfx } from '../lib/sfx';
 import { speak, speakSequence, speechSupported, stopSpeech } from '../lib/speech';
 
 const FILTERS: { id: BlendGroup | 'all'; label: string; icon?: IconName; glyph?: string }[] = [
-  { id: 'all', label: '全部音节', icon: 'star' },
   { id: 'simple', label: '单韵母', glyph: 'a' },
   { id: 'compound', label: '复韵母', glyph: 'ai' },
   { id: 'nasal', label: '鼻韵母', glyph: 'an' },
   { id: 'umlaut', label: '小 ü 规则', glyph: 'ü' },
+  { id: 'all', label: '全部音节', icon: 'star' },
 ];
 
 function listFor(filter: BlendGroup | 'all') {
   return filter === 'all' ? BLENDS : BLENDS.filter((blend) => blend.group === filter);
 }
 
-export function BlendPage() {
-  const [filter, setFilter] = useState<BlendGroup | 'all'>('all');
+interface BlendPageProps {
+  onBlend: () => void;
+}
+
+export function BlendPage({ onBlend }: BlendPageProps) {
+  const [filter, setFilter] = useState<BlendGroup | 'all'>('simple');
   const [currentId, setCurrentId] = useState(BLENDS[0].id);
   const [step, setStep] = useState<number | null>(null);
   const [motionTick, setMotionTick] = useState(0);
@@ -56,6 +61,7 @@ export function BlendPage() {
     stopRef.current?.();
     stopRef.current = null;
     sfx.pop();
+    onBlend();
     const initialSay = INITIAL_SAY[current.initial] ?? current.initial;
     stopRef.current = speakSequence(
       [
@@ -80,6 +86,17 @@ export function BlendPage() {
     speak(current.word);
   }
 
+  function chooseBlend(id: string) {
+    const next = list.find((blend) => blend.id === id);
+    if (!next) return;
+    stopRef.current?.();
+    stopRef.current = null;
+    setStep(null);
+    setCurrentId(id);
+    sfx.tap();
+    speak(next.word);
+  }
+
   const initialActive = step === 0;
   const finalActive = step === 1 || step === 2;
   const syllableActive = step === 2;
@@ -90,7 +107,6 @@ export function BlendPage() {
         theme="coral"
         icon="puzzle"
         title="拼一拼"
-        subtitle="点播放键听拼读 · 点图片听词语"
         art="blend"
       />
       {!speechSupported && (
@@ -146,10 +162,10 @@ export function BlendPage() {
           >
             <span
               key={`${current.id}-${motionTick}`}
-              className={`blend-emoji motion motion-${motionFor(current.emoji)} is-playing`}
+              className={`blend-emoji motion motion-${motionForWord(current.word)} is-playing`}
               aria-hidden="true"
             >
-              {current.emoji}
+              <Illustration word={current.word} />
             </span>
             <span className="picture-badge" aria-hidden="true">
               <Icon name="speaker" />
@@ -196,27 +212,29 @@ export function BlendPage() {
         </div>
       </section>
 
-      <div className="blend-picker">
-        <h3 className="sub-title">选一选</h3>
+      <section className="blend-picker" aria-label="选一选">
+        <h3 className="visually-hidden">选一选</h3>
         <ul className="blend-list" role="list">
           {list.map((blend) => (
             <li key={blend.id}>
               <button
                 type="button"
-                className={`blend-chip${blend.id === current.id ? ' is-current' : ''}`}
+                className={`blend-tile${blend.id === current.id ? ' is-current' : ''}`}
                 aria-current={blend.id === current.id ? 'true' : undefined}
                 aria-label={`${blend.syllable}，${blend.word}`}
-                onClick={() => {
-                  sfx.tap();
-                  setCurrentId(blend.id);
-                }}
+                onClick={() => chooseBlend(blend.id)}
               >
-                {blend.syllable}
+                <span className="blend-tile-pic" aria-hidden="true">
+                  <Illustration word={blend.word} />
+                </span>
+                <span className="blend-tile-syllable" aria-hidden="true">
+                  {blend.syllable}
+                </span>
               </button>
             </li>
           ))}
         </ul>
-      </div>
+      </section>
     </>
   );
 }

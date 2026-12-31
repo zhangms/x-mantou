@@ -8,7 +8,6 @@ interface PageHeroProps {
   theme: HeroTheme;
   icon: IconName;
   title: string;
-  subtitle: string;
   art: HeroArt;
   titleId?: string;
 }
@@ -202,7 +201,7 @@ const ART: Record<HeroArt, ReactNode> = {
   ),
 };
 
-export function PageHero({ theme, icon, title, subtitle, art, titleId }: PageHeroProps) {
+export function PageHero({ theme, icon, title, art, titleId }: PageHeroProps) {
   return (
     <section className={`page-hero hero-${theme}`}>
       <span className="hero-sticker sticker-star" aria-hidden="true" />
@@ -214,7 +213,6 @@ export function PageHero({ theme, icon, title, subtitle, art, titleId }: PageHer
         <h2 id={titleId} className="hero-title">
           {title}
         </h2>
-        <p className="hero-sub">{subtitle}</p>
       </div>
       <div className="hero-art" aria-hidden="true">
         {ART[art]}

@@ -1,60 +1,145 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon, type IconName } from './components/Icon';
 import { Mascot } from './components/Mascot';
 import { SceneBackground } from './components/SceneBackground';
+import { SettingsDialog } from './components/SettingsDialog';
+import { SpaceBackground } from './components/SpaceBackground';
 import { PINYIN_GROUPS, TOTAL_ITEMS } from './data/pinyin';
+import {
+  recordActiveSeconds,
+  recordBlend,
+  recordLearned,
+  recordQuiz,
+  recordSession,
+} from './lib/metrics';
 import { useProgress } from './lib/progress';
-import { stopSpeech } from './lib/speech';
+import { useSettings } from './lib/settings';
+import { sfx } from './lib/sfx';
+import { stopSpeech, unlockSpeech } from './lib/speech';
 import { LearnPage } from './pages/LearnPage';
 import { BlendPage } from './pages/BlendPage';
-import { TonePage } from './pages/TonePage';
 import { QuizPage } from './pages/QuizPage';
 
-type ViewId = 'learn' | 'blend' | 'tone' | 'quiz';
+type ViewId = 'learn' | 'blend' | 'advanced' | 'quiz';
+type ThemeId = 'candy' | 'space';
+
+const THEME_KEY = 'pinyin.theme.v1';
+
+const BASIC_GROUP_IDS: Record<string, true> = { 'simple-finals': true, initials: true };
+const BASIC_GROUPS = PINYIN_GROUPS.filter((group) => BASIC_GROUP_IDS[group.id]);
+const ADVANCED_GROUPS = PINYIN_GROUPS.filter((group) => !BASIC_GROUP_IDS[group.id]);
 
 const VIEWS: { id: ViewId; label: string; icon: IconName; pageTitle: string }[] = [
   { id: 'learn', label: '认一认', icon: 'book', pageTitle: '认一认' },
   { id: 'blend', label: '拼一拼', icon: 'puzzle', pageTitle: '拼一拼' },
-  { id: 'tone', label: '声调', icon: 'music', pageTitle: '声调' },
+  { id: 'advanced', label: '进阶认读', icon: 'cards', pageTitle: '进阶认读' },
   { id: 'quiz', label: '练一练', icon: 'trophy', pageTitle: '练一练' },
 ];
 
 export function App() {
   const [view, setView] = useState<ViewId>('learn');
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const { settings, updateSettings } = useSettings();
   const progress = useProgress();
+  const sessionRecorded = useRef(false);
+  const previousLearnedSize = useRef(progress.learned.size);
+  const theme: ThemeId = settings.themeMode;
+
+  useEffect(() => {
+    if (sessionRecorded.current) return;
+    sessionRecorded.current = true;
+    recordSession();
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') recordActiveSeconds(15);
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const previous = previousLearnedSize.current;
+    if (progress.learned.size > previous) recordLearned(progress.learned.size - previous);
+    previousLearnedSize.current = progress.learned.size;
+  }, [progress.learned.size]);
 
   useEffect(() => {
     const current = VIEWS.find((item) => item.id === view)!;
     document.title = `${current.pageTitle} · 拼音小课堂`;
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   }, [view]);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'space' ? '#0c1230' : '#fff8ea');
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // Storage may be unavailable; the theme still applies for this session.
+    }
+  }, [theme]);
+
   useEffect(() => stopSpeech, [view]);
+
+  function toggleTheme() {
+    sfx.pop();
+    updateSettings({ themeMode: theme === 'candy' ? 'space' : 'candy' });
+  }
+
+  const isSpace = theme === 'space';
 
   return (
     <>
       <a className="skip-link" href="#content">
         跳到主要内容
       </a>
-      <SceneBackground />
+      {isSpace ? <SpaceBackground /> : <SceneBackground />}
       <header className="app-header">
         <div className="header-row">
           <div className="brand">
             <span className="brand-mark">
-              <Mascot />
+              {isSpace ? <Icon name="rocket" /> : <Mascot />}
             </span>
             <div>
               <h1>拼音小课堂</h1>
               <p className="brand-sub">听一听 · 读一读 · 拼一拼</p>
             </div>
           </div>
-          <div className="progress-chip">
-            <Icon name="star" />
-            <span className="visually-hidden">
-              已学会 {progress.learned.size} 个，共 {TOTAL_ITEMS} 个
-            </span>
-            <span aria-hidden="true">
-              {progress.learned.size}/{TOTAL_ITEMS}
-            </span>
+          <div className="header-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              aria-label={isSpace ? '切换到糖果主题' : '切换到太空主题'}
+              onClick={toggleTheme}
+            >
+              <Icon name={isSpace ? 'candy' : 'rocket'} />
+              <span className="theme-toggle-label" aria-hidden="true">
+                {isSpace ? '糖果' : '太空'}
+              </span>
+            </button>
+            <button
+              type="button"
+              className="theme-toggle settings-toggle"
+              aria-label="设置"
+              onClick={() => {
+                sfx.tap();
+                setSettingsOpen(true);
+              }}
+            >
+              <Icon name="settings" />
+            </button>
+            <div className="progress-chip">
+              <Icon name="star" />
+              <span className="visually-hidden">
+                已学会 {progress.learned.size} 个，共 {TOTAL_ITEMS} 个
+              </span>
+              <span key={progress.learned.size} className="progress-count" aria-hidden="true">
+                {progress.learned.size}/{TOTAL_ITEMS}
+              </span>
+            </div>
           </div>
         </div>
         <nav className="view-nav" aria-label="学习模块">
@@ -64,7 +149,10 @@ export function App() {
               type="button"
               className={`nav-btn${view === item.id ? ' is-active' : ''}`}
               aria-current={view === item.id ? 'page' : undefined}
-              onClick={() => setView(item.id)}
+              onClick={() => {
+                unlockSpeech();
+                setView(item.id);
+              }}
             >
               <span className="nav-icon" aria-hidden="true">
                 <Icon name={item.icon} />
@@ -82,7 +170,10 @@ export function App() {
             type="button"
             className={`nav-btn${view === item.id ? ' is-active' : ''}`}
             aria-current={view === item.id ? 'page' : undefined}
-            onClick={() => setView(item.id)}
+            onClick={() => {
+              unlockSpeech();
+              setView(item.id);
+            }}
           >
             <span className="nav-icon" aria-hidden="true">
               <Icon name={item.icon} />
@@ -93,51 +184,43 @@ export function App() {
       </nav>
 
       <main id="content" className="page" tabIndex={-1}>
-        {view === 'learn' && (
-          <LearnPage
-            groups={PINYIN_GROUPS}
-            learned={progress.learned}
-            onToggleLearned={progress.toggleLearned}
-          />
-        )}
-        {view === 'blend' && <BlendPage />}
-        {view === 'tone' && <TonePage />}
-        {view === 'quiz' && (
-          <QuizPage quizBest={progress.quizBest} onQuizComplete={progress.recordQuiz} />
-        )}
+        <div key={view} className="view-stage">
+          {view === 'learn' && (
+            <LearnPage
+              groups={BASIC_GROUPS}
+              learned={progress.learned}
+              onToggleLearned={progress.toggleLearned}
+            />
+          )}
+          {view === 'blend' && <BlendPage onBlend={() => recordBlend()} />}
+          {view === 'advanced' && (
+            <LearnPage
+              groups={ADVANCED_GROUPS}
+              learned={progress.learned}
+              onToggleLearned={progress.toggleLearned}
+              variant="advanced"
+            />
+          )}
+          {view === 'quiz' && (
+            <QuizPage
+              quizBest={progress.quizBest}
+              recentScores={progress.quizRecent}
+              onQuizComplete={(score, total) => {
+                progress.recordQuiz(score);
+                recordQuiz(score, total);
+              }}
+            />
+          )}
+        </div>
       </main>
 
-      <footer className="app-footer">
-        <p>
-          <Mascot className="footer-mascot" />
-          每天听一听、读一读，拼音很快就会啦！
-        </p>
-        <svg className="footer-scene" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
-          <path
-            d="M0 92C180 42 330 42 520 86C720 130 880 42 1080 68C1230 88 1340 62 1440 76V150H0Z"
-            fill="#c9f3e7"
-          />
-          <path
-            d="M0 118C200 86 380 122 560 114C780 104 920 134 1120 110C1260 94 1360 106 1440 114V150H0Z"
-            fill="#b1ecdb"
-            opacity="0.85"
-          />
-          <g fill="#ff9ec4">
-            <circle cx="210" cy="116" r="7" />
-            <circle cx="227" cy="107" r="6" />
-            <circle cx="244" cy="116" r="7" />
-            <circle cx="1150" cy="108" r="7" />
-            <circle cx="1168" cy="99" r="6" />
-            <circle cx="1186" cy="108" r="7" />
-          </g>
-          <g fill="#ffe27a">
-            <circle cx="222" cy="124" r="4" />
-            <circle cx="1162" cy="116" r="4" />
-            <circle cx="690" cy="126" r="5" />
-            <circle cx="706" cy="120" r="4" />
-          </g>
-        </svg>
-      </footer>
+      {settingsOpen && (
+        <SettingsDialog
+          settings={settings}
+          onChange={updateSettings}
+          onClose={() => setSettingsOpen(false)}
+        />
+      )}
     </>
   );
 }

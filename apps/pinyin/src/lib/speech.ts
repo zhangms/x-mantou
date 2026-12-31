@@ -1,3 +1,5 @@
+import { getSpeechScale } from './settings';
+
 const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
 
 export const speechSupported = synth !== null;
@@ -27,7 +29,7 @@ if (synth) {
 function makeUtterance(text: string, rate: number): SpeechSynthesisUtterance {
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'zh-CN';
-  utterance.rate = rate;
+  utterance.rate = Math.min(1.6, Math.max(0.5, rate * getSpeechScale()));
   utterance.pitch = 1.05;
   const voice = pickVoice();
   if (voice) utterance.voice = voice;
@@ -45,6 +47,24 @@ function stopActive(): void {
 
 export function stopSpeech(): void {
   stopActive();
+}
+
+let unlocked = false;
+
+/**
+ * Browsers such as iOS Safari only allow speech after a user gesture.
+ * Prime the engine once from a click so later automatic prompts can speak.
+ */
+export function unlockSpeech(): void {
+  if (!synth || unlocked) return;
+  unlocked = true;
+  try {
+    const utterance = makeUtterance(' ', 1);
+    utterance.volume = 0;
+    synth.speak(utterance);
+  } catch {
+    // Speech is optional; ignore engines that reject the priming utterance.
+  }
 }
 
 /** Read a word or syllable aloud; cancels anything already playing. */

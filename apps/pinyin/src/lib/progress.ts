@@ -5,15 +5,18 @@ const STORAGE_KEY = 'pinyin.progress.v1';
 interface ProgressState {
   learned: string[];
   quizBest: number;
+  recentScores: number[];
 }
+
+const EMPTY_PROGRESS: ProgressState = { learned: [], quizBest: 0, recentScores: [] };
 
 function loadProgress(): ProgressState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { learned: [], quizBest: 0 };
+    if (!raw) return EMPTY_PROGRESS;
     const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== 'object' || parsed === null) return { learned: [], quizBest: 0 };
-    const record = parsed as { learned?: unknown; quizBest?: unknown };
+    if (typeof parsed !== 'object' || parsed === null) return EMPTY_PROGRESS;
+    const record = parsed as { learned?: unknown; quizBest?: unknown; recentScores?: unknown };
     const learned = Array.isArray(record.learned)
       ? record.learned.filter((value): value is string => typeof value === 'string')
       : [];
@@ -21,9 +24,15 @@ function loadProgress(): ProgressState {
       typeof record.quizBest === 'number' && Number.isFinite(record.quizBest)
         ? Math.max(0, Math.floor(record.quizBest))
         : 0;
-    return { learned, quizBest };
+    const recentScores = Array.isArray(record.recentScores)
+      ? record.recentScores
+          .filter((value): value is number => typeof value === 'number' && Number.isFinite(value))
+          .map((value) => Math.max(0, Math.floor(value)))
+          .slice(-3)
+      : [];
+    return { learned, quizBest, recentScores };
   } catch {
-    return { learned: [], quizBest: 0 };
+    return EMPTY_PROGRESS;
   }
 }
 
@@ -38,6 +47,7 @@ function saveProgress(state: ProgressState): void {
 export interface ProgressApi {
   learned: Set<string>;
   quizBest: number;
+  quizRecent: number[];
   toggleLearned: (id: string) => void;
   recordQuiz: (score: number) => void;
 }
@@ -60,10 +70,20 @@ export function useProgress(): ProgressApi {
   }, []);
 
   const recordQuiz = useCallback((score: number) => {
-    setState((prev) => ({ ...prev, quizBest: Math.max(prev.quizBest, score) }));
+    setState((prev) => ({
+      ...prev,
+      quizBest: Math.max(prev.quizBest, score),
+      recentScores: [...prev.recentScores, score].slice(-3),
+    }));
   }, []);
 
   const learned = useMemo(() => new Set(state.learned), [state.learned]);
 
-  return { learned, quizBest: state.quizBest, toggleLearned, recordQuiz };
+  return {
+    learned,
+    quizBest: state.quizBest,
+    quizRecent: state.recentScores,
+    toggleLearned,
+    recordQuiz,
+  };
 }
