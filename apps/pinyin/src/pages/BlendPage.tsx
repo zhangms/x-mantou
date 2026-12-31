@@ -168,9 +168,6 @@ export function BlendPage({ onBlend }: BlendPageProps) {
             >
               <Illustration word={current.word} />
             </span>
-            <span className="picture-badge" aria-hidden="true">
-              <Icon name="speaker" />
-            </span>
           </button>
         </div>
 

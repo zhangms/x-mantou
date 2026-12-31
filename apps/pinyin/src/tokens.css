@@ -187,8 +187,6 @@
   --pinyin-card-shadow-hover: var(--shadow-card-hover);
   --illustration-well-bg: linear-gradient(160deg, #ffffff, #f6f2ff);
   --illustration-well-shadow: 0 4px 10px rgb(61 51 99 / 0.12), inset 0 1px 0 #ffffff;
-  --card-badge-bg: rgb(255 255 255 / 0.82);
-  --card-badge-ink: var(--brand-dark);
   --dialog-border: transparent;
   --dialog-border-width: 3px;
   --dialog-glow: transparent;
@@ -235,16 +233,15 @@
   --picture-shadow: 0 12px 22px -8px #e4cd9a, 0 6px 14px rgb(61 51 99 / 0.12);
   --picture-shadow-hover: 0 18px 28px -10px #e4cd9a, 0 10px 20px rgb(61 51 99 / 0.14);
   --picture-shadow-active: 0 4px 10px -4px #e4cd9a;
+  --divider: #efe9fb;
+
+  /* ---- Tone cards ---- */
   --picture-badge-border: #ffe3a6;
   --picture-badge-bg: #ffffff;
   --picture-badge-ink: var(--sun-ink);
   --picture-badge-shadow: 0 4px 10px rgb(61 51 99 / 0.15);
-  --divider: #efe9fb;
-
-  /* ---- Tone cards ---- */
   --tone-card-border: #ffffff;
   --tone-card-glow: transparent;
-  --tone-badge-bg: rgb(255 255 255 / 0.82);
   --tone-name-bg: rgb(255 255 255 / 0.68);
   --tone-t1-bg: #d4efff;
   --tone-t1-bg-2: #b8e2ff;
@@ -593,22 +590,19 @@
   --tile-result-bg-2: #21194a;
   --tile-result-ink: #ffe0a3;
   --tile-result-shadow: #1a143a;
-  --card-badge-bg: rgb(10 16 42 / 0.55);
-  --card-badge-ink: #9be4ff;
   --picture-border: rgb(255 255 255 / 0.4);
   --picture-border-width: 2px;
   --picture-bg: linear-gradient(160deg, #f2f8ff, #cfe4ff);
   --picture-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.55);
   --picture-shadow-hover: 0 18px 30px -10px rgb(0 0 0 / 0.6), 0 0 26px -8px rgb(98 216 255 / 0.45);
   --picture-shadow-active: 0 6px 12px -4px rgb(0 0 0 / 0.45);
+  --divider: #2e3b73;
+
   --picture-badge-border: #ffe08a;
   --picture-badge-bg: #ffcf5c;
   --picture-badge-ink: #3b2a00;
   --picture-badge-shadow: 0 4px 10px rgb(0 0 0 / 0.4), 0 0 14px rgb(255 207 92 / 0.6);
-  --divider: #2e3b73;
-
   --tone-card-border: var(--border);
-  --tone-badge-bg: rgb(10 16 42 / 0.55);
   --tone-name-bg: rgb(10 16 42 / 0.45);
   --tone-t1-bg: #0f3d6e;
   --tone-t1-bg-2: #08254a;

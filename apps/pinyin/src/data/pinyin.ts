@@ -244,12 +244,12 @@ export const BLENDS: Blend[] = [
   {
     id: 'q-u-4',
     initial: 'q',
-    final: 'ü',
+    final: 'ǜ',
     syllable: 'qù',
     char: '去',
     word: '去',
     group: 'umlaut',
-    note: '小 ü 见到 q，去掉两点还读 ü：q + ü → qu',
+    note: '小 ü 见到 q，去掉两点还读 ü：q + ǜ → qù',
   },
   {
     id: 'x-ue-2',

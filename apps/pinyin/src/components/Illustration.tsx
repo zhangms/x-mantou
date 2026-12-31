@@ -707,6 +707,35 @@ const ART: Record<PictureId, ReactNode> = {
       <circle cx="34" cy="25" r="1.2" fill="#e8dcc8" />
     </>
   ),
+  lake: (
+    <>
+      <ellipse cx="32" cy="40" rx="27" ry="15" fill="#9be3b8" />
+      <ellipse cx="32" cy="40" rx="21" ry="11" fill="#74c8ff" />
+      <path d="M16 40c4 3 8-3 12 0s8-3 12 0 6-2 8 0" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" opacity="0.85" />
+      <path d="M32 18l10 14H28z" fill="#fff" />
+      <path d="M30 32h8l-1 6h-6z" fill="#ff9f43" />
+      <path d="M32 16v22" stroke="#8a5a3a" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M9 50c4 4 10 5 14 4M55 50c-4 4-10 5-14 4" fill="none" stroke="#5ccf7a" strokeWidth="3" strokeLinecap="round" />
+    </>
+  ),
+  honey: (
+    <>
+      <path d="M19 24h26l3 25c.4 3-2 5-4 5H20c-2 0-4.4-2-4-5z" fill="#ffb347" />
+      <rect x="18" y="17" width="28" height="9" rx="4" fill="#ffe08a" />
+      <path d="M22 35c6 3 14 3 20 0" fill="none" stroke="#fff3c4" strokeWidth="3" strokeLinecap="round" />
+      <path d="M45 12l8-6" stroke="#c98a57" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="45" cy="14" r="5" fill="#ffe27a" />
+      <circle cx="48" cy="20" r="2.4" fill="#ffb347" />
+    </>
+  ),
+  flag: (
+    <>
+      <path d="M17 9v47" stroke="#8a5a3a" strokeWidth="4" strokeLinecap="round" />
+      <path d="M20 12c10-5 19 5 29 0v23c-10 5-19-5-29 0z" fill="#ff7b9c" />
+      <path d="M20 24c10-5 19 5 29 0" fill="none" stroke="#fff" strokeWidth="2.4" opacity="0.75" />
+      <circle cx="17" cy="8" r="3.5" fill="#ffe27a" />
+    </>
+  ),
   wind: (
     <>
       <path d="M8 22h28c6 0 8-4 6-8-2-3-6-3-8 0M8 32h40c6 0 8 5 5 9-2 3-6 3-8 0M8 42h20c5 0 7 4 4 7-2 2-5 2-7 0" fill="none" stroke="#5fd6b8" strokeWidth="4" strokeLinecap="round" />

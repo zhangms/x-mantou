@@ -89,6 +89,9 @@ export type PictureId =
   | 'question'
   | 'salt'
   | 'rice'
+  | 'lake'
+  | 'honey'
+  | 'flag'
   | 'wind'
   | 'walk'
   | 'up';
@@ -161,6 +164,9 @@ export const PICTURE_MOTION: Record<PictureId, MotionKind> = {
   question: 'bounce',
   salt: 'shake',
   rice: 'bounce',
+  lake: 'float',
+  honey: 'bounce',
+  flag: 'flutter',
   wind: 'sway',
   walk: 'gallop',
   up: 'float',
@@ -181,6 +187,17 @@ export const PICTURE_BY_WORD: Record<string, PictureId> = {
   人: 'child',
   头: 'child',
   骂: 'angry',
+  咪: 'cat',
+  谜: 'question',
+  米: 'rice',
+  蜜: 'honey',
+  呼: 'wind',
+  湖: 'lake',
+  虎: 'tiger',
+  户: 'house',
+  旗: 'flag',
+  起: 'up',
+  气: 'wind',
   // Animals
   鹅: 'goose',
   乌龟: 'turtle',

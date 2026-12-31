@@ -203,9 +203,6 @@ export function LearnPage({ groups, learned, onToggleLearned, variant = 'basic' 
                               <Icon name="star" />
                             </span>
                           )}
-                          <span className="card-speak" aria-hidden="true">
-                            <Icon name="speaker" />
-                          </span>
                           <span className="pinyin-text">{item.pinyin}</span>
                           <span className="card-emoji" aria-hidden="true">
                             <Illustration word={item.example.word} />
@@ -284,7 +281,7 @@ export function LearnPage({ groups, learned, onToggleLearned, variant = 'basic' 
                   >
                     <Illustration word={selection.item.example.word} />
                   </span>
-                  <span className="picture-badge dialog-picture-badge" aria-hidden="true">
+                  <span className="dialog-picture-badge" aria-hidden="true">
                     <Icon name="speaker" />
                   </span>
                 </button>
