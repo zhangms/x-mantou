@@ -9,6 +9,7 @@ import { EvolutionSection } from '@/pages/EvolutionSection';
 import { HeroSection } from '@/pages/HeroSection';
 import { InputLayerSection } from '@/pages/InputLayerSection';
 import { MemorySection } from '@/pages/MemorySection';
+import { OverallSection } from '@/pages/OverallSection';
 import { OverviewSection } from '@/pages/OverviewSection';
 import { RuntimeSection } from '@/pages/RuntimeSection';
 
@@ -22,6 +23,7 @@ const StaticSections = memo(function StaticSections() {
       <InputLayerSection />
       <MemorySection />
       <RuntimeSection />
+      <OverallSection />
       <EvolutionSection />
       <ClosingSection />
     </>

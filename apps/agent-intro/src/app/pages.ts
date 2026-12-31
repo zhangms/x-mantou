@@ -12,6 +12,7 @@ export const PAGES: PageMeta[] = [
   { id: 'input-layer', label: '05', title: '第五页：感知层对比' },
   { id: 'memory', label: '06', title: '第六页：决策层：记忆对比' },
   { id: 'runtime', label: '07', title: '第七页：行动层对比' },
-  { id: 'evolution', label: '08', title: '第八页：从专业工具到大众 Agent' },
-  { id: 'thanks', label: '09', title: '第九页：致谢' },
+  { id: 'overall', label: '08', title: '第八页：总简要架构' },
+  { id: 'evolution', label: '09', title: '第九页：从专业工具到大众 Agent' },
+  { id: 'thanks', label: '10', title: '第十页：致谢' },
 ];

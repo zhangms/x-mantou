@@ -10,7 +10,7 @@ export function ArchitectureSection() {
           eyebrow="04 / Perception · Decision · Action"
           title="架构分化：同一内核，不同设计"
           className="architecture__head"
-          lead="Coding Agent 围绕单任务会话；Personal Agent 面向多源事件、持久调度与每用户 Runtime，三层架构随目标而变。"
+          lead="Coding Agent 围绕单任务会话与任务沙箱；Personal Agent 以显式指令 + 多源事件接入，把 Agent Loop 放进每用户 Runtime，并以集群管理、调度层与快照数据层为基座。"
         />
 
         <div className="architecture__map" data-reveal>

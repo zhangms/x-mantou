@@ -82,7 +82,7 @@ export function RuntimeComparison() {
         </div>
         <div className="arch-matrix__col arch-matrix__col--personal">
           <span className="arch-matrix__tag">Personal Agent</span>
-          <h3>大规模容器调度</h3>
+          <h3>每用户 Runtime</h3>
         </div>
       </div>
 

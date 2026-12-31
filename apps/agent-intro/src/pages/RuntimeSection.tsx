@@ -8,9 +8,9 @@ export function RuntimeSection() {
         <SectionHeading
           id="runtime-title"
           eyebrow="07 / Action layer"
-          title="行动层：任务沙箱 vs 大规模容器调度"
+          title="行动层：任务沙箱 vs 每用户 Runtime"
           className="architecture__head runtime-page__head"
-          lead="对比 Coding Agent 与 Personal Agent 在网络连接、资源调度、隔离与运行形态上的技术差异。"
+          lead="重点不是行动工具本身，而是如何调度与承载行动：对比 Coding Agent 与 Personal Agent 在网络连接、资源调度、隔离与运行形态上的技术差异。"
         />
 
         <div className="architecture__map" data-reveal>
