@@ -8,8 +8,9 @@ const W = 320;
 const H = 240;
 const LINES = [40, 92, 160, 212];
 const BASELINE = LINES[2];
-const FONT_SIZE = 142;
+const FONT_SIZE = 160;
 const PASS_COVERAGE = 0.6;
+const REVIEW_DELAY_MS = 1200;
 
 interface Point {
   x: number;
@@ -20,8 +21,8 @@ type Stroke = Point[];
 
 function pinyinFont(): string {
   const family =
-    getComputedStyle(document.documentElement).getPropertyValue('--font-pinyin').trim() || 'sans-serif';
-  return `900 ${FONT_SIZE}px ${family}`;
+    getComputedStyle(document.documentElement).getPropertyValue('--font-pinyin-hand').trim() || 'cursive';
+  return `700 ${FONT_SIZE}px ${family}`;
 }
 
 function drawBase(ctx: CanvasRenderingContext2D, pinyin: string) {
@@ -143,8 +144,15 @@ export function TracingBoard({ pinyin, onBack }: TracingBoardProps) {
   const dprRef = useRef(1);
   const strokesRef = useRef<Stroke[]>([]);
   const drawingRef = useRef(false);
+  const reviewTimerRef = useRef<number | null>(null);
   const [hasInk, setHasInk] = useState(false);
   const [passed, setPassed] = useState(false);
+
+  function clearPendingReview() {
+    if (reviewTimerRef.current === null) return;
+    window.clearTimeout(reviewTimerRef.current);
+    reviewTimerRef.current = null;
+  }
 
   function redraw() {
     const canvas = canvasRef.current;
@@ -167,7 +175,18 @@ export function TracingBoard({ pinyin, onBack }: TracingBoardProps) {
     drawingRef.current = false;
     setHasInk(false);
     setPassed(false);
+    let cancelled = false;
+    const drawWhenReady = () => {
+      if (!cancelled) redraw();
+    };
     redraw();
+    if (document.fonts) {
+      document.fonts.load(pinyinFont()).then(drawWhenReady).catch(drawWhenReady);
+    }
+    return () => {
+      cancelled = true;
+      clearPendingReview();
+    };
     // redraw depends only on pinyin and stable refs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pinyin]);
@@ -183,6 +202,7 @@ export function TracingBoard({ pinyin, onBack }: TracingBoardProps) {
   function onPointerDown(event: ReactPointerEvent<HTMLCanvasElement>) {
     if (passed) return;
     event.preventDefault();
+    clearPendingReview();
     unlockSpeech();
     event.currentTarget.setPointerCapture(event.pointerId);
     drawingRef.current = true;
@@ -203,26 +223,35 @@ export function TracingBoard({ pinyin, onBack }: TracingBoardProps) {
     redraw();
   }
 
+  function reviewStrokes() {
+    reviewTimerRef.current = null;
+    if (strokesRef.current.length === 0) return;
+    const coverage = traceCoverage(pinyin, strokesRef.current);
+    if (coverage >= PASS_COVERAGE) {
+      setPassed(true);
+      setHasInk(false);
+      sfx.star();
+      speak('真棒！写得真好！', 0.95);
+    } else {
+      setPassed(false);
+      setHasInk(true);
+      sfx.tap();
+      speak('再描一描，沿着虚线写哦', 0.95);
+    }
+  }
+
   function finishStroke(event: ReactPointerEvent<HTMLCanvasElement>) {
     if (!drawingRef.current) return;
     drawingRef.current = false;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
-    setHasInk(true);
-    const coverage = traceCoverage(pinyin, strokesRef.current);
-    if (coverage >= PASS_COVERAGE) {
-      setPassed(true);
-      sfx.star();
-      speak('真棒！写得真好！', 0.95);
-    } else {
-      setPassed(false);
-      sfx.tap();
-      speak('再描一描，沿着虚线写哦', 0.95);
-    }
+    clearPendingReview();
+    reviewTimerRef.current = window.setTimeout(reviewStrokes, REVIEW_DELAY_MS);
   }
 
   function clearBoard() {
+    clearPendingReview();
     strokesRef.current = [];
     drawingRef.current = false;
     setHasInk(false);

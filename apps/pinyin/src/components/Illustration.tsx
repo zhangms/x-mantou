@@ -26,6 +26,33 @@ const ART: Record<PictureId, ReactNode> = {
       <path d="M29 36c2 2 4 2 6 0" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
     </>
   ),
+  mother: (
+    <>
+      <circle cx="32" cy="13" r="8" fill="#6b4a3a" />
+      <path d="M13 47c2-8 9-12 19-12s17 4 19 12v7H13z" fill="#b58cff" />
+      <circle cx="32" cy="30" r="13" fill={SKIN} />
+      <path d="M19 28c1-9 7-13 13-13s12 4 13 13c-4-5-8-6-13-6s-9 1-13 6z" fill="#6b4a3a" />
+      <circle cx="27" cy="31" r="1.8" fill={INK} />
+      <circle cx="37" cy="31" r="1.8" fill={INK} />
+      <path d="M29 36c2 2 4 2 6 0" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="23.5" cy="35" r="2.2" fill={CHEEK} opacity="0.8" />
+      <circle cx="40.5" cy="35" r="2.2" fill={CHEEK} opacity="0.8" />
+    </>
+  ),
+  grandma: (
+    <>
+      <circle cx="32" cy="12" r="7" fill="#cfc9dc" />
+      <path d="M13 47c2-8 9-12 19-12s17 4 19 12v7H13z" fill="#8fdcb8" />
+      <circle cx="32" cy="30" r="13" fill={SKIN} />
+      <path d="M19 28c1-9 7-13 13-13s12 4 13 13c-4-5-8-6-13-6s-9 1-13 6z" fill="#cfc9dc" />
+      <circle cx="27" cy="31" r="4.6" fill="none" stroke={INK} strokeWidth="1.6" />
+      <circle cx="37" cy="31" r="4.6" fill="none" stroke={INK} strokeWidth="1.6" />
+      <path d="M31.6 31h0.8M22.4 30l-4-1M41.6 30l4-1" stroke={INK} strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M29 37c2 2 4 2 6 0" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="22" cy="36" r="2" fill={CHEEK} opacity="0.7" />
+      <circle cx="42" cy="36" r="2" fill={CHEEK} opacity="0.7" />
+    </>
+  ),
   man: (
     <>
       <path d="M14 46c2-8 9-11 18-11s16 3 18 11v8H14z" fill={BLUE} />
@@ -38,6 +65,20 @@ const ART: Record<PictureId, ReactNode> = {
       <circle cx="40.5" cy="34" r="2.2" fill={CHEEK} opacity="0.8" />
     </>
   ),
+  brother: (
+    <>
+      <path d="M14 47c2-8 9-12 18-12s16 4 18 12v7H14z" fill="#5aa9ff" />
+      <circle cx="32" cy="29" r="14" fill={SKIN} />
+      <path d="M18 26c1-9 7-14 14-14s13 5 14 14c-4-5-8-7-14-7s-10 2-14 7z" fill="#5a4033" />
+      <path d="M17 21c3-8 10-12 15-12s12 4 15 12c-4-2-8-4-15-4s-11 2-15 4z" fill="#ff6b6b" />
+      <path d="M45 20l8 2-8 4z" fill="#e04b4b" />
+      <circle cx="26" cy="31" r="2" fill={INK} />
+      <circle cx="38" cy="31" r="2" fill={INK} />
+      <path d="M28 37c2.5 2.4 5.5 2.4 8 0" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="22" cy="35" r="2.2" fill={CHEEK} opacity="0.8" />
+      <circle cx="42" cy="35" r="2.2" fill={CHEEK} opacity="0.8" />
+    </>
+  ),
   child: (
     <>
       <path d="M16 46c2-8 8-11 16-11s14 3 16 11v8H16z" fill={YELLOW} />
@@ -48,6 +89,53 @@ const ART: Record<PictureId, ReactNode> = {
       <path d="M28 37c2.5 2.4 5.5 2.4 8 0" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
       <circle cx="22" cy="35" r="2.4" fill={CHEEK} opacity="0.8" />
       <circle cx="42" cy="35" r="2.4" fill={CHEEK} opacity="0.8" />
+    </>
+  ),
+  younger: (
+    <>
+      <path d="M18 48c2-7 7-10 14-10s12 3 14 10v6H18z" fill={GREEN} />
+      <circle cx="32" cy="34" r="12" fill={SKIN} />
+      <path d="M21 32c2-8 7-11 11-11s9 3 11 11c-2-4-4-5-7-4-2-1-4-1-6 0-2 2-5 2-9 4z" fill="#6b4a3a" />
+      <circle cx="27" cy="35" r="2" fill={INK} />
+      <circle cx="37" cy="35" r="2" fill={INK} />
+      <circle cx="32" cy="40" r="2.2" fill={PINK} />
+      <circle cx="23" cy="38" r="2" fill={CHEEK} opacity="0.8" />
+      <circle cx="41" cy="38" r="2" fill={CHEEK} opacity="0.8" />
+    </>
+  ),
+  you: (
+    <>
+      <path d="M10 47c1-6 6-9 12-9s11 3 12 9v5H10z" fill={BLUE} />
+      <rect x="20" y="24" width="25" height="24" rx="11" fill={SKIN} />
+      <rect x="38" y="10" width="9" height="29" rx="4.5" fill={SKIN} />
+      <rect x="17" y="30" width="9" height="17" rx="4.5" fill={SKIN} transform="rotate(-28 21 38)" />
+      <rect x="27" y="22" width="9" height="14" rx="4.5" fill={SKIN} />
+      <rect x="27" y="39" width="16" height="9" rx="4.5" fill={SKIN} />
+      <circle cx="42.5" cy="14" r="2" fill={PINK} />
+      <path d="M48 18l3-3M48 24l4 0" stroke={ORANGE} strokeWidth="2" strokeLinecap="round" />
+    </>
+  ),
+  person: (
+    <>
+      <path d="M16 47c2-8 8-12 16-12s14 4 16 12v7H16z" fill="#5ccf9a" />
+      <circle cx="32" cy="29" r="13" fill={SKIN} />
+      <path d="M20 25c2-8 7-11 12-11s10 3 12 11c-3-4-7-6-12-6s-9 2-12 6z" fill="#3f2f2a" />
+      <circle cx="27" cy="31" r="1.8" fill={INK} />
+      <circle cx="37" cy="31" r="1.8" fill={INK} />
+      <path d="M29 36c2 2 4 2 6 0" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+    </>
+  ),
+  head: (
+    <>
+      <circle cx="32" cy="34" r="18" fill={SKIN} />
+      <path d="M14 32c2-13 10-18 18-18s16 5 18 18c-4-7-9-10-18-10s-14 3-18 10z" fill="#5a4033" />
+      <circle cx="16" cy="36" r="4" fill={SKIN} />
+      <circle cx="48" cy="36" r="4" fill={SKIN} />
+      <circle cx="26" cy="35" r="2" fill={INK} />
+      <circle cx="38" cy="35" r="2" fill={INK} />
+      <path d="M28 41c2.5 2.2 5.5 2.2 8 0" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="21" cy="40" r="2.2" fill={CHEEK} opacity="0.8" />
+      <circle cx="43" cy="40" r="2.2" fill={CHEEK} opacity="0.8" />
     </>
   ),
   angry: (

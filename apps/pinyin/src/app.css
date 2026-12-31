@@ -2358,25 +2358,6 @@
   box-shadow: none;
 }
 
-.quiz-listen-mark {
-  width: 112px;
-  height: 112px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 3px solid var(--listen-mark-border);
-  border-radius: 50%;
-  background: var(--listen-mark-bg);
-  color: var(--listen-mark-ink);
-  font-size: 3.2rem;
-  box-shadow: var(--listen-mark-shadow);
-}
-
-.quiz-listen-mark .illustration {
-  width: 72%;
-  height: 72%;
-}
-
 .quiz-part {
   min-inline-size: 62px;
   padding: 12px;
@@ -2449,74 +2430,8 @@
   box-shadow: var(--quiz-option-active-shadow);
 }
 
-.quiz-option:nth-child(1) {
-  border-color: var(--quiz-opt1-border);
-  background: var(--quiz-opt1-bg);
-  box-shadow: var(--quiz-opt1-shadow);
-}
-
-.quiz-option:nth-child(2) {
-  border-color: var(--quiz-opt2-border);
-  background: var(--quiz-opt2-bg);
-  box-shadow: var(--quiz-opt2-shadow);
-}
-
-.quiz-option:nth-child(3) {
-  border-color: var(--quiz-opt3-border);
-  background: var(--quiz-opt3-bg);
-  box-shadow: var(--quiz-opt3-shadow);
-}
-
-.quiz-option:nth-child(4) {
-  border-color: var(--quiz-opt4-border);
-  background: var(--quiz-opt4-bg);
-  box-shadow: var(--quiz-opt4-shadow);
-}
-
 .quiz-option:disabled {
   cursor: default;
-}
-
-.quiz-option.is-picture {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 112px;
-  padding: 9px 6px;
-  font-family: var(--font-display);
-}
-
-.quiz-option-pic {
-  width: 62px;
-  height: 62px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.9);
-  box-shadow: inset 0 2px 0 #fff;
-}
-
-.quiz-option-pic .illustration {
-  width: 82%;
-  height: 82%;
-}
-
-.quiz-option-word {
-  font-size: 0.78rem;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--muted);
-}
-
-.quiz-option.is-correct .quiz-option-word {
-  color: var(--quiz-correct-word);
-}
-
-.quiz-option.is-wrong .quiz-option-word {
-  color: var(--quiz-wrong-word);
 }
 
 .quiz-review-chip {
@@ -2580,8 +2495,31 @@
   min-height: 64px;
   margin: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  gap: 10px;
+}
+
+.quiz-feedback-text {
+  padding: 8px 14px;
+  border: 2px solid transparent;
+  border-radius: var(--r-pill);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.quiz-feedback.is-good .quiz-feedback-text {
+  border-color: var(--quiz-correct-border);
+  background: var(--quiz-correct-bg);
+  color: var(--quiz-correct-ink);
+}
+
+.quiz-feedback.is-bad .quiz-feedback-text {
+  border-color: var(--quiz-wrong-border);
+  background: var(--quiz-wrong-bg);
+  color: var(--quiz-wrong-ink);
 }
 
 .feedback-icon {
@@ -4412,7 +4350,8 @@
   }
 }
 
-.dialog-picture-badge {
+.dialog-picture-badge,
+.blend-picture-badge {
   position: absolute;
   right: -4px;
   bottom: -4px;

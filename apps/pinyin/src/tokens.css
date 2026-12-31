@@ -57,6 +57,8 @@
     "Microsoft YaHei", sans-serif;
   --font-pinyin: "Arial Rounded MT Bold", "Avenir Next", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", sans-serif;
+  --font-pinyin-hand: "Edu QLD Beginner", "Chalkboard SE", "Comic Sans MS", "Kaiti SC",
+    "STKaiti", "KaiTi", cursive;
   --font-body: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui,
     -apple-system, "Segoe UI", sans-serif;
 
@@ -282,10 +284,6 @@
   --quiz-card-bg-image: radial-gradient(circle at 50% -6%, #fff0c4 0, transparent 52%),
     radial-gradient(circle at 100% 100%, #ffe6f2 0, transparent 42%);
   --quiz-card-shadow: var(--shadow-panel);
-  --listen-mark-border: #ffffff;
-  --listen-mark-bg: linear-gradient(160deg, #f3edff, #e4dcff);
-  --listen-mark-ink: #6b4ce6;
-  --listen-mark-shadow: 0 12px 22px -6px #c8b8f5, 0 6px 14px rgb(61 51 99 / 0.1);
   --review-border: #d9cfff;
   --review-bg: #f1ecff;
   --review-ink: #5f43d6;
@@ -302,28 +300,14 @@
   --quiz-option-hover-border: #d5c9ff;
   --quiz-option-hover-shadow: 0 10px 18px -4px rgb(61 51 99 / 0.18);
   --quiz-option-active-shadow: 0 3px 8px -2px rgb(61 51 99 / 0.14);
-  --quiz-opt1-border: #c6e6ff;
-  --quiz-opt1-bg: linear-gradient(180deg, #f7fbff, #e9f5ff);
-  --quiz-opt1-shadow: 0 8px 16px -4px #b2ddfb, 0 4px 10px rgb(61 51 99 / 0.05);
-  --quiz-opt2-border: #ffcfe3;
-  --quiz-opt2-bg: linear-gradient(180deg, #fff8fb, #ffecf4);
-  --quiz-opt2-shadow: 0 8px 16px -4px #ffb9d7, 0 4px 10px rgb(61 51 99 / 0.05);
-  --quiz-opt3-border: #ffe5a4;
-  --quiz-opt3-bg: linear-gradient(180deg, #fffdf4, #fff5d6);
-  --quiz-opt3-shadow: 0 8px 16px -4px #f5d78b, 0 4px 10px rgb(61 51 99 / 0.05);
-  --quiz-opt4-border: #bbf2e6;
-  --quiz-opt4-bg: linear-gradient(180deg, #f6fffc, #e5fbf4);
-  --quiz-opt4-shadow: 0 8px 16px -4px #9fe6d7, 0 4px 10px rgb(61 51 99 / 0.05);
   --quiz-correct-border: #8de9d5;
   --quiz-correct-bg: linear-gradient(180deg, #e2fff7, #c6f8ec);
   --quiz-correct-ink: #0b7a68;
   --quiz-correct-shadow: 0 8px 18px -4px #7ad9c3, 0 4px 10px rgb(63 208 176 / 0.15);
-  --quiz-correct-word: #0b7a68;
   --quiz-wrong-border: #ffb8c4;
   --quiz-wrong-bg: linear-gradient(180deg, #fff0f3, #ffe2e8);
   --quiz-wrong-ink: #c2255c;
   --quiz-wrong-shadow: 0 8px 18px -4px #ffb0bf;
-  --quiz-wrong-word: #c2255c;
   --feedback-good-shadow: 0 8px 16px -4px #9be6d7;
   --feedback-bad-shadow: 0 8px 16px -4px #ffb3d1;
   --result-border: #ffffff;
@@ -641,10 +625,6 @@
   --quiz-card-bg: var(--surface);
   --quiz-card-bg-image: radial-gradient(circle at 50% -6%, rgb(86 120 255 / 0.18) 0, transparent 52%);
   --quiz-card-shadow: var(--shadow-panel);
-  --listen-mark-border: var(--border);
-  --listen-mark-bg: linear-gradient(160deg, var(--surface-2), var(--surface));
-  --listen-mark-ink: #c9b8ff;
-  --listen-mark-shadow: var(--shadow-card);
   --review-border: #5a4cb0;
   --review-bg: var(--surface-2);
   --review-ink: #d3c6ff;
@@ -661,28 +641,14 @@
   --quiz-option-hover-border: #6f8ee0;
   --quiz-option-hover-shadow: 0 10px 18px -4px rgb(0 0 0 / 0.5);
   --quiz-option-active-shadow: 0 3px 8px -2px rgb(0 0 0 / 0.3);
-  --quiz-opt1-border: #4fb3ff;
-  --quiz-opt1-bg: linear-gradient(180deg, #16407e, #0e2a5c);
-  --quiz-opt1-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 8px 16px -4px rgb(0 0 0 / 0.45);
-  --quiz-opt2-border: #ff7ab8;
-  --quiz-opt2-bg: linear-gradient(180deg, #4c1d63, #2a1044);
-  --quiz-opt2-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 8px 16px -4px rgb(0 0 0 / 0.45);
-  --quiz-opt3-border: #ffcf5c;
-  --quiz-opt3-bg: linear-gradient(180deg, #3f2f5e, #231c49);
-  --quiz-opt3-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 8px 16px -4px rgb(0 0 0 / 0.45);
-  --quiz-opt4-border: #3ddc97;
-  --quiz-opt4-bg: linear-gradient(180deg, #0f4a45, #082e30);
-  --quiz-opt4-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 8px 16px -4px rgb(0 0 0 / 0.45);
   --quiz-correct-border: #4be0b0;
   --quiz-correct-bg: linear-gradient(180deg, #17433d, #123633);
   --quiz-correct-ink: #8ff2d6;
   --quiz-correct-shadow: 0 8px 18px -4px rgb(61 220 160 / 0.35);
-  --quiz-correct-word: #8ff2d6;
   --quiz-wrong-border: #d86a85;
   --quiz-wrong-bg: linear-gradient(180deg, #3b1b2e, #2d1424);
   --quiz-wrong-ink: #ff9eb4;
   --quiz-wrong-shadow: 0 8px 18px -4px rgb(255 110 140 / 0.3);
-  --quiz-wrong-word: #ff9eb4;
   --feedback-good-shadow: 0 8px 16px -4px rgb(61 220 160 / 0.35);
   --feedback-bad-shadow: 0 8px 16px -4px rgb(255 110 160 / 0.3);
   --result-border: var(--border);

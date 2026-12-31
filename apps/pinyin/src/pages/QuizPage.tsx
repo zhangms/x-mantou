@@ -10,7 +10,6 @@ import { motionForWord } from '../lib/pictures';
 import { buildRound, QUIZ_LENGTH, type QuizQuestion } from '../lib/quiz';
 import { addReview, loadReview, removeReview } from '../lib/review';
 import { sfx } from '../lib/sfx';
-import { speak } from '../lib/speech';
 
 interface QuizPageProps {
   quizBest: number;
@@ -45,26 +44,19 @@ export function QuizPage({ quizBest, recentScores, onQuizComplete }: QuizPagePro
   const [streak, setStreak] = useState(0);
   const [finished, setFinished] = useState(false);
   const [confettiKey, setConfettiKey] = useState(0);
-  const autoReadRef = useRef(false);
   const cardRef = useRef<HTMLDivElement>(null);
+  const nextButtonRef = useRef<HTMLButtonElement>(null);
   const scrollOnChangeRef = useRef(false);
 
-  useEffect(() => {
-    if (autoReadRef.current) return;
-    autoReadRef.current = true;
-    speak(round[0].blend.word);
-    // Auto-read the first question once on entry; next() reads later questions.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const question = round[index];
-  const answered = picked !== null;
-  const isCorrect = picked === question.answer;
+  const solved = picked === question.answer;
+  const hasAttempted = picked !== null;
+  const isCorrect = solved;
   const lastQuestion = index + 1 >= round.length;
   const hasReview = round.some((item) => item.fromReview);
 
   function pick(optionId: string) {
-    if (answered) return;
+    if (solved) return;
     setPicked(optionId);
     if (optionId === question.answer) {
       const nextStreak = streak + 1;
@@ -82,7 +74,6 @@ export function QuizPage({ quizBest, recentScores, onQuizComplete }: QuizPagePro
       sfx.wrong();
       addReview(question.blend.id);
     }
-    speak(question.blend.word);
   }
 
   function next() {
@@ -96,15 +87,12 @@ export function QuizPage({ quizBest, recentScores, onQuizComplete }: QuizPagePro
       } else {
         sfx.correct();
       }
-      speak(correctCount >= 7 ? '太棒了' : '继续加油');
       return;
     }
     sfx.tap();
-    const nextQuestion = round[index + 1];
     scrollOnChangeRef.current = true;
     setIndex(index + 1);
     setPicked(null);
-    speak(nextQuestion.blend.word);
   }
 
   function restart() {
@@ -117,7 +105,6 @@ export function QuizPage({ quizBest, recentScores, onQuizComplete }: QuizPagePro
     setCorrectCount(0);
     setStreak(0);
     setFinished(false);
-    speak(nextRound[0].blend.word);
   }
 
   useEffect(() => {
@@ -132,6 +119,21 @@ export function QuizPage({ quizBest, recentScores, onQuizComplete }: QuizPagePro
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     cardRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }, [finished, index]);
+
+  useEffect(() => {
+    if (!solved) return;
+    const button = nextButtonRef.current;
+    if (!button) return;
+    const rect = button.getBoundingClientRect();
+    const nav = document.querySelector<HTMLElement>('.mobile-nav');
+    const navRect = nav?.getBoundingClientRect();
+    const navVisible = !!nav && !!navRect && navRect.height > 0 && getComputedStyle(nav).display !== 'none';
+    const navTop = navVisible && navRect ? navRect.top : window.innerHeight;
+    const overlap = rect.bottom - (navTop - 16);
+    if (overlap <= 0) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollBy({ top: overlap + 8, left: 0, behavior: reduce ? 'auto' : 'smooth' });
+  }, [solved, index]);
 
   if (finished) {
     const stars = correctCount >= 9 ? 3 : correctCount >= 7 ? 2 : correctCount >= 5 ? 1 : 0;
@@ -231,17 +233,7 @@ export function QuizPage({ quizBest, recentScores, onQuizComplete }: QuizPagePro
 
       <div className="quiz-card" ref={cardRef}>
         <Mascot className="quiz-buddy" />
-        {question.kind === 'listen-picture' ? (
-          <div className="quiz-visual">
-            <span
-              key={`${index}-listen`}
-              className="quiz-listen-mark motion motion-wiggle is-playing"
-              aria-hidden="true"
-            >
-              <Illustration word="耳朵" />
-            </span>
-          </div>
-        ) : question.kind === 'picture-pinyin' ? (
+        {question.kind === 'picture-pinyin' ? (
           <div className="quiz-visual">
             <span
               key={`${index}-${question.blend.id}`}
@@ -285,57 +277,49 @@ export function QuizPage({ quizBest, recentScores, onQuizComplete }: QuizPagePro
         >
           {question.options.map((option) => {
             let state = '';
-            if (answered) {
+            if (solved) {
               if (option.id === question.answer) state = ' is-correct';
-              else if (option.id === picked) state = ' is-wrong';
               else state = ' is-dim';
+            } else if (picked === option.id) {
+              state = ' is-wrong';
             }
-            const picture = question.kind === 'listen-picture';
             return (
               <button
                 key={option.id}
                 type="button"
-                className={`quiz-option${picture ? ' is-picture' : ''}${state}`}
-                disabled={answered}
-                aria-label={picture ? option.label : undefined}
+                className={`quiz-option${state}`}
+                disabled={solved}
                 onClick={() => pick(option.id)}
               >
-                {picture ? (
-                  <>
-                    <span className="quiz-option-pic" aria-hidden="true">
-                      <Illustration word={option.word ?? option.label} />
-                    </span>
-                    <span className="quiz-option-word" aria-hidden="true">
-                      {option.label}
-                    </span>
-                  </>
-                ) : (
-                  option.label
-                )}
+                {option.label}
               </button>
             );
           })}
         </div>
 
         <p
-          className={`quiz-feedback${answered ? (isCorrect ? ' is-good' : ' is-bad') : ''}`}
+          className={`quiz-feedback${hasAttempted ? (isCorrect ? ' is-good' : ' is-bad') : ''}`}
           role="status"
           aria-live="polite"
         >
-          {answered && (
+          {hasAttempted && (
             <>
               <span className="feedback-icon" aria-hidden="true">
-                <Icon name={isCorrect ? 'check' : 'bulb'} />
+                <Icon name={isCorrect ? 'check' : 'close'} />
+              </span>
+              <span className="quiz-feedback-text" aria-hidden="true">
+                {isCorrect ? '答对了！' : '选错了，再选一次'}
               </span>
               <span className="visually-hidden">
-                {isCorrect ? '答对了' : `答案是 ${question.answer}`}
+                {isCorrect ? '答对了' : '选错了，再选一次'}
               </span>
             </>
           )}
         </p>
 
-        {answered && (
+        {solved && (
           <button
+            ref={nextButtonRef}
             type="button"
             className="icon-action icon-action-primary icon-action-xl"
             aria-label={lastQuestion ? '看看成绩' : '下一题'}

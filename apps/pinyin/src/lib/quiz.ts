@@ -1,13 +1,11 @@
 import { BLENDS, PINYIN_GROUPS, type Blend } from '../data/pinyin';
 import { toneVariants } from './tone';
 
-export type QuizKind = 'picture-pinyin' | 'listen-picture' | 'fill-initial' | 'fill-final';
+export type QuizKind = 'picture-pinyin' | 'fill-initial' | 'fill-final';
 
 export interface QuizOption {
   id: string;
   label: string;
-  /** Word whose illustration is shown for picture options. */
-  word?: string;
 }
 
 export interface QuizQuestion {
@@ -38,38 +36,12 @@ function wrongChoices(correct: string, pool: readonly string[], count: number): 
   return candidates.slice(0, count);
 }
 
-function pictureChoices(blend: Blend, count: number): QuizOption[] {
-  const usedIds = new Set([blend.id]);
-  const usedWords = new Set([blend.word]);
-  const distractors: Blend[] = [];
-  for (const candidate of shuffle(BLENDS)) {
-    if (distractors.length >= count - 1) break;
-    if (usedIds.has(candidate.id) || usedWords.has(candidate.word)) continue;
-    usedIds.add(candidate.id);
-    usedWords.add(candidate.word);
-    distractors.push(candidate);
-  }
-  return shuffle(
-    [blend, ...distractors].map((item) => ({ id: item.id, label: item.word, word: item.word })),
-  );
-}
-
 function questionFor(
   blend: Blend,
   kind: QuizKind,
   optionCount: number,
   fromReview: boolean,
 ): QuizQuestion {
-  if (kind === 'listen-picture') {
-    return {
-      kind,
-      blend,
-      answer: blend.id,
-      options: pictureChoices(blend, optionCount),
-      prompt: `听一听，选出“${blend.word}”的图片`,
-      fromReview,
-    };
-  }
   if (kind === 'fill-initial') {
     return {
       kind,
@@ -142,24 +114,24 @@ export function buildRound({ reviewIds = [], easy = false }: BuildRoundOptions =
         'picture-pinyin',
         'picture-pinyin',
         'picture-pinyin',
-        'listen-picture',
-        'listen-picture',
-        'listen-picture',
-        'listen-picture',
+        'picture-pinyin',
+        'picture-pinyin',
         'fill-initial',
+        'fill-initial',
+        'fill-final',
         'fill-final',
       ])
     : shuffle([
         'picture-pinyin',
         'picture-pinyin',
         'picture-pinyin',
-        'listen-picture',
-        'listen-picture',
-        'listen-picture',
+        'fill-initial',
         'fill-initial',
         'fill-initial',
         'fill-final',
         'fill-final',
+        'fill-final',
+        'picture-pinyin',
       ]);
 
   return chosen.map((entry, index) =>

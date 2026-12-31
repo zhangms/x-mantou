@@ -66,7 +66,7 @@ export function LearnPage({ groups, learned, onToggleLearned, variant = 'basic' 
     clearPendingSpeak();
     speakTimerRef.current = window.setTimeout(() => {
       speakTimerRef.current = null;
-      speak(selection.item.say, 0.85, selection.item.clip);
+      speak(selection.item.say, 0.85, selection.item.pinyin);
     }, CARD_SPEAK_DELAY_MS);
     return clearPendingSpeak;
   }, [selection, writing]);
@@ -314,7 +314,7 @@ export function LearnPage({ groups, learned, onToggleLearned, variant = 'basic' 
                     text={selection.item.say}
                     label={`听一听 ${selection.item.pinyin}`}
                     caption="听一听"
-                    clipKey={selection.item.clip}
+                    clipKey={selection.item.pinyin}
                     onPlay={clearPendingSpeak}
                   />
                 </div>

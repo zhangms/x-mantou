@@ -66,9 +66,12 @@ function audioBase(): string {
   return base.endsWith('/') ? `${base}audio/` : `${base}/audio/`;
 }
 
-function clipUrl(text: string): string | null {
-  const file = AUDIO_MANIFEST[text];
-  return file ? `${audioBase()}${file}` : null;
+const PINYIN_GAP_MS = 40;
+
+function clipUrls(key: string): string[] | null {
+  const files = AUDIO_MANIFEST[key];
+  if (!files || files.length === 0) return null;
+  return files.map((file) => `${audioBase()}${file}`);
 }
 
 let sharedAudio: HTMLAudioElement | null = null;
@@ -117,30 +120,32 @@ function playClip(
   onError: () => void,
 ): ClipPlayback | null {
   if (!canUseAudio) return null;
-  const url = clipUrl(clipKey);
-  if (!url) return null;
+  const urls = clipUrls(clipKey);
+  if (!urls || urls.length === 0) return null;
   const audio = ensureAudio();
   if (!audio) return null;
   quietAudio();
   const token = audioToken;
   let settled = false;
-  let timer: number | null = null;
+  let index = 0;
+  let safetyTimer: number | null = null;
+  let gapTimer: number | null = null;
 
-  const clearTimer = () => {
-    if (timer !== null) {
-      window.clearTimeout(timer);
-      timer = null;
+  const clearTimers = () => {
+    if (safetyTimer !== null) {
+      window.clearTimeout(safetyTimer);
+      safetyTimer = null;
+    }
+    if (gapTimer !== null) {
+      window.clearTimeout(gapTimer);
+      gapTimer = null;
     }
   };
   const cleanup = () => {
-    clearTimer();
+    clearTimers();
     audio.onended = null;
     audio.onerror = null;
     audio.onloadedmetadata = null;
-  };
-  const armSafety = (ms: number) => {
-    clearTimer();
-    timer = window.setTimeout(() => finish(true), ms);
   };
   const finish = (ok: boolean) => {
     if (settled || token !== audioToken) return;
@@ -149,27 +154,55 @@ function playClip(
     if (ok) onEnd();
     else onError();
   };
+  const armSafety = (ms: number) => {
+    if (safetyTimer !== null) window.clearTimeout(safetyTimer);
+    safetyTimer = window.setTimeout(() => advance(), ms);
+  };
+  const advance = () => {
+    if (settled || token !== audioToken) return;
+    if (safetyTimer !== null) {
+      window.clearTimeout(safetyTimer);
+      safetyTimer = null;
+    }
+    index += 1;
+    if (index >= urls.length) {
+      finish(true);
+      return;
+    }
+    const gap = PINYIN_GAP_MS / Math.max(0.5, getSpeechScale());
+    gapTimer = window.setTimeout(() => {
+      gapTimer = null;
+      playIndex();
+    }, gap);
+  };
+  const playIndex = () => {
+    if (settled || token !== audioToken) return;
+    audio.src = urls[index];
+    audio.currentTime = 0;
+    setAudioRate(audio);
+    armSafety(5000);
+    const promise = audio.play();
+    if (promise && typeof promise.catch === 'function') {
+      promise.catch(() => finish(false));
+    }
+  };
 
-  audio.onended = () => finish(true);
+  audio.onended = advance;
   audio.onerror = () => finish(false);
   audio.onloadedmetadata = () => {
     if (Number.isFinite(audio.duration) && audio.duration > 0) {
       armSafety((audio.duration / Math.max(0.5, audio.playbackRate)) * 1000 + 1400);
     }
   };
-  audio.src = url;
-  audio.currentTime = 0;
-  setAudioRate(audio);
-  armSafety(Math.max(4000, clipKey.length * 1200));
-  const promise = audio.play();
-  if (promise && typeof promise.catch === 'function') {
-    promise.catch(() => finish(false));
-  }
+  playIndex();
   return {
     cancel: () => {
       if (settled) return;
       settled = true;
-      cleanup();
+      clearTimers();
+      audio.onended = null;
+      audio.onerror = null;
+      audio.onloadedmetadata = null;
       if (token === audioToken) audio.pause();
     },
   };
@@ -281,6 +314,8 @@ export function speak(text: string, rate = 0.85, clipKey?: string): void {
 export interface SpeechStep {
   /** Empty text makes a silent visual pause. */
   text?: string;
+  /** Optional manifest key when the audio key differs from the spoken fallback text. */
+  clipKey?: string;
   rate?: number;
   pauseAfter?: number;
 }
@@ -361,7 +396,7 @@ export function speakSequence(
       synth.speak(utterance);
     };
 
-    const clip = playClip(text, settle, () => {
+    const clip = playClip(step.clipKey ?? text, settle, () => {
       if (settled || cancelled) return;
       speakStepSynth();
     });

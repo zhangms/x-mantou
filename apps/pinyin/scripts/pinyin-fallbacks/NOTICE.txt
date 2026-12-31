@@ -1,0 +1,4 @@
+eng1.mp3 is missing from mp3-chinese-pinyin-sound/mp3 (no standalone eng syllable).
+It is copied from cjhoward/cedict-tts commit 0155512096a645dd0cfbd88f8d135648c7beb286,
+released under CC0 1.0 (public domain dedication).
+https://github.com/cjhoward/cedict-tts

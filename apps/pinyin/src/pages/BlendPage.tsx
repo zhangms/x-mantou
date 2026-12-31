@@ -66,8 +66,8 @@ export function BlendPage({ onBlend }: BlendPageProps) {
     const initialSay = INITIAL_SAY[current.initial] ?? current.initial;
     stopRef.current = speakSequence(
       [
-        { text: initialSay, rate: 0.8, pauseAfter: 380 },
-        { text: '', pauseAfter: 560 },
+        { text: initialSay, clipKey: current.initial, rate: 0.8, pauseAfter: 380 },
+        { text: current.final, clipKey: current.final, rate: 0.6, pauseAfter: 320 },
         { text: current.char, rate: 0.55, pauseAfter: 300 },
       ],
       (stepIndex) => setStep(stepIndex),
@@ -95,7 +95,6 @@ export function BlendPage({ onBlend }: BlendPageProps) {
     setStep(null);
     setCurrentId(id);
     sfx.tap();
-    speak(next.word);
   }
 
   const initialActive = step === 0;
@@ -167,6 +166,9 @@ export function BlendPage({ onBlend }: BlendPageProps) {
               aria-hidden="true"
             >
               <Illustration word={current.word} />
+            </span>
+            <span className="blend-picture-badge" aria-hidden="true">
+              <Icon name="speaker" />
             </span>
           </button>
         </div>

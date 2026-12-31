@@ -24,8 +24,15 @@ export type MotionKind =
 
 export type PictureId =
   | 'woman'
+  | 'mother'
+  | 'grandma'
   | 'man'
+  | 'brother'
   | 'child'
+  | 'younger'
+  | 'you'
+  | 'person'
+  | 'head'
   | 'angry'
   | 'goose'
   | 'turtle'
@@ -99,8 +106,15 @@ export type PictureId =
 /** Each character has its own motion; animation no longer guesses from emoji. */
 export const PICTURE_MOTION: Record<PictureId, MotionKind> = {
   woman: 'wave',
+  mother: 'wave',
+  grandma: 'wave',
   man: 'wave',
+  brother: 'wave',
   child: 'wave',
+  younger: 'hop',
+  you: 'wave',
+  person: 'wave',
+  head: 'wiggle',
   angry: 'shake',
   goose: 'swim',
   turtle: 'swim',
@@ -175,17 +189,17 @@ export const PICTURE_MOTION: Record<PictureId, MotionKind> = {
 export const PICTURE_BY_WORD: Record<string, PictureId> = {
   // People
   阿姨: 'woman',
-  妈妈: 'woman',
-  妈: 'woman',
-  外婆: 'woman',
+  妈妈: 'mother',
+  妈: 'mother',
+  外婆: 'grandma',
   爸爸: 'man',
   我: 'child',
-  弟弟: 'child',
-  哥哥: 'child',
+  弟弟: 'younger',
+  哥哥: 'brother',
   男孩: 'child',
-  你: 'child',
-  人: 'child',
-  头: 'child',
+  你: 'you',
+  人: 'person',
+  头: 'head',
   骂: 'angry',
   咪: 'cat',
   谜: 'question',
