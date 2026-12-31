@@ -1,9 +1,9 @@
 import { LifeExample } from '../components/LifeExample';
 
 const TRAINING_LOOP = [
-  { title: '拿出一道题', desc: '给出输入 x 和正确答案 y' },
-  { title: '先算一次', desc: '用 w₁、w₂、b 算出预测 ŷ' },
-  { title: '看差多少', desc: '比较 ŷ 和 y，得出一个误差' },
+  { title: '拿出一道题', desc: '给出一套房子的面积、房间数和真实成交价' },
+  { title: '先算一次', desc: '用 w₁、w₂、b 算出一个预测房价' },
+  { title: '看差多少', desc: '比较预测房价和真实成交价，得出一个误差' },
   { title: '想怎么改', desc: '判断 w₁、w₂、b 往哪边调，误差会变小' },
   { title: '稍微改一点', desc: 'w₁、w₂、b 各挪一小步；改太多容易走过头' },
   { title: '多练几轮', desc: '重复以上步骤，再用没练过的题检查' },
