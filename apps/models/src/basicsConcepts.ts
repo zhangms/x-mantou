@@ -67,8 +67,8 @@ export const BASIC_GROUPS: BasicGroup[] = [
     label: '数据与特征',
     english: 'Data & Features',
     description: '先认识数据表里的样本、特征与标签，清洗缺失异常，把类别和文本编码成数字，再筛选真正有用的特征。',
-    concepts: ['sample-feature', 'data-cleaning', 'one-hot', 'tokenization', 'feature-crossing', 'feature-selection', 'data-augmentation'],
-    transitions: ['清洗缺失与异常', '类别转成向量', '文本切分为词元', '组合交互特征', '筛选有效特征', '扩展训练样本'],
+    concepts: ['sample-feature', 'data-cleaning', 'one-hot', 'tokenization', 'feature-selection', 'data-augmentation'],
+    transitions: ['清洗缺失与异常', '类别转成向量', '文本切分为词元', '筛选有效特征', '扩展训练样本'],
   },
   {
     id: 'math',
@@ -132,11 +132,12 @@ export const BASIC_GROUPS: BasicGroup[] = [
     id: 'architecture',
     label: '模型结构',
     english: 'Model Architecture',
-    description: '先看激活函数引入非线性，再理解归一化稳定数值、卷积处理局部窗口、位置编码注入顺序，最后看注意力与残差连接。',
+    description: '先看线性层与非线性边界，再理解特征交叉构造交互特征、归一化稳定数值、卷积处理局部窗口，最后看注意力与残差连接。',
     concepts: [
       'linear-layer',
       'activation',
       'decision-boundary',
+      'feature-crossing',
       'normalization-layer',
       'convolution',
       'pooling',
@@ -156,6 +157,7 @@ export const BASIC_GROUPS: BasicGroup[] = [
     transitions: [
       '加权求和加偏置',
       '线性变非线性边界',
+      '交叉特征画出非线性边界',
       '稳定数值分布',
       '局部窗口提取',
       '下采样压缩特征',

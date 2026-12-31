@@ -357,13 +357,17 @@ function FeatureCrossingCard() {
     { x1: 1, x2: 1, label: 0 },
   ];
   const width = 300;
-  const height = 196;
+  const height = 232;
   const plotLeft = 44;
   const plotRight = 256;
-  const plotTop = 24;
-  const plotBottom = 164;
+  const plotTop = 40;
+  const plotBottom = 176;
   const scaleX = (value: number) => plotLeft + value * (plotRight - plotLeft);
   const scaleY = (value: number) => plotBottom - value * (plotBottom - plotTop);
+  const pointX = (value: number) => scaleX(0.25 + value * 0.5);
+  const pointY = (value: number) => scaleY(0.25 + value * 0.5);
+  const midX = scaleX(0.5);
+  const midY = scaleY(0.5);
   return (
     <article className="basics-card">
       <p>
@@ -372,6 +376,40 @@ function FeatureCrossingCard() {
       <code className="formula">
         原特征：[x₁, x₂] · 加交互项：[x₁, x₂, x₁·x₂] · 目标 y = x₁ XOR x₂
       </code>
+      <div className="table-scroll">
+        <table className="data-table xor-table">
+          <caption>XOR（异或）真值表：两个输入不同时输出 1</caption>
+          <thead>
+            <tr>
+              <th scope="col">x₁</th>
+              <th scope="col">x₂</th>
+              <th scope="col">x₁ XOR x₂</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td>0</td>
+              <td>1</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>0</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>1</td>
+              <td>0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div className="basics-actions">
         <button
           type="button"
@@ -389,36 +427,130 @@ function FeatureCrossingCard() {
         </button>
       </div>
       <figure className="basics-figure">
-        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="XOR 四个样本点与特征交叉">
-          <line x1={plotLeft} y1={plotBottom} x2={plotRight + 16} y2={plotBottom} stroke="var(--border)" />
-          <line x1={plotLeft} y1={plotTop - 8} x2={plotLeft} y2={plotBottom} stroke="var(--border)" />
-          <text x={scaleX(0.5)} y={plotBottom + 20} textAnchor="middle" className="chart-tick">x₁ = 0</text>
-          <text x={scaleX(0.5)} y={plotBottom + 34} textAnchor="middle" className="chart-tick" />
-          <text x={plotLeft + 4} y={plotBottom - 6} className="chart-tick">x₂ = 0</text>
-          {samples.map((sample) => (
-            <g key={`${sample.x1}-${sample.x2}`}>
-              <circle
-                cx={scaleX(0.25 + sample.x1 * 0.5)}
-                cy={scaleY(0.25 + sample.x2 * 0.5)}
-                r="9"
-                fill={sample.label === 1 ? 'var(--c2)' : 'var(--c1)'}
-                fillOpacity="0.8"
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          role="img"
+          aria-label={
+            withInteraction
+              ? '加入交互项后的 XOR 交叉决策边界'
+              : '原始空间中的 XOR 样本分布与对角分类'
+          }
+        >
+          <text x={150} y={14} textAnchor="middle" className="chart-tick">
+            {withInteraction ? '加入 x₁·x₂：决策边界变成交叉线' : '原始空间：两类各占一条对角线'}
+          </text>
+          <text x={150} y={28} textAnchor="middle" className="chart-tick">
+            {withInteraction ? '四个象限被完全分开（准确率 1.0）' : '单条直线最多分对 3/4（无法完全分开）'}
+          </text>
+
+          {withInteraction && (
+            <>
+              <rect x={plotLeft} y={plotTop} width={midX - plotLeft} height={midY - plotTop} fill="var(--c2)" opacity="0.12" />
+              <rect x={midX} y={plotTop} width={plotRight - midX} height={midY - plotTop} fill="var(--c1)" opacity="0.12" />
+              <rect x={plotLeft} y={midY} width={midX - plotLeft} height={plotBottom - midY} fill="var(--c1)" opacity="0.12" />
+              <rect x={midX} y={midY} width={plotRight - midX} height={plotBottom - midY} fill="var(--c2)" opacity="0.12" />
+              <line x1={midX} y1={plotTop} x2={midX} y2={plotBottom} stroke="var(--accent)" strokeWidth="2" />
+              <line x1={plotLeft} y1={midY} x2={plotRight} y2={midY} stroke="var(--accent)" strokeWidth="2" />
+              <text x={plotLeft + 6} y={plotTop + 12} className="chart-tick">判为 1</text>
+              <text x={plotRight - 6} y={plotTop + 12} textAnchor="end" className="chart-tick">判为 0</text>
+              <text x={plotLeft + 6} y={plotBottom - 6} className="chart-tick">判为 0</text>
+              <text x={plotRight - 6} y={plotBottom - 6} textAnchor="end" className="chart-tick">判为 1</text>
+            </>
+          )}
+
+          <line x1={plotLeft} y1={plotBottom} x2={plotRight + 12} y2={plotBottom} stroke="var(--border)" />
+          <line x1={plotLeft} y1={plotTop - 6} x2={plotLeft} y2={plotBottom} stroke="var(--border)" />
+
+          {!withInteraction && (
+            <>
+              <line
+                x1={pointX(0)}
+                y1={pointY(1)}
+                x2={pointX(1)}
+                y2={pointY(0)}
+                stroke="var(--c2)"
+                strokeWidth="2"
+                strokeDasharray="5 5"
+                opacity="0.55"
               />
-              <text
-                x={scaleX(0.25 + sample.x1 * 0.5)}
-                y={scaleY(0.25 + sample.x2 * 0.5) - 14}
-                textAnchor="middle"
-                className="chart-tick"
-              >
-                y={sample.label}
-              </text>
-            </g>
-          ))}
-          <text x={150} y={18} textAnchor="middle" className="chart-tick">
-            {withInteraction ? '加入 x₁·x₂ 后可分开（准确率 1.0）' : '两类在对角线上，单条直线分不开（准确率 0.5）'}
+              <line
+                x1={pointX(0)}
+                y1={pointY(0)}
+                x2={pointX(1)}
+                y2={pointY(1)}
+                stroke="var(--c1)"
+                strokeWidth="2"
+                strokeDasharray="5 5"
+                opacity="0.55"
+              />
+            </>
+          )}
+
+          <text x={pointX(0)} y={plotBottom + 16} textAnchor="middle" className="chart-tick">x₁=0</text>
+          <text x={pointX(1)} y={plotBottom + 16} textAnchor="middle" className="chart-tick">x₁=1</text>
+          <text x={plotLeft - 6} y={pointY(0) + 4} textAnchor="end" className="chart-tick">x₂=0</text>
+          <text x={plotLeft - 6} y={pointY(1) + 4} textAnchor="end" className="chart-tick">x₂=1</text>
+
+          {samples.map((sample) => {
+            const score = sample.x1 + sample.x2 - 2 * sample.x1 * sample.x2;
+            return (
+              <g key={`${sample.x1}-${sample.x2}`}>
+                <title>
+                  {`(${sample.x1}, ${sample.x2}) → y=${sample.label}`}
+                </title>
+                <circle
+                  cx={pointX(sample.x1)}
+                  cy={pointY(sample.x2)}
+                  r="9"
+                  fill={sample.label === 1 ? 'var(--c2)' : 'var(--c1)'}
+                  fillOpacity="0.85"
+                  stroke="var(--surface)"
+                  strokeWidth="1.5"
+                />
+                <text
+                  x={pointX(sample.x1)}
+                  y={pointY(sample.x2) - 14}
+                  textAnchor="middle"
+                  className="chart-tick"
+                >
+                  {withInteraction ? `s=${score}` : `(${sample.x1},${sample.x2}) y=${sample.label}`}
+                </text>
+              </g>
+            );
+          })}
+
+          <text x={150} y={height - 8} textAnchor="middle" className="chart-tick">
+            {withInteraction
+              ? '蓝区 s<0.5 判为 0，粉区 s>0.5 判为 1'
+              : '蓝点 y=0，粉点 y=1，同类点各占一条对角线'}
           </text>
         </svg>
       </figure>
+      {withInteraction ? (
+        <div className="basics-example">
+          <strong>为什么加入 x₁·x₂ 后能分开？</strong>
+          <p>
+            加入新特征 z = x₁·x₂ 后，线性打分是 s = w₁x₁ + w₂x₂ + w₃z + b。想让 s 在
+            (0,1)、(1,0) 得 1，在 (0,0)、(1,1) 得 0，把四个点代入可解出
+            w₁=1、w₂=1、w₃=−2、b=0，于是 s = x₁ + x₂ − 2z。
+          </p>
+          <p>
+            直观理解：x₁ + x₂ 是“成立的条件个数”，z = x₁·x₂ 只在两个条件同时成立时为 1；
+            减去 2z 把 (1,1) 的 2 扣回 0，所以恰好一个成立时 s = 1，其余情况 s = 0。
+          </p>
+          <p>
+            令 s = 0.5 得到 (x₁ − 0.5)(x₂ − 0.5) = 0，所以边界是两条中线 x₁ = 0.5 和
+            x₂ = 0.5。蓝色象限 s &lt; 0.5 判为 0，粉色象限 s &gt; 0.5 判为 1，四个点全对。
+          </p>
+        </div>
+      ) : (
+        <div className="basics-example">
+          <strong>为什么一条直线分不开？</strong>
+          <p>
+            四个点在正方形四角，同色点位于两条对角线上。任意一条直线切下去，都会把某一对同色点分到两侧，所以线性模型最多只能分对 3 个点。
+          </p>
+        </div>
+      )}
       <div className="basics-example">
         <strong>生活例子：体感温度</strong>
         <p>
@@ -428,8 +560,12 @@ function FeatureCrossingCard() {
       <div className="basics-readout">
         <span>样本表：[x₁, x₂] → y</span>
         <span>{withInteraction ? '特征向量扩展为 [x₁, x₂, x₁·x₂]' : '只有两个原始特征 [x₁, x₂]'}</span>
+        <span>
+          {withInteraction
+            ? '一种线性打分：s = x₁ + x₂ − 2·x₁·x₂，以 0.5 为阈值即可分开两类'
+            : '线性打分无论怎么调权重，都无法把 XOR 四组全部划对（最多 3/4）'}
+        </span>
         <span>四组 (0,0)→0、(0,1)→1、(1,0)→1、(1,1)→0</span>
-        <span>交互项让线性模型也能表达非线性组合规律</span>
       </div>
     </article>
   );

@@ -12,7 +12,7 @@ const STAGES: Stage[] = [
     label: '数据特征',
     english: 'Data',
     representative: 'sample-feature',
-    concepts: ['sample-feature', 'data-cleaning', 'one-hot', 'tokenization', 'feature-crossing', 'feature-selection', 'data-augmentation', 'shapes'],
+    concepts: ['sample-feature', 'data-cleaning', 'one-hot', 'tokenization', 'feature-selection', 'data-augmentation', 'shapes'],
   },
   {
     id: 'linear',
@@ -40,7 +40,7 @@ const STAGES: Stage[] = [
     label: '网络结构',
     english: 'Network',
     representative: 'activation',
-    concepts: ['linear-layer', 'activation', 'decision-boundary', 'normalization-layer', 'convolution', 'pooling', 'sequence-state', 'positional', 'qkv', 'attention-mask', 'attention', 'multi-head', 'feed-forward', 'residual', 'transformer-block', 'sentence-vector', 'encoder-decoder', 'autoregressive', 'weight-initialization'],
+    concepts: ['linear-layer', 'activation', 'decision-boundary', 'feature-crossing', 'normalization-layer', 'convolution', 'pooling', 'sequence-state', 'positional', 'qkv', 'attention-mask', 'attention', 'multi-head', 'feed-forward', 'residual', 'transformer-block', 'sentence-vector', 'encoder-decoder', 'autoregressive', 'weight-initialization'],
   },
   {
     id: 'loss',

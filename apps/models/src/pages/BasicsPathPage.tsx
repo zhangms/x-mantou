@@ -17,7 +17,7 @@ const STAGES: PathStage[] = [
     english: 'Data & Features',
     section: '数据与特征',
     goal: '从数据表、独热编码与数据清洗开始，再理解标量、向量、矩阵与张量形状。',
-    concepts: ['sample-feature', 'data-cleaning', 'one-hot', 'tokenization', 'feature-crossing', 'feature-selection', 'data-augmentation', 'shapes'],
+    concepts: ['sample-feature', 'data-cleaning', 'one-hot', 'tokenization', 'feature-selection', 'data-augmentation', 'shapes'],
   },
   {
     title: '线性运算',
@@ -44,8 +44,8 @@ const STAGES: PathStage[] = [
     title: '模型结构',
     english: 'Model Architecture',
     section: '模型结构',
-    goal: '引入非线性与局部窗口，让网络表达复杂边界并关注重要信息。',
-    concepts: ['linear-layer', 'activation', 'decision-boundary', 'convolution', 'pooling', 'sequence-state', 'attention-mask', 'attention', 'multi-head', 'feed-forward', 'transformer-block', 'sentence-vector', 'encoder-decoder'],
+    goal: '引入非线性、特征交叉与局部窗口，让网络表达复杂边界并关注重要信息。',
+    concepts: ['linear-layer', 'activation', 'decision-boundary', 'feature-crossing', 'convolution', 'pooling', 'sequence-state', 'attention-mask', 'attention', 'multi-head', 'feed-forward', 'transformer-block', 'sentence-vector', 'encoder-decoder'],
   },
   {
     title: '训练优化',
@@ -68,6 +68,26 @@ const STAGES: PathStage[] = [
     goal: '理解智能体与环境循环、探索利用权衡，以及贝尔曼价值方程。',
     concepts: ['rl-loop', 'exploration', 'value-bellman', 'q-value', 'on-off-policy', 'policy-gradient', 'actor-critic'],
   },
+];
+
+const TRAINING_LOOP = [
+  { title: '拿出一道题', desc: '给出输入 x 和正确答案 y' },
+  { title: '先算一次', desc: '用现在的数算出预测 ŷ' },
+  { title: '看差多少', desc: '比较 ŷ 和 y，得出一个误差' },
+  { title: '想怎么改', desc: '判断每个数往哪边调，误差会变小' },
+  { title: '稍微改一点', desc: '每个数挪一小步；改太多容易走过头' },
+  { title: '多练几轮', desc: '重复以上步骤，再用没练过的题检查' },
+];
+
+const WHY_TOPICS = [
+  { plain: '把现实变成数字', term: '数据与特征' },
+  { plain: '批量算乘法加法', term: '线性代数' },
+  { plain: '把结果变成概率', term: '概率与信息论' },
+  { plain: '让公式能拐弯、能组合', term: '线性层 / 激活函数 / 特征交叉' },
+  { plain: '衡量错了多少', term: '损失函数' },
+  { plain: '判断每个数怎么改', term: '微积分 / 反向传播' },
+  { plain: '真正动手改这些数', term: '梯度下降 / 优化器' },
+  { plain: '用没见过的题检查', term: '泛化与评估' },
 ];
 
 const glyph = (index: number) => {
@@ -153,6 +173,73 @@ export function BasicsPathPage({ onSelectConcept }: BasicsPathPageProps) {
           按 {STAGES.length} 个阶段串联 {coreSlugs.length} 个核心概念，每一步都先看图、再记一句话、最后自测。
         </p>
       </header>
+
+      <section className="overview-panel" aria-labelledby="overview-heading">
+        <div className="section-head">
+          <span className="eyebrow">先看全局 · Big Picture</span>
+          <h2 id="overview-heading">模型是什么？怎么训练？</h2>
+          <p>
+            不用先背名词。机器学习只做一件事：从例子里找规律，看到新输入时给出接近正确答案的预测。
+          </p>
+        </div>
+
+        <div className="overview-grid">
+          <article className="overview-card">
+            <h3>模型 = 一个会算数的公式</h3>
+            <p>
+              给它面积和房间数，它算出一个预测房价。公式里有三个一开始随便填的数：
+            </p>
+            <code className="formula">房价 ≈ 面积 × w₁ + 房间数 × w₂ + b</code>
+            <p>
+              w₁ 是“每平米大约值多少钱”，w₂ 是“每个房间大约值多少钱”，b 是基础价。这些可以调整的数，以后就叫“参数”。
+            </p>
+            <p>
+              这里先假设各项贡献能直接相加，是最简单的模型；如果规律更复杂（比如大户型有额外溢价），以后再把公式升级。
+            </p>
+          </article>
+          <article className="overview-card">
+            <h3>训练 = 反复改这些数</h3>
+            <p>
+              一开始这些数都是乱猜的，预测当然不准。训练就是不断重复：先算一次预测，再看差了多少，然后想每个数该往哪边改，最后稍微改一点。
+            </p>
+            <p>
+              重复很多轮，预测会越来越接近答案。但“学得好”不是背下训练题，而是在没见过的题上也能答对。
+            </p>
+          </article>
+        </div>
+
+        <div className="overview-why">
+          <h3>训练就是重复这六步</h3>
+          <ol className="overview-loop" aria-label="模型训练闭环">
+            {TRAINING_LOOP.map((step, index) => (
+              <li className="overview-loop-step" key={step.title}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <strong>{step.title}</strong>
+                <small>{step.desc}</small>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="overview-why">
+          <h3>后面会学到的名字，各管哪一步？</h3>
+          <ul className="overview-map">
+            {WHY_TOPICS.map((item) => (
+              <li key={item.term}>
+                <strong>{item.plain}</strong>
+                <span>{item.term}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="overview-note">
+          <strong>学会之后呢？</strong>
+          <p>
+            这些数调好后就不再变了，模型只拿新输入算预测。只有在没参与训练的题上也做对，才算真的学会规律，而不是背答案。
+          </p>
+        </div>
+      </section>
 
       <section className="basics-progress-panel" aria-label="核心掌握进度">
         <div className="basics-progress-head">
