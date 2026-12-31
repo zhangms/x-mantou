@@ -35,12 +35,17 @@ function tone(
     const start = ctx.currentTime + offset;
     const oscillator = ctx.createOscillator();
     const gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
     oscillator.type = type;
     oscillator.frequency.setValueAtTime(frequency, start);
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(volume, start + 0.02);
+    gain.gain.exponentialRampToValueAtTime(volume, start + 0.025);
     gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-    oscillator.connect(gain);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(2400, start);
+    filter.Q.setValueAtTime(0.7, start);
+    oscillator.connect(filter);
+    filter.connect(gain);
     gain.connect(ctx.destination);
     oscillator.start(start);
     oscillator.stop(start + duration + 0.05);
@@ -51,27 +56,27 @@ function tone(
 
 export const sfx = {
   tap(): void {
-    tone(660, 0, 0.09, 'triangle', 0.06);
+    tone(600, 0, 0.08, 'sine', 0.035);
   },
   collect(): void {
-    tone(880, 0, 0.14, 'sine', 0.06);
+    tone(830, 0, 0.14, 'sine', 0.05);
   },
   pop(): void {
-    tone(520, 0, 0.12, 'sine', 0.08);
-    tone(780, 0.05, 0.12, 'sine', 0.05);
+    tone(480, 0, 0.12, 'sine', 0.045);
+    tone(720, 0.05, 0.12, 'sine', 0.03);
   },
   correct(): void {
     [523.25, 659.25, 783.99].forEach((frequency, index) => {
-      tone(frequency, index * 0.09, 0.24, 'sine', 0.09);
+      tone(frequency, index * 0.09, 0.24, 'sine', 0.06);
     });
   },
   wrong(): void {
-    tone(320, 0, 0.18, 'sine', 0.07);
-    tone(230, 0.13, 0.24, 'sine', 0.06);
+    tone(300, 0, 0.18, 'sine', 0.05);
+    tone(220, 0.13, 0.24, 'sine', 0.045);
   },
   star(): void {
     [784, 988, 1175, 1568].forEach((frequency, index) => {
-      tone(frequency, index * 0.07, 0.28, 'sine', 0.07);
+      tone(frequency, index * 0.07, 0.28, 'sine', 0.05);
     });
   },
 };

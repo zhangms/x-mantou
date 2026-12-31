@@ -1,19 +1,44 @@
+import { AUDIO_MANIFEST } from './audioManifest';
 import { getSpeechScale } from './settings';
 
 const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
+const canUseAudio = typeof Audio !== 'undefined' && Object.keys(AUDIO_MANIFEST).length > 0;
 
-export const speechSupported = synth !== null;
+export const speechSupported = synth !== null || canUseAudio;
 
 let zhVoice: SpeechSynthesisVoice | null = null;
 let voiceResolved = false;
+
+const AVOID_VOICE =
+  /eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|bad news|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|bahh|boing|bells|fred|junior|kathy|ralph|compact|espeak|festival/i;
+
+function voiceScore(voice: SpeechSynthesisVoice): number {
+  let score = 0;
+  if (/^zh[-_]CN$/i.test(voice.lang)) score += 100;
+  else if (/^zh[-_]Hans/i.test(voice.lang)) score += 80;
+  else if (/^zh([-_]|$)/i.test(voice.lang)) score += 20;
+  else return -1;
+  if (/(xiaoxiao|xiaoyi|yunxi|yunyang|xiaomo|natural|neural|premium|enhanced)/i.test(voice.name)) {
+    score += 60;
+  }
+  if (/(tingting|婷婷|google.*普通话|普通话.*google|huihui|yaoyao|kangkang|meijia|美佳)/i.test(voice.name)) {
+    score += 50;
+  }
+  if (voice.localService) score += 10;
+  if (AVOID_VOICE.test(voice.name)) score -= 120;
+  return score;
+}
 
 function pickVoice(): SpeechSynthesisVoice | null {
   if (!synth) return null;
   if (voiceResolved) return zhVoice;
   const voices = synth.getVoices();
   if (!voices.length) return null;
-  const chinese = voices.filter((voice) => /^zh([-_]|$)/i.test(voice.lang));
-  zhVoice = chinese.find((voice) => /^zh[-_]CN$/i.test(voice.lang)) ?? chinese[0] ?? null;
+  const ranked = voices
+    .map((voice) => ({ voice, score: voiceScore(voice) }))
+    .filter((item) => item.score >= 0)
+    .sort((a, b) => b.score - a.score);
+  zhVoice = ranked[0]?.voice ?? null;
   voiceResolved = true;
   return zhVoice;
 }
@@ -30,10 +55,124 @@ function makeUtterance(text: string, rate: number): SpeechSynthesisUtterance {
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'zh-CN';
   utterance.rate = Math.min(1.6, Math.max(0.5, rate * getSpeechScale()));
-  utterance.pitch = 1.05;
+  utterance.pitch = 1;
   const voice = pickVoice();
   if (voice) utterance.voice = voice;
   return utterance;
+}
+
+function audioBase(): string {
+  const base = import.meta.env.BASE_URL || './';
+  return base.endsWith('/') ? `${base}audio/` : `${base}/audio/`;
+}
+
+function clipUrl(text: string): string | null {
+  const file = AUDIO_MANIFEST[text];
+  return file ? `${audioBase()}${file}` : null;
+}
+
+let sharedAudio: HTMLAudioElement | null = null;
+let audioToken = 0;
+
+function ensureAudio(): HTMLAudioElement | null {
+  if (typeof Audio === 'undefined') return null;
+  if (!sharedAudio) {
+    sharedAudio = new Audio();
+    sharedAudio.preload = 'auto';
+  }
+  return sharedAudio;
+}
+
+function setAudioRate(audio: HTMLAudioElement): void {
+  const rate = Math.min(1.6, Math.max(0.5, getSpeechScale()));
+  const pitchAudio = audio as HTMLAudioElement & {
+    preservesPitch?: boolean;
+    webkitPreservesPitch?: boolean;
+    mozPreservesPitch?: boolean;
+  };
+  pitchAudio.preservesPitch = true;
+  pitchAudio.webkitPreservesPitch = true;
+  pitchAudio.mozPreservesPitch = true;
+  audio.playbackRate = rate;
+  audio.defaultPlaybackRate = rate;
+}
+
+function quietAudio(): void {
+  audioToken += 1;
+  const audio = sharedAudio;
+  if (!audio) return;
+  audio.onended = null;
+  audio.onerror = null;
+  audio.onloadedmetadata = null;
+  audio.pause();
+}
+
+interface ClipPlayback {
+  cancel: () => void;
+}
+
+function playClip(
+  text: string,
+  onEnd: () => void,
+  onError: () => void,
+): ClipPlayback | null {
+  if (!canUseAudio) return null;
+  const url = clipUrl(text);
+  if (!url) return null;
+  const audio = ensureAudio();
+  if (!audio) return null;
+  quietAudio();
+  const token = audioToken;
+  let settled = false;
+  let timer: number | null = null;
+
+  const clearTimer = () => {
+    if (timer !== null) {
+      window.clearTimeout(timer);
+      timer = null;
+    }
+  };
+  const cleanup = () => {
+    clearTimer();
+    audio.onended = null;
+    audio.onerror = null;
+    audio.onloadedmetadata = null;
+  };
+  const armSafety = (ms: number) => {
+    clearTimer();
+    timer = window.setTimeout(() => finish(true), ms);
+  };
+  const finish = (ok: boolean) => {
+    if (settled || token !== audioToken) return;
+    settled = true;
+    cleanup();
+    if (ok) onEnd();
+    else onError();
+  };
+
+  audio.onended = () => finish(true);
+  audio.onerror = () => finish(false);
+  audio.onloadedmetadata = () => {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      armSafety((audio.duration / Math.max(0.5, audio.playbackRate)) * 1000 + 1400);
+    }
+  };
+  audio.src = url;
+  audio.currentTime = 0;
+  setAudioRate(audio);
+  armSafety(Math.max(4000, text.length * 1200));
+  const promise = audio.play();
+  if (promise && typeof promise.catch === 'function') {
+    promise.catch(() => finish(false));
+  }
+  return {
+    cancel: () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      if (token === audioToken) audio.pause();
+    },
+  };
 }
 
 let activeCancel: (() => void) | null = null;
@@ -41,8 +180,12 @@ let activeCancel: (() => void) | null = null;
 function stopActive(): void {
   const cancel = activeCancel;
   activeCancel = null;
-  if (cancel) cancel();
-  else synth?.cancel();
+  if (cancel) {
+    cancel();
+    return;
+  }
+  synth?.cancel();
+  quietAudio();
 }
 
 export function stopSpeech(): void {
@@ -52,36 +195,84 @@ export function stopSpeech(): void {
 let unlocked = false;
 
 /**
- * Browsers such as iOS Safari only allow speech after a user gesture.
- * Prime the engine once from a click so later automatic prompts can speak.
+ * Browsers such as iOS Safari only allow audio after a user gesture.
+ * Prime both engines once from a click so later automatic prompts can speak.
  */
 export function unlockSpeech(): void {
-  if (!synth || unlocked) return;
+  if (unlocked) return;
   unlocked = true;
-  try {
-    const utterance = makeUtterance(' ', 1);
-    utterance.volume = 0;
-    synth.speak(utterance);
-  } catch {
-    // Speech is optional; ignore engines that reject the priming utterance.
+  if (synth) {
+    try {
+      const utterance = makeUtterance(' ', 1);
+      utterance.volume = 0;
+      synth.speak(utterance);
+    } catch {
+      // Speech is optional; ignore engines that reject the priming utterance.
+    }
+  }
+  if (canUseAudio) {
+    try {
+      const primer = new Audio(`${audioBase()}silence.mp3`);
+      primer.muted = true;
+      const promise = primer.play();
+      if (promise && typeof promise.then === 'function') {
+        promise.then(() => primer.pause()).catch(() => {});
+      }
+    } catch {
+      // Audio is optional; ignore engines that reject the priming clip.
+    }
   }
 }
 
-/** Read a word or syllable aloud; cancels anything already playing. */
-export function speak(text: string, rate = 0.85): void {
+function speakSynth(text: string, rate: number): void {
   if (!synth) return;
-  stopActive();
   const utterance = makeUtterance(text, rate);
+  let settled = false;
   const clear = () => {
     if (activeCancel === cancel) activeCancel = null;
   };
   const cancel = () => {
+    if (settled) return;
+    settled = true;
+    utterance.onend = null;
+    utterance.onerror = null;
     synth.cancel();
   };
-  utterance.onend = clear;
-  utterance.onerror = clear;
+  utterance.onend = () => {
+    if (settled) return;
+    settled = true;
+    clear();
+  };
+  utterance.onerror = () => {
+    if (settled) return;
+    settled = true;
+    clear();
+  };
   activeCancel = cancel;
   synth.speak(utterance);
+}
+
+/** Read a word or syllable aloud; cancels anything already playing. */
+export function speak(text: string, rate = 0.85): void {
+  if (!synth && !canUseAudio) return;
+  stopActive();
+  let clipCancel: (() => void) | null = null;
+  const clip = playClip(
+    text,
+    () => {
+      if (activeCancel === clipCancel) activeCancel = null;
+    },
+    () => {
+      if (activeCancel === clipCancel) activeCancel = null;
+      speakSynth(text, rate);
+    },
+  );
+  if (clip) {
+    clipCancel = clip.cancel;
+    activeCancel = clipCancel;
+    return;
+  }
+  speakSynth(text, rate);
 }
 
 export interface SpeechStep {
@@ -104,6 +295,7 @@ export function speakSequence(
   stopActive();
   let cancelled = false;
   const timers = new Set<number>();
+  let stepClipCancel: (() => void) | null = null;
 
   const schedule = (fn: () => void, ms: number) => {
     const id = window.setTimeout(() => {
@@ -117,6 +309,10 @@ export function speakSequence(
     cancelled = true;
     timers.forEach((id) => window.clearTimeout(id));
     timers.clear();
+    if (stepClipCancel) {
+      stepClipCancel();
+      stepClipCancel = null;
+    }
     synth?.cancel();
     if (activeCancel === cancel) activeCancel = null;
   };
@@ -135,23 +331,42 @@ export function speakSequence(
       schedule(() => run(index + 1), pause);
     };
 
-    if (!synth || !step.text) {
-      schedule(advance, synth ? 0 : pause + 450);
+    if (!step.text) {
+      schedule(advance, synth || canUseAudio ? 0 : pause + 450);
       return;
     }
 
-    const utterance = makeUtterance(step.text, step.rate ?? 0.85);
+    const text = step.text;
+    const rate = step.rate ?? 0.85;
     let settled = false;
     const settle = () => {
       if (settled || cancelled) return;
       settled = true;
+      stepClipCancel = null;
       advance();
     };
-    utterance.onend = settle;
-    utterance.onerror = settle;
-    // Safety net for engines that never fire onend.
-    schedule(settle, Math.max(1600, step.text.length * 800));
-    synth.speak(utterance);
+
+    const speakStepSynth = () => {
+      if (!synth) {
+        settle();
+        return;
+      }
+      const utterance = makeUtterance(text, rate);
+      utterance.onend = settle;
+      utterance.onerror = settle;
+      schedule(settle, Math.max(1600, text.length * 800));
+      synth.speak(utterance);
+    };
+
+    const clip = playClip(text, settle, () => {
+      if (settled || cancelled) return;
+      speakStepSynth();
+    });
+    if (clip) {
+      stepClipCancel = clip.cancel;
+      return;
+    }
+    speakStepSynth();
   };
 
   activeCancel = cancel;
