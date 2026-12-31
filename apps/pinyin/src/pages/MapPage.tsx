@@ -268,9 +268,14 @@ export function MapPage({ learned, onComplete }: MapPageProps) {
               </div>
             )}
           </div>
-          <button type="button" className="map-locate-button" onClick={jumpToCurrent}>
+          <button
+            type="button"
+            className="map-locate-button"
+            onClick={jumpToCurrent}
+            aria-label="回到当前"
+            title="回到当前"
+          >
             <Icon name="map" />
-            回到当前
           </button>
         </div>
 
