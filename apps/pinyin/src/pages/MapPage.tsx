@@ -29,11 +29,14 @@ export function MapPage({ learned, onComplete }: MapPageProps) {
     index: currentLevel.index,
     key: 0,
   });
+  const [travelRequest, setTravelRequest] = useState({ from: 0, to: 0, key: 0 });
   const [visibleRegion, setVisibleRegion] = useState(currentLevel.group.id);
   const [webglFailed, setWebglFailed] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [missionsOpen, setMissionsOpen] = useState(false);
   const missionsRef = useRef<HTMLDivElement>(null);
+  const pendingOpenRef = useRef<number | null>(null);
+  const pendingTravelRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!toast) return;
@@ -64,23 +67,56 @@ export function MapPage({ learned, onComplete }: MapPageProps) {
       return;
     }
     unlockSpeech();
-    sfx.pop();
     stopSpeech();
+    // A manual open cancels any pending next-level travel.
+    pendingTravelRef.current = null;
+    // First bring the map to the level's position, then open its dialog once
+    // the camera has settled there.
+    requestFocus(index);
+    setVisibleRegion(level.group.id);
+    if (webglFailed) {
+      sfx.pop();
+      setActiveIndex(index);
+      return;
+    }
+    pendingOpenRef.current = index;
+  }
+
+  function openPendingLevel() {
+    const index = pendingOpenRef.current;
+    if (index === null) return;
+    pendingOpenRef.current = null;
+    sfx.pop();
     setActiveIndex(index);
   }
 
   function handleComplete(id: string) {
     onComplete(id);
-    const completed = LEVELS.find((level) => level.id === id);
-    if (!completed) return;
-    if (completed.index === currentIndex && currentIndex >= 0) {
-      const learnedAfter = new Set(learned);
-      learnedAfter.add(id);
-      const nextCurrent = findCurrentLevelIndex(learnedAfter);
-      const nextFocus = nextCurrent === -1 ? TOTAL_LEVELS - 1 : nextCurrent;
-      requestFocus(nextFocus);
-      setVisibleRegion(LEVELS[nextFocus].group.id);
+  }
+
+  function travelToNext(index: number) {
+    const nextLevel = LEVELS[index];
+    if (!nextLevel) return;
+    const from = activeIndex ?? Math.max(0, index - 1);
+    // Close the dialog first so the halo travel is visible on the map.
+    setActiveIndex(null);
+    if (webglFailed) {
+      sfx.pop();
+      setActiveIndex(index);
+      return;
     }
+    pendingOpenRef.current = null;
+    pendingTravelRef.current = index;
+    setTravelRequest((previous) => ({ from, to: index, key: previous.key + 1 }));
+  }
+
+  function handleTravelSettled() {
+    const index = pendingTravelRef.current;
+    if (index === null) return;
+    pendingTravelRef.current = null;
+    const level = LEVELS[index];
+    if (level) setVisibleRegion(level.group.id);
+    setActiveIndex(index);
   }
 
   function chooseRegion(tab: RegionTab) {
@@ -114,8 +150,11 @@ export function MapPage({ learned, onComplete }: MapPageProps) {
             learned={learned}
             currentIndex={currentIndex}
             focusRequest={focusRequest}
+            travelRequest={travelRequest}
             onLevelSelect={openLevel}
             onRegionChange={setVisibleRegion}
+            onFocusSettled={openPendingLevel}
+            onTravelSettled={handleTravelSettled}
             onError={() => setWebglFailed(true)}
           />
         ) : (
@@ -307,11 +346,7 @@ export function MapPage({ learned, onComplete }: MapPageProps) {
           allCleared={allCleared}
           onClose={() => setActiveIndex(null)}
           onComplete={handleComplete}
-          onNext={(index) => {
-            setActiveIndex(index);
-            requestFocus(index);
-            setVisibleRegion(LEVELS[index].group.id);
-          }}
+          onNext={travelToNext}
         />
       )}
     </>

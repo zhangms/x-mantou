@@ -4312,6 +4312,18 @@
     linear-gradient(180deg, #070d2a 0%, #101945 42%, #1e1b57 76%, #321f5e 100%);
 }
 
+.game-map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 84% 8%, rgb(255 252 226 / 0.96) 0 4.2%, rgb(255 244 176 / 0.55) 4.3% 10.5%, transparent 11.5%),
+    radial-gradient(ellipse at 8% 108%, rgb(255 255 255 / 0.52) 0 28%, transparent 28.5%),
+    radial-gradient(ellipse at 86% 112%, rgb(255 255 255 / 0.4) 0 32%, transparent 32.5%);
+}
+
 :root[data-theme='space'] .game-map::before {
   background-image:
     radial-gradient(rgb(255 255 255 / 0.8) 1.6px, transparent 2px),
@@ -4320,6 +4332,13 @@
   background-size: 58px 58px, 86px 86px;
   mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
+}
+
+:root[data-theme='space'] .game-map::after {
+  background:
+    radial-gradient(circle at 84% 8%, rgb(222 232 255 / 0.95) 0 4.2%, rgb(150 173 255 / 0.35) 4.3% 12%, transparent 13%),
+    radial-gradient(ellipse at 8% 108%, rgb(120 100 255 / 0.22) 0 28%, transparent 28.5%),
+    radial-gradient(ellipse at 86% 112%, rgb(74 146 255 / 0.16) 0 32%, transparent 32.5%);
 }
 
 .map-canvas {
