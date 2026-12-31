@@ -9,7 +9,7 @@ import { TracingBoard } from '../components/TracingBoard';
 import type { GroupTone, PinyinGroup, PinyinItem } from '../data/pinyin';
 import { motionForWord } from '../lib/pictures';
 import { sfx } from '../lib/sfx';
-import { speak, speechSupported } from '../lib/speech';
+import { CARD_SPEAK_DELAY_MS, speak, speechSupported } from '../lib/speech';
 
 const PREVIEW_LIMIT = 12;
 
@@ -47,12 +47,29 @@ export function LearnPage({ groups, learned, onToggleLearned, variant = 'basic' 
   const [badgeToast, setBadgeToast] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const scrollTargetRef = useRef<string | null>(null);
+  const speakTimerRef = useRef<number | null>(null);
+
+  function clearPendingSpeak() {
+    if (speakTimerRef.current === null) return;
+    window.clearTimeout(speakTimerRef.current);
+    speakTimerRef.current = null;
+  }
 
   useEffect(() => {
     if (!badgeToast) return;
     const timer = window.setTimeout(() => setBadgeToast(null), 2600);
     return () => window.clearTimeout(timer);
   }, [badgeToast]);
+
+  useEffect(() => {
+    if (!selection || writing) return;
+    clearPendingSpeak();
+    speakTimerRef.current = window.setTimeout(() => {
+      speakTimerRef.current = null;
+      speak(selection.item.say, 0.85, selection.item.clip);
+    }, CARD_SPEAK_DELAY_MS);
+    return clearPendingSpeak;
+  }, [selection, writing]);
 
   function toggleGroup(id: string) {
     setOpenGroups((previous) => {
@@ -69,7 +86,6 @@ export function LearnPage({ groups, learned, onToggleLearned, variant = 'basic' 
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
     sfx.tap();
-    speak(item.say);
   }
 
   function toggleSelectedLearned() {
@@ -109,10 +125,12 @@ export function LearnPage({ groups, learned, onToggleLearned, variant = 'basic' 
   }
 
   function closeDialog() {
+    clearPendingSpeak();
     dialogRef.current?.close();
   }
 
   function handleDialogClosed() {
+    clearPendingSpeak();
     setSelection(null);
     setWriting(false);
     const target = scrollTargetRef.current;
@@ -269,6 +287,7 @@ export function LearnPage({ groups, learned, onToggleLearned, variant = 'basic' 
                   className="dialog-picture"
                   aria-label={`点一点，看${selection.item.example.word}动一动，听词语`}
                   onClick={() => {
+                    clearPendingSpeak();
                     setMotionTick((tick) => tick + 1);
                     sfx.tap();
                     speak(selection.item.example.word);
@@ -295,6 +314,8 @@ export function LearnPage({ groups, learned, onToggleLearned, variant = 'basic' 
                     text={selection.item.say}
                     label={`听一听 ${selection.item.pinyin}`}
                     caption="听一听"
+                    clipKey={selection.item.clip}
+                    onPlay={clearPendingSpeak}
                   />
                 </div>
                 <div className="dialog-secondary">

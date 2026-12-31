@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const SETTINGS_KEY = 'pinyin.settings.v1';
+const SETTINGS_KEY = 'pinyin.settings.v2';
+const LEGACY_SETTINGS_KEY = 'pinyin.settings.v1';
 const THEME_KEY = 'pinyin.theme.v1';
 
 export type ThemeMode = 'candy' | 'space';
@@ -27,29 +28,39 @@ function legacyThemeMode(): ThemeMode {
   return 'candy';
 }
 
+function parseSettings(raw: string, defaults: SettingsState): SettingsState {
+  const parsed: unknown = JSON.parse(raw);
+  if (typeof parsed !== 'object' || parsed === null) return defaults;
+  const record = parsed as Record<string, unknown>;
+  const speechSpeed =
+    record.speechSpeed === 'slow' || record.speechSpeed === 'fast' || record.speechSpeed === 'normal'
+      ? record.speechSpeed
+      : defaults.speechSpeed;
+  const soundEnabled =
+    typeof record.soundEnabled === 'boolean' ? record.soundEnabled : defaults.soundEnabled;
+  const themeMode =
+    record.themeMode === 'candy' || record.themeMode === 'space'
+      ? record.themeMode
+      : defaults.themeMode;
+  return { speechSpeed, soundEnabled, themeMode };
+}
+
 function loadSettings(): SettingsState {
   const defaults: SettingsState = {
-    speechSpeed: 'normal',
+    speechSpeed: 'slow',
     soundEnabled: true,
     themeMode: legacyThemeMode(),
   };
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (!raw) return defaults;
-    const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== 'object' || parsed === null) return defaults;
-    const record = parsed as Record<string, unknown>;
-    const speechSpeed =
-      record.speechSpeed === 'slow' || record.speechSpeed === 'fast' || record.speechSpeed === 'normal'
-        ? record.speechSpeed
-        : defaults.speechSpeed;
-    const soundEnabled =
-      typeof record.soundEnabled === 'boolean' ? record.soundEnabled : defaults.soundEnabled;
-    const themeMode =
-      record.themeMode === 'candy' || record.themeMode === 'space'
-        ? record.themeMode
-        : defaults.themeMode;
-    return { speechSpeed, soundEnabled, themeMode };
+    if (raw) return parseSettings(raw, defaults);
+    // v1 auto-saved the old default ('normal'); move it to the new slow default once.
+    const legacyRaw = localStorage.getItem(LEGACY_SETTINGS_KEY);
+    if (legacyRaw) {
+      const legacy = parseSettings(legacyRaw, defaults);
+      return legacy.speechSpeed === 'normal' ? { ...legacy, speechSpeed: 'slow' } : legacy;
+    }
+    return defaults;
   } catch {
     return defaults;
   }

@@ -10,6 +10,8 @@ export interface PinyinItem {
   pinyin: string;
   /** Text handed to speech synthesis so the letter is read the way it is taught. */
   say: string;
+  /** Manifest key for the card reading when it differs from ordinary word audio. */
+  clip?: string;
   example: PinyinExample;
 }
 
@@ -69,12 +71,12 @@ export const PINYIN_GROUPS: PinyinGroup[] = [
     hint: '六个单韵母，嘴巴张一张，声音又响又亮。',
     tone: 'orange',
     items: [
-      { id: 'final:a', pinyin: 'a', say: '啊', example: { word: '阿姨', pinyin: 'ā yí' } },
-      { id: 'final:o', pinyin: 'o', say: '喔', example: { word: '我', pinyin: 'wǒ' } },
-      { id: 'final:e', pinyin: 'e', say: '鹅', example: { word: '鹅', pinyin: 'é' } },
-      { id: 'final:i', pinyin: 'i', say: '衣', example: { word: '衣服', pinyin: 'yī fu' } },
-      { id: 'final:u', pinyin: 'u', say: '乌', example: { word: '乌龟', pinyin: 'wū guī' } },
-      { id: 'final:ü', pinyin: 'ü', say: '迂', example: { word: '鱼', pinyin: 'yú' } },
+      { id: 'final:a', pinyin: 'a', say: '阿', clip: 'final:a', example: { word: '阿姨', pinyin: 'ā yí' } },
+      { id: 'final:o', pinyin: 'o', say: '喔', clip: 'final:o', example: { word: '我', pinyin: 'wǒ' } },
+      { id: 'final:e', pinyin: 'e', say: '婀', clip: 'final:e', example: { word: '天鹅', pinyin: 'tiān é' } },
+      { id: 'final:i', pinyin: 'i', say: '衣', clip: 'final:i', example: { word: '衣服', pinyin: 'yī fu' } },
+      { id: 'final:u', pinyin: 'u', say: '乌', clip: 'final:u', example: { word: '乌龟', pinyin: 'wū guī' } },
+      { id: 'final:ü', pinyin: 'ü', say: '迂', clip: 'final:ü', example: { word: '鲤鱼', pinyin: 'lǐ yú' } },
     ],
   },
   {

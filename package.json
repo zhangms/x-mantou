@@ -16,6 +16,7 @@
     "build:agent-intro": "npm run build --workspace @x-mantou/agent-intro",
     "build:models": "npm run build --workspace @x-mantou/models",
     "build:pinyin": "npm run build --workspace @x-mantou/pinyin",
+    "generate:pinyin-audio": "npm run generate:audio --workspace @x-mantou/pinyin",
     "build:solar": "npm run build --workspace @x-mantou/solar",
     "preview:agent-intro": "npm run preview --workspace @x-mantou/agent-intro",
     "preview:models": "npm run preview --workspace @x-mantou/models",

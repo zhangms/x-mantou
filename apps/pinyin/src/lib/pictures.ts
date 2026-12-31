@@ -200,8 +200,10 @@ export const PICTURE_BY_WORD: Record<string, PictureId> = {
   气: 'wind',
   // Animals
   鹅: 'goose',
+  天鹅: 'goose',
   乌龟: 'turtle',
   鱼: 'fish',
+  鲤鱼: 'fish',
   兔子: 'rabbit',
   鸟: 'bird',
   乌鸦: 'bird',

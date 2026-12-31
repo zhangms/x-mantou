@@ -112,12 +112,12 @@ interface ClipPlayback {
 }
 
 function playClip(
-  text: string,
+  clipKey: string,
   onEnd: () => void,
   onError: () => void,
 ): ClipPlayback | null {
   if (!canUseAudio) return null;
-  const url = clipUrl(text);
+  const url = clipUrl(clipKey);
   if (!url) return null;
   const audio = ensureAudio();
   if (!audio) return null;
@@ -160,7 +160,7 @@ function playClip(
   audio.src = url;
   audio.currentTime = 0;
   setAudioRate(audio);
-  armSafety(Math.max(4000, text.length * 1200));
+  armSafety(Math.max(4000, clipKey.length * 1200));
   const promise = audio.play();
   if (promise && typeof promise.catch === 'function') {
     promise.catch(() => finish(false));
@@ -191,6 +191,9 @@ function stopActive(): void {
 export function stopSpeech(): void {
   stopActive();
 }
+
+/** Give children a moment to look at a card before it starts reading. */
+export const CARD_SPEAK_DELAY_MS = 450;
 
 let unlocked = false;
 
@@ -253,12 +256,12 @@ function speakSynth(text: string, rate: number): void {
 }
 
 /** Read a word or syllable aloud; cancels anything already playing. */
-export function speak(text: string, rate = 0.85): void {
+export function speak(text: string, rate = 0.85, clipKey?: string): void {
   if (!synth && !canUseAudio) return;
   stopActive();
   let clipCancel: (() => void) | null = null;
   const clip = playClip(
-    text,
+    clipKey ?? text,
     () => {
       if (activeCancel === clipCancel) activeCancel = null;
     },

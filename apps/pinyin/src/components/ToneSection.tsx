@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motionForWord } from '../lib/pictures';
 import { sfx } from '../lib/sfx';
-import { speak } from '../lib/speech';
+import { CARD_SPEAK_DELAY_MS, speak } from '../lib/speech';
 import { Icon } from './Icon';
 import { Illustration } from './Illustration';
 
@@ -80,7 +80,16 @@ export function ToneSection() {
   const [dialogTick, setDialogTick] = useState(0);
   const [motionTick, setMotionTick] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const speakTimerRef = useRef<number | null>(null);
   const currentSet = TONE_SETS.find((set) => set.id === setId) ?? TONE_SETS[0];
+
+  function clearPendingSpeak() {
+    if (speakTimerRef.current === null) return;
+    window.clearTimeout(speakTimerRef.current);
+    speakTimerRef.current = null;
+  }
+
+  useEffect(() => clearPendingSpeak, []);
 
   function chooseSet(id: string) {
     sfx.tap();
@@ -96,13 +105,20 @@ export function ToneSection() {
   }
 
   function openTone(tone: ToneCard) {
+    clearPendingSpeak();
     setSelectedTone(tone);
-    replayTone(tone);
+    setPlaying((prev) => ({ ...prev, [tone.id]: (prev[tone.id] ?? 0) + 1 }));
+    setDialogTick((tick) => tick + 1);
+    speakTimerRef.current = window.setTimeout(() => {
+      speakTimerRef.current = null;
+      speak(tone.say);
+    }, CARD_SPEAK_DELAY_MS);
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
   }
 
   function closeDialog() {
+    clearPendingSpeak();
     dialogRef.current?.close();
   }
 
@@ -202,7 +218,10 @@ export function ToneSection() {
         ref={dialogRef}
         className="learn-dialog tone-dialog tone-green"
         aria-labelledby="tone-dialog-title"
-        onClose={() => setSelectedTone(null)}
+        onClose={() => {
+          clearPendingSpeak();
+          setSelectedTone(null);
+        }}
         onClick={(event) => {
           if (event.target === dialogRef.current) closeDialog();
         }}
@@ -236,6 +255,7 @@ export function ToneSection() {
               className="dialog-picture"
               aria-label={`点一点，听${selectedTone.word}`}
               onClick={() => {
+                clearPendingSpeak();
                 setMotionTick((tick) => tick + 1);
                 sfx.tap();
                 speak(selectedTone.say);
@@ -261,7 +281,10 @@ export function ToneSection() {
                 type="button"
                 className="icon-action icon-action-primary icon-action-xl"
                 aria-label={`听一听 ${selectedTone.pinyin}`}
-                onClick={() => replayTone(selectedTone)}
+                onClick={() => {
+                  clearPendingSpeak();
+                  replayTone(selectedTone);
+                }}
               >
                 <Icon name="speaker" className="icon-glyph" />
                 <span className="icon-caption" aria-hidden="true">

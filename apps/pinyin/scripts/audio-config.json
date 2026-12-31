@@ -1,0 +1,801 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-5%",
+  "pitch": "+0Hz",
+  "manifest": "src/lib/audioManifest.ts",
+  "audioDir": "public/audio",
+  "trimSilence": "silenceremove=start_periods=1:start_duration=0.02:start_threshold=-45dB:stop_periods=1:stop_duration=0.02:stop_threshold=-45dB",
+  "clips": [
+    {
+      "key": "final:a",
+      "file": "925718bec947.mp3",
+      "text": "阿妹",
+      "rate": "-50%",
+      "filter": "atrim=start=0.36:end=0.56,asetpts=PTS-STARTPTS,atempo=0.5,atempo=0.8,afade=t=in:st=0:d=0.012,afade=t=out:st=0.48:d=0.05,volume=-0.5dB"
+    },
+    {
+      "key": "final:o",
+      "file": "1749c6d804c6.mp3",
+      "text": "喔喔叫",
+      "rate": "-50%",
+      "filter": "atrim=start=0.47:end=0.7,asetpts=PTS-STARTPTS,atempo=0.5,atempo=0.9,afade=t=in:st=0:d=0.012,afade=t=out:st=0.4:d=0.05,volume=-2.0dB"
+    },
+    {
+      "key": "final:e",
+      "file": "1c3bb9d96d91.mp3",
+      "text": "婀娜",
+      "rate": "-50%",
+      "filter": "atrim=start=0.42:end=0.575,asetpts=PTS-STARTPTS,atempo=0.5,atempo=0.64,afade=t=in:st=0:d=0.012,afade=t=out:st=0.4:d=0.05,volume=-2.0dB"
+    },
+    {
+      "key": "final:i",
+      "file": "03ff9f90071c.mp3",
+      "text": "衣服",
+      "rate": "-50%",
+      "filter": "atrim=start=0.45:end=0.625,asetpts=PTS-STARTPTS,atempo=0.5,atempo=0.741,afade=t=in:st=0:d=0.012,afade=t=out:st=0.44:d=0.045,volume=-3.5dB"
+    },
+    {
+      "key": "final:u",
+      "file": "2367a9f8a8af.mp3",
+      "text": "乌龟",
+      "rate": "-50%",
+      "filter": "atrim=start=0.35:end=0.545,asetpts=PTS-STARTPTS,atempo=0.5,atempo=0.8,afade=t=in:st=0:d=0.012,afade=t=out:st=0.4:d=0.05,volume=-2.0dB"
+    },
+    {
+      "key": "final:ü",
+      "file": "03cd2a316e74.mp3",
+      "text": "淤泥",
+      "rate": "-50%",
+      "filter": "atrim=start=0.47:end=0.7,asetpts=PTS-STARTPTS,atempo=0.5,afade=t=in:st=0:d=0.012,afade=t=out:st=0.4:d=0.05,volume=-2.0dB"
+    },
+    {
+      "key": "天鹅",
+      "file": "d80f2104896f.mp3"
+    },
+    {
+      "key": "鲤鱼",
+      "file": "cfec3735a216.mp3"
+    },
+    {
+      "key": "阿姨",
+      "file": "f8b10657485f.mp3"
+    },
+    {
+      "key": "哀",
+      "file": "023a0999cb73.mp3"
+    },
+    {
+      "key": "爱",
+      "file": "7b8ef4b58a33.mp3"
+    },
+    {
+      "key": "爱心",
+      "file": "b46c103bc931.mp3"
+    },
+    {
+      "key": "安",
+      "file": "3dfa9ea3c4ee.mp3"
+    },
+    {
+      "key": "昂",
+      "file": "cb2747af180c.mp3"
+    },
+    {
+      "key": "凹",
+      "file": "77d1c36d32ad.mp3"
+    },
+    {
+      "key": "八",
+      "file": "2142fb62fd47.mp3"
+    },
+    {
+      "key": "爸",
+      "file": "a732e56e22fb.mp3"
+    },
+    {
+      "key": "爸爸",
+      "file": "c86d1645007f.mp3"
+    },
+    {
+      "key": "白云",
+      "file": "a2dcf0894185.mp3"
+    },
+    {
+      "key": "斑",
+      "file": "271eca16f758.mp3"
+    },
+    {
+      "key": "斑马",
+      "file": "409d92a4a6f3.mp3"
+    },
+    {
+      "key": "杯子",
+      "file": "a49c409448ed.mp3"
+    },
+    {
+      "key": "笔",
+      "file": "f4d0aeab9772.mp3"
+    },
+    {
+      "key": "玻",
+      "file": "61b663e78046.mp3"
+    },
+    {
+      "key": "草",
+      "file": "674477160929.mp3"
+    },
+    {
+      "key": "车",
+      "file": "7c852e1d837c.mp3"
+    },
+    {
+      "key": "吃",
+      "file": "a10d4d5a63e6.mp3"
+    },
+    {
+      "key": "春天",
+      "file": "f867d672f36b.mp3"
+    },
+    {
+      "key": "雌",
+      "file": "46ff4063e395.mp3"
+    },
+    {
+      "key": "刺猬",
+      "file": "a9cc7d025804.mp3"
+    },
+    {
+      "key": "大",
+      "file": "0889c349726f.mp3"
+    },
+    {
+      "key": "大山",
+      "file": "8a4d059c83ea.mp3"
+    },
+    {
+      "key": "大象",
+      "file": "ae3bc43a98ed.mp3"
+    },
+    {
+      "key": "蛋",
+      "file": "76e6aa5322bf.mp3"
+    },
+    {
+      "key": "得",
+      "file": "9c52fb11c883.mp3"
+    },
+    {
+      "key": "灯",
+      "file": "7e6ef8e8a853.mp3"
+    },
+    {
+      "key": "弟弟",
+      "file": "d61f999a2911.mp3"
+    },
+    {
+      "key": "冬",
+      "file": "d5ca75a91f1a.mp3"
+    },
+    {
+      "key": "冬天",
+      "file": "7dc6ec1c5c99.mp3"
+    },
+    {
+      "key": "豆",
+      "file": "d0818889a288.mp3"
+    },
+    {
+      "key": "豆子",
+      "file": "474f9801d657.mp3"
+    },
+    {
+      "key": "诶",
+      "file": "c13954690644.mp3"
+    },
+    {
+      "key": "恩",
+      "file": "a8af3622dbc1.mp3"
+    },
+    {
+      "key": "鞥",
+      "file": "c34ab798d230.mp3"
+    },
+    {
+      "key": "儿",
+      "file": "06af8ec0f409.mp3"
+    },
+    {
+      "key": "耳朵",
+      "file": "47ecb8e0ae28.mp3"
+    },
+    {
+      "key": "飞",
+      "file": "322b8afdf9f2.mp3"
+    },
+    {
+      "key": "飞机",
+      "file": "0cb0206b4200.mp3"
+    },
+    {
+      "key": "风",
+      "file": "534418ad36f9.mp3"
+    },
+    {
+      "key": "佛",
+      "file": "7e0b929aefc5.mp3"
+    },
+    {
+      "key": "哥",
+      "file": "cdfd26daa23a.mp3"
+    },
+    {
+      "key": "哥哥",
+      "file": "b91fac808bde.mp3"
+    },
+    {
+      "key": "公鸡",
+      "file": "b041014dc8d3.mp3"
+    },
+    {
+      "key": "狗",
+      "file": "2fcbe72fbfe8.mp3"
+    },
+    {
+      "key": "喝",
+      "file": "9982c5ced19a.mp3"
+    },
+    {
+      "key": "红",
+      "file": "5e3127724b85.mp3"
+    },
+    {
+      "key": "红色",
+      "file": "4e68d49452c0.mp3"
+    },
+    {
+      "key": "呼",
+      "file": "5869cdd3222b.mp3"
+    },
+    {
+      "key": "湖",
+      "file": "58c2d9447ca6.mp3"
+    },
+    {
+      "key": "虎",
+      "file": "e3b6f39a04b8.mp3"
+    },
+    {
+      "key": "户",
+      "file": "3a7c88e33d4d.mp3"
+    },
+    {
+      "key": "花",
+      "file": "9be4611e164b.mp3"
+    },
+    {
+      "key": "鸡",
+      "file": "51093a2d5833.mp3"
+    },
+    {
+      "key": "鸡蛋",
+      "file": "5216482077f5.mp3"
+    },
+    {
+      "key": "基",
+      "file": "f4e55e5caeba.mp3"
+    },
+    {
+      "key": "继续加油",
+      "file": "71d9938eb2a4.mp3"
+    },
+    {
+      "key": "金",
+      "file": "b59df8c44a27.mp3"
+    },
+    {
+      "key": "金币",
+      "file": "61f608b0d90e.mp3"
+    },
+    {
+      "key": "科",
+      "file": "dcedab2c4ff0.mp3"
+    },
+    {
+      "key": "裤子",
+      "file": "d5855ecdee78.mp3"
+    },
+    {
+      "key": "老虎",
+      "file": "4dc6f87c51da.mp3"
+    },
+    {
+      "key": "老鹰",
+      "file": "d21155607518.mp3"
+    },
+    {
+      "key": "勒",
+      "file": "cf0255fbba73.mp3"
+    },
+    {
+      "key": "冷",
+      "file": "e2fc60d070bd.mp3"
+    },
+    {
+      "key": "梨",
+      "file": "c76a8418dcf8.mp3"
+    },
+    {
+      "key": "六",
+      "file": "3d72c724e03b.mp3"
+    },
+    {
+      "key": "龙",
+      "file": "075e4194fa8f.mp3"
+    },
+    {
+      "key": "妈",
+      "file": "e3918a99aa05.mp3"
+    },
+    {
+      "key": "妈妈",
+      "file": "7d3b2b0ebcdc.mp3"
+    },
+    {
+      "key": "麻",
+      "file": "433ea2216fa5.mp3"
+    },
+    {
+      "key": "马",
+      "file": "7d39044ed698.mp3"
+    },
+    {
+      "key": "骂",
+      "file": "634370687035.mp3"
+    },
+    {
+      "key": "猫",
+      "file": "e10bd9f09bf8.mp3"
+    },
+    {
+      "key": "门",
+      "file": "57b3e1356285.mp3"
+    },
+    {
+      "key": "咪",
+      "file": "b45732cb209a.mp3"
+    },
+    {
+      "key": "谜",
+      "file": "790e264be6f6.mp3"
+    },
+    {
+      "key": "米",
+      "file": "ee7f305751a5.mp3"
+    },
+    {
+      "key": "蜜",
+      "file": "8c6ec3d99811.mp3"
+    },
+    {
+      "key": "摸",
+      "file": "508dfa64c33e.mp3"
+    },
+    {
+      "key": "男",
+      "file": "51625d909cf3.mp3"
+    },
+    {
+      "key": "男孩",
+      "file": "9690a0902a43.mp3"
+    },
+    {
+      "key": "讷",
+      "file": "33881f695cb1.mp3"
+    },
+    {
+      "key": "你",
+      "file": "5630b886f9cd.mp3"
+    },
+    {
+      "key": "鸟",
+      "file": "9acc91a1f9a5.mp3"
+    },
+    {
+      "key": "牛",
+      "file": "bf9b3e9c32c4.mp3"
+    },
+    {
+      "key": "欧",
+      "file": "2c0df1a58900.mp3"
+    },
+    {
+      "key": "跑",
+      "file": "15160b8ab8f9.mp3"
+    },
+    {
+      "key": "跑步",
+      "file": "8eb2fcd697eb.mp3"
+    },
+    {
+      "key": "皮球",
+      "file": "162020aed5e3.mp3"
+    },
+    {
+      "key": "苹果",
+      "file": "b38d961e7096.mp3"
+    },
+    {
+      "key": "坡",
+      "file": "a2249a70f64d.mp3"
+    },
+    {
+      "key": "婆",
+      "file": "3350da940d59.mp3"
+    },
+    {
+      "key": "七",
+      "file": "7db1eeb5c374.mp3"
+    },
+    {
+      "key": "欺",
+      "file": "9ff45437cf4a.mp3"
+    },
+    {
+      "key": "旗",
+      "file": "9ab6a72585ef.mp3"
+    },
+    {
+      "key": "起",
+      "file": "29195326fd13.mp3"
+    },
+    {
+      "key": "气",
+      "file": "b08d2c770a33.mp3"
+    },
+    {
+      "key": "气球",
+      "file": "11c8324ddedf.mp3"
+    },
+    {
+      "key": "汽车",
+      "file": "70025cb40acb.mp3"
+    },
+    {
+      "key": "青",
+      "file": "845d1da87f89.mp3"
+    },
+    {
+      "key": "青蛙",
+      "file": "76cdb81bb9cc.mp3"
+    },
+    {
+      "key": "球",
+      "file": "f2af96b8678b.mp3"
+    },
+    {
+      "key": "裙子",
+      "file": "3ea9aedcc85b.mp3"
+    },
+    {
+      "key": "热",
+      "file": "1aff05b63671.mp3"
+    },
+    {
+      "key": "人",
+      "file": "4912771a4216.mp3"
+    },
+    {
+      "key": "日",
+      "file": "15917f3b3261.mp3"
+    },
+    {
+      "key": "三",
+      "file": "49ddb069d5b8.mp3"
+    },
+    {
+      "key": "伞",
+      "file": "8df31d2b02f4.mp3"
+    },
+    {
+      "key": "山",
+      "file": "0e248e5603d3.mp3"
+    },
+    {
+      "key": "上",
+      "file": "b967ce841ad5.mp3"
+    },
+    {
+      "key": "诗",
+      "file": "53e00f750c40.mp3"
+    },
+    {
+      "key": "狮子",
+      "file": "bb6d3c5fb69d.mp3"
+    },
+    {
+      "key": "手",
+      "file": "c08a56997a21.mp3"
+    },
+    {
+      "key": "书",
+      "file": "fe04274ceff3.mp3"
+    },
+    {
+      "key": "书本",
+      "file": "1ac0d4c9d682.mp3"
+    },
+    {
+      "key": "水",
+      "file": "8ffbf192934a.mp3"
+    },
+    {
+      "key": "思",
+      "file": "faf279e73f14.mp3"
+    },
+    {
+      "key": "四",
+      "file": "4f88740b3480.mp3"
+    },
+    {
+      "key": "送",
+      "file": "550e7d255d65.mp3"
+    },
+    {
+      "key": "送礼",
+      "file": "ecbdd99de0c6.mp3"
+    },
+    {
+      "key": "台灯",
+      "file": "4ef5db1f960e.mp3"
+    },
+    {
+      "key": "太棒了",
+      "file": "c3b16eb2cdae.mp3"
+    },
+    {
+      "key": "糖",
+      "file": "3d8cd510d07e.mp3"
+    },
+    {
+      "key": "糖果",
+      "file": "94573a262ea2.mp3"
+    },
+    {
+      "key": "特",
+      "file": "20d7a24045bb.mp3"
+    },
+    {
+      "key": "头",
+      "file": "f366635ad280.mp3"
+    },
+    {
+      "key": "兔",
+      "file": "c650d5c2c57d.mp3"
+    },
+    {
+      "key": "兔子",
+      "file": "3daaa92bcf8a.mp3"
+    },
+    {
+      "key": "外婆",
+      "file": "8c7137356d57.mp3"
+    },
+    {
+      "key": "威",
+      "file": "3bb3a9d2f19c.mp3"
+    },
+    {
+      "key": "温",
+      "file": "562c1c1da71e.mp3"
+    },
+    {
+      "key": "嗡",
+      "file": "b3b62336a8f5.mp3"
+    },
+    {
+      "key": "蜗牛",
+      "file": "3fa870cd43f7.mp3"
+    },
+    {
+      "key": "我",
+      "file": "34f201bc507e.mp3",
+      "rate": "-20%"
+    },
+    {
+      "key": "乌",
+      "file": "46ed64499767.mp3"
+    },
+    {
+      "key": "乌龟",
+      "file": "ae42e755c948.mp3"
+    },
+    {
+      "key": "乌鸦",
+      "file": "dd870036b5b9.mp3"
+    },
+    {
+      "key": "屋",
+      "file": "dc675fde7854.mp3"
+    },
+    {
+      "key": "屋子",
+      "file": "09c7564dc1b4.mp3"
+    },
+    {
+      "key": "西",
+      "file": "2f64b5a67e10.mp3"
+    },
+    {
+      "key": "西瓜",
+      "file": "6a589fa617df.mp3"
+    },
+    {
+      "key": "希",
+      "file": "466141f5a221.mp3"
+    },
+    {
+      "key": "小狗",
+      "file": "e974ae496688.mp3"
+    },
+    {
+      "key": "小猫",
+      "file": "3e5be3b89ae2.mp3"
+    },
+    {
+      "key": "小牛",
+      "file": "06c95e6b4b1c.mp3"
+    },
+    {
+      "key": "小羊",
+      "file": "3b3f2d6a4023.mp3"
+    },
+    {
+      "key": "小猪",
+      "file": "c3095b7c2397.mp3"
+    },
+    {
+      "key": "鞋",
+      "file": "010642fdeb65.mp3"
+    },
+    {
+      "key": "鞋子",
+      "file": "6ff5d6338c7c.mp3"
+    },
+    {
+      "key": "心",
+      "file": "481e547b1aa5.mp3"
+    },
+    {
+      "key": "星",
+      "file": "92ae747cc7a6.mp3"
+    },
+    {
+      "key": "星星",
+      "file": "81619aa654bd.mp3"
+    },
+    {
+      "key": "鸭",
+      "file": "ee25a109396c.mp3"
+    },
+    {
+      "key": "鸭子",
+      "file": "8af31593e07b.mp3"
+    },
+    {
+      "key": "盐",
+      "file": "1629217f3c76.mp3"
+    },
+    {
+      "key": "羊",
+      "file": "de338f834aa2.mp3"
+    },
+    {
+      "key": "椰",
+      "file": "47c91ed36ad2.mp3"
+    },
+    {
+      "key": "耶",
+      "file": "fec783cfa869.mp3"
+    },
+    {
+      "key": "叶子",
+      "file": "9797f151c711.mp3"
+    },
+    {
+      "key": "衣",
+      "file": "cb6d35842549.mp3"
+    },
+    {
+      "key": "衣服",
+      "file": "2e34963bf893.mp3"
+    },
+    {
+      "key": "音",
+      "file": "b7ec392a5d19.mp3"
+    },
+    {
+      "key": "音乐",
+      "file": "afb3c40c3929.mp3"
+    },
+    {
+      "key": "英",
+      "file": "c7acd3b00e99.mp3"
+    },
+    {
+      "key": "鹰",
+      "file": "4956a27025a4.mp3"
+    },
+    {
+      "key": "优",
+      "file": "8567fb0d1d80.mp3"
+    },
+    {
+      "key": "迂",
+      "file": "96cc5efdcc32.mp3"
+    },
+    {
+      "key": "雨",
+      "file": "8995b8979971.mp3"
+    },
+    {
+      "key": "圆",
+      "file": "aeb04a06782b.mp3"
+    },
+    {
+      "key": "圆形",
+      "file": "e0062378ae35.mp3"
+    },
+    {
+      "key": "约",
+      "file": "36132e5945ff.mp3"
+    },
+    {
+      "key": "月亮",
+      "file": "a6a01d14a2b3.mp3"
+    },
+    {
+      "key": "晕",
+      "file": "7490273efa7f.mp3"
+    },
+    {
+      "key": "云",
+      "file": "2ea617b5cf83.mp3"
+    },
+    {
+      "key": "再描一描，沿着虚线写哦",
+      "file": "314335617793.mp3"
+    },
+    {
+      "key": "早",
+      "file": "13a8589339d9.mp3"
+    },
+    {
+      "key": "早上",
+      "file": "172fb7196ffc.mp3"
+    },
+    {
+      "key": "真棒！写得真好！",
+      "file": "a9552224314e.mp3"
+    },
+    {
+      "key": "知",
+      "file": "c52468204805.mp3"
+    },
+    {
+      "key": "纸",
+      "file": "905571e9327e.mp3"
+    },
+    {
+      "key": "猪",
+      "file": "3e2d3914a7d3.mp3"
+    },
+    {
+      "key": "资",
+      "file": "0c41167aa255.mp3"
+    },
+    {
+      "key": "字",
+      "file": "582c50066c2c.mp3"
+    }
+  ]
+}
