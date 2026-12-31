@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import type { DatasetFile, ModelMeta } from '../modelCatalog';
+import { MODEL_EXAMPLES } from '../lifeExamples';
 import { CodeDatasetTabs } from './CodeDatasetTabs';
+import { LifeExample } from './LifeExample';
 import { PrincipleGrid } from './PrincipleGrid';
 
 type ModelPageStateProps = {
@@ -22,6 +24,7 @@ type ModelPageLayoutProps = {
 };
 
 export function ModelPageLayout({ meta, dataset, children }: ModelPageLayoutProps) {
+  const example = MODEL_EXAMPLES[meta.slug];
   return (
     <article className="model-page">
       <header className="hero">
@@ -30,6 +33,7 @@ export function ModelPageLayout({ meta, dataset, children }: ModelPageLayoutProp
           {meta.title}
           <span>{meta.english}</span>
         </h1>
+        {example && <LifeExample text={example} />}
         <p className="lead">{meta.tagline}</p>
         <p className="intro">{meta.intro}</p>
       </header>

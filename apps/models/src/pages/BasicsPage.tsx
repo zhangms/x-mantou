@@ -2,6 +2,8 @@ import { useState, type ComponentType } from 'react';
 import { BASIC_CONCEPTS, BASIC_CONCEPT_ORDER } from '../basicsConcepts';
 import { BASIC_GUIDES } from '../basicsGuides';
 import { readMasteredConcepts, writeMasteredConcepts } from '../basicsProgress';
+import { BASIC_EXAMPLES } from '../lifeExamples';
+import { LifeExample } from '../components/LifeExample';
 import { MODEL_CATALOG } from '../modelCatalog';
 import { BasicsFlow } from '../components/BasicsFlow';
 import { DATA_CARD_COMPONENTS } from './basics/dataCards';
@@ -258,6 +260,7 @@ export function BasicsPage({
     selfCheck: '能用自己的话复述这个概念的作用吗？',
   };
   const ConceptComponent = CONCEPT_COMPONENTS[concept.slug] ?? ShapesCard;
+  const example = BASIC_EXAMPLES[concept.slug];
   const index = BASIC_CONCEPT_ORDER.indexOf(concept.slug);
   const previous =
     index > 0
@@ -277,6 +280,7 @@ export function BasicsPage({
           {concept.title}
           <span>{concept.english}</span>
         </h1>
+        {example && <LifeExample text={example} />}
         <p className="lead">{concept.tagline}</p>
       </header>
 

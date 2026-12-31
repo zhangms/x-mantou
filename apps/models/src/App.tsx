@@ -4,6 +4,7 @@ import { BASIC_CONCEPTS, BASIC_GROUPS } from './basicsConcepts';
 import { MODEL_GROUPS } from './modelGroups';
 import { Sidebar } from './components/Sidebar';
 import { BasicsCategoryPage } from './pages/BasicsCategoryPage';
+import { BasicsOverviewPage } from './pages/BasicsOverviewPage';
 import { BasicsComparePage } from './pages/BasicsComparePage';
 import { BasicsPage } from './pages/BasicsPage';
 import { BasicsFlashcardsPage } from './pages/BasicsFlashcardsPage';
@@ -126,6 +127,7 @@ type View =
   | { kind: 'group'; id: string }
   | { kind: 'basics'; id: string }
   | { kind: 'basic-group'; id: string }
+  | { kind: 'basics-overview' }
   | { kind: 'basics-path' }
   | { kind: 'basics-quiz' }
   | { kind: 'basics-cards' }
@@ -134,6 +136,9 @@ type View =
 
 const readViewFromUrl = (): View => {
   const params = new URLSearchParams(window.location.search);
+  if (params.get('basicOverview') === '1') {
+    return { kind: 'basics-overview' };
+  }
   if (params.get('basicPath') === '1') {
     return { kind: 'basics-path' };
   }
@@ -266,7 +271,9 @@ export function App() {
         ? BASIC_CONCEPTS.find((item) => item.slug === view.id)
         : null;
     const title =
-      view.kind === 'basics-path'
+      view.kind === 'basics-overview'
+        ? '先看全局'
+        : view.kind === 'basics-path'
         ? '学习路线'
         : view.kind === 'basics-quiz'
           ? '基础小测'
@@ -298,6 +305,7 @@ export function App() {
     url.searchParams.delete('basics');
     url.searchParams.delete('basicGroup');
     url.searchParams.delete('basicPath');
+    url.searchParams.delete('basicOverview');
     url.searchParams.delete('basicQuiz');
     url.searchParams.delete('basicCards');
     url.searchParams.delete('basicCompare');
@@ -321,6 +329,7 @@ export function App() {
     url.searchParams.delete('basics');
     url.searchParams.delete('basicGroup');
     url.searchParams.delete('basicPath');
+    url.searchParams.delete('basicOverview');
     url.searchParams.delete('basicQuiz');
     url.searchParams.delete('basicCards');
     url.searchParams.delete('basicCompare');
@@ -340,6 +349,7 @@ export function App() {
     url.searchParams.delete('group');
     url.searchParams.delete('basicGroup');
     url.searchParams.delete('basicPath');
+    url.searchParams.delete('basicOverview');
     url.searchParams.delete('basicQuiz');
     url.searchParams.delete('basicCards');
     url.searchParams.delete('basicCompare');
@@ -359,6 +369,7 @@ export function App() {
     url.searchParams.delete('group');
     url.searchParams.delete('basics');
     url.searchParams.delete('basicPath');
+    url.searchParams.delete('basicOverview');
     url.searchParams.delete('basicQuiz');
     url.searchParams.delete('basicCards');
     url.searchParams.delete('basicCompare');
@@ -366,6 +377,26 @@ export function App() {
     url.searchParams.set('basicGroup', groupId);
     pushUrl(url);
     setView({ kind: 'basic-group', id: groupId });
+    window.scrollTo(0, 0);
+  };
+
+  const goToBasicsOverview = () => {
+    if (view.kind === 'basics-overview') {
+      return;
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.delete('page');
+    url.searchParams.delete('group');
+    url.searchParams.delete('basics');
+    url.searchParams.delete('basicGroup');
+    url.searchParams.delete('basicPath');
+    url.searchParams.delete('basicQuiz');
+    url.searchParams.delete('basicCards');
+    url.searchParams.delete('basicCompare');
+    url.searchParams.delete('basicGlossary');
+    url.searchParams.set('basicOverview', '1');
+    pushUrl(url);
+    setView({ kind: 'basics-overview' });
     window.scrollTo(0, 0);
   };
 
@@ -382,6 +413,7 @@ export function App() {
     url.searchParams.delete('basicCards');
     url.searchParams.delete('basicCompare');
     url.searchParams.delete('basicGlossary');
+    url.searchParams.delete('basicOverview');
     url.searchParams.set('basicPath', '1');
     pushUrl(url);
     setView({ kind: 'basics-path' });
@@ -398,6 +430,7 @@ export function App() {
     url.searchParams.delete('basics');
     url.searchParams.delete('basicGroup');
     url.searchParams.delete('basicPath');
+    url.searchParams.delete('basicOverview');
     url.searchParams.delete('basicCards');
     url.searchParams.delete('basicCompare');
     url.searchParams.delete('basicGlossary');
@@ -417,6 +450,7 @@ export function App() {
     url.searchParams.delete('basics');
     url.searchParams.delete('basicGroup');
     url.searchParams.delete('basicPath');
+    url.searchParams.delete('basicOverview');
     url.searchParams.delete('basicQuiz');
     url.searchParams.delete('basicCompare');
     url.searchParams.delete('basicGlossary');
@@ -436,6 +470,7 @@ export function App() {
     url.searchParams.delete('basics');
     url.searchParams.delete('basicGroup');
     url.searchParams.delete('basicPath');
+    url.searchParams.delete('basicOverview');
     url.searchParams.delete('basicQuiz');
     url.searchParams.delete('basicCards');
     url.searchParams.delete('basicGlossary');
@@ -455,6 +490,7 @@ export function App() {
     url.searchParams.delete('basics');
     url.searchParams.delete('basicGroup');
     url.searchParams.delete('basicPath');
+    url.searchParams.delete('basicOverview');
     url.searchParams.delete('basicQuiz');
     url.searchParams.delete('basicCards');
     url.searchParams.delete('basicCompare');
@@ -514,6 +550,7 @@ export function App() {
           activeGroupId={
             view.kind === 'basics' ||
             view.kind === 'basic-group' ||
+            view.kind === 'basics-overview' ||
             view.kind === 'basics-path' ||
             view.kind === 'basics-quiz' ||
             view.kind === 'basics-cards' ||
@@ -523,6 +560,7 @@ export function App() {
               : activeGroup.id
           }
           activeBasicGroupId={activeBasicGroup?.id ?? ''}
+          isBasicsOverview={view.kind === 'basics-overview'}
           isBasicsPath={view.kind === 'basics-path'}
           isBasicsQuiz={view.kind === 'basics-quiz'}
           isBasicsCards={view.kind === 'basics-cards'}
@@ -530,6 +568,7 @@ export function App() {
           isBasicsGlossary={view.kind === 'basics-glossary'}
           onSelect={goToGroup}
           onSelectBasicGroup={goToBasicGroup}
+          onSelectBasicsOverview={goToBasicsOverview}
           onSelectBasicsPath={goToBasicsPath}
           onSelectBasicsQuiz={goToBasicsQuiz}
           onSelectBasicsCards={goToBasicsCards}
@@ -537,8 +576,13 @@ export function App() {
           onSelectBasicsGlossary={goToBasicsGlossary}
         />
         <main className="main">
-          {view.kind === 'basics-path' ? (
-            <BasicsPathPage onSelectConcept={goToBasics} />
+          {view.kind === 'basics-overview' ? (
+            <BasicsOverviewPage onStartPath={goToBasicsPath} />
+          ) : view.kind === 'basics-path' ? (
+            <BasicsPathPage
+              onSelectConcept={goToBasics}
+              onSelectOverview={goToBasicsOverview}
+            />
           ) : view.kind === 'basics-quiz' ? (
             <BasicsQuizPage onSelectConcept={goToBasics} />
           ) : view.kind === 'basics-cards' ? (

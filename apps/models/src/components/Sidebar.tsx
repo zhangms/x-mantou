@@ -7,6 +7,7 @@ type SidebarProps = {
   onClose: () => void;
   activeGroupId: string;
   activeBasicGroupId: string;
+  isBasicsOverview: boolean;
   isBasicsPath: boolean;
   isBasicsQuiz: boolean;
   isBasicsCards: boolean;
@@ -14,6 +15,7 @@ type SidebarProps = {
   isBasicsGlossary: boolean;
   onSelect: (groupId: string) => void;
   onSelectBasicGroup: (groupId: string) => void;
+  onSelectBasicsOverview: () => void;
   onSelectBasicsPath: () => void;
   onSelectBasicsQuiz: () => void;
   onSelectBasicsCards: () => void;
@@ -26,6 +28,7 @@ export function Sidebar({
   onClose,
   activeGroupId,
   activeBasicGroupId,
+  isBasicsOverview,
   isBasicsPath,
   isBasicsQuiz,
   isBasicsCards,
@@ -33,6 +36,7 @@ export function Sidebar({
   isBasicsGlossary,
   onSelect,
   onSelectBasicGroup,
+  onSelectBasicsOverview,
   onSelectBasicsPath,
   onSelectBasicsQuiz,
   onSelectBasicsCards,
@@ -83,6 +87,19 @@ export function Sidebar({
         <div className="sidebar-block">
           <h2 className="sidebar-group-title">基础概念</h2>
           <ul className="sidebar-list">
+            <li>
+              <button
+                type="button"
+                className="sidebar-link"
+                aria-current={isBasicsOverview ? 'page' : undefined}
+                onClick={runAndClose(onSelectBasicsOverview)}
+              >
+                <span className="sidebar-label">
+                  <span>先看全局</span>
+                  <span className="sidebar-label-english">Big Picture</span>
+                </span>
+              </button>
+            </li>
             <li>
               <button
                 type="button"
