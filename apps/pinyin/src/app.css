@@ -261,6 +261,16 @@
 .nav-icon {
   display: inline-flex;
   font-size: 1.15rem;
+  transform-origin: center;
+  transition: transform 0.16s ease;
+}
+
+.nav-btn:active .nav-icon {
+  transform: scale(0.9);
+}
+
+.nav-btn.is-active .nav-icon {
+  animation: nav-icon-pop 0.28s cubic-bezier(0.2, 1.45, 0.4, 1);
 }
 
 .mobile-nav {
@@ -274,8 +284,8 @@
   padding: 28px var(--gutter) 60px;
 }
 
-.view-stage {
-  animation: view-in var(--dur-base) cubic-bezier(0.2, 0.8, 0.3, 1) both;
+.view-stage[hidden] {
+  display: none;
 }
 
 /* ---------- Hero banner ---------- */
@@ -2556,14 +2566,15 @@
   }
 }
 
-@keyframes view-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+@keyframes nav-icon-pop {
+  0% {
+    transform: scale(0.84);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  55% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 
@@ -4266,10 +4277,6 @@
 .page-map {
   max-width: none;
   padding: 16px clamp(12px, 2.4vw, 24px) 24px;
-}
-
-.page-map .view-stage {
-  animation: none;
 }
 
 .game-map {

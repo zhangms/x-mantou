@@ -34,6 +34,11 @@ const VIEWS: { id: ViewId; label: string; icon: IconName; pageTitle: string }[] 
 
 export function App() {
   const [view, setView] = useState<ViewId>('map');
+  // Tabs stay mounted after first visit so switching never reloads or resets them.
+  const [loadedViews, setLoadedViews] = useState<Set<ViewId>>(() => new Set<ViewId>(['map']));
+  const stageRefs = useRef<Partial<Record<ViewId, HTMLDivElement | null>>>({});
+  const previousViewRef = useRef<ViewId>('map');
+  const hasAnimatedViewRef = useRef(false);
   const { settings, updateSettings } = useSettings();
   const progress = useProgress();
   const sessionRecorded = useRef(false);
@@ -63,6 +68,28 @@ export function App() {
     const current = VIEWS.find((item) => item.id === view)!;
     document.title = `${current.pageTitle} · 拼音小课堂`;
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [view]);
+
+  // Animate the newly shown tab in place without remounting it.
+  useEffect(() => {
+    const previousIndex = VIEWS.findIndex((item) => item.id === previousViewRef.current);
+    const nextIndex = VIEWS.findIndex((item) => item.id === view);
+    previousViewRef.current = view;
+    if (!hasAnimatedViewRef.current) {
+      hasAnimatedViewRef.current = true;
+      return;
+    }
+    const stage = stageRefs.current[view];
+    if (!stage) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const direction = nextIndex >= previousIndex ? 1 : -1;
+    stage.animate(
+      [
+        { opacity: 0, transform: `translateX(${direction * 14}px) translateY(4px)` },
+        { opacity: 1, transform: 'translateX(0) translateY(0)' },
+      ],
+      { duration: 230, easing: 'cubic-bezier(0.22, 0.8, 0.3, 1)' },
+    );
   }, [view]);
 
   useEffect(() => {
@@ -117,6 +144,17 @@ export function App() {
     updateSettings({ themeMode: theme === 'candy' ? 'space' : 'candy' });
   }
 
+  function selectView(next: ViewId) {
+    unlockSpeech();
+    setLoadedViews((previous) => {
+      if (previous.has(next)) return previous;
+      const updated = new Set(previous);
+      updated.add(next);
+      return updated;
+    });
+    setView(next);
+  }
+
   const isSpace = theme === 'space';
 
   return (
@@ -166,10 +204,7 @@ export function App() {
               type="button"
               className={`nav-btn${view === item.id ? ' is-active' : ''}`}
               aria-current={view === item.id ? 'page' : undefined}
-              onClick={() => {
-                unlockSpeech();
-                setView(item.id);
-              }}
+              onClick={() => selectView(item.id)}
             >
               <span className="nav-icon" aria-hidden="true">
                 <Icon name={item.icon} />
@@ -187,10 +222,7 @@ export function App() {
             type="button"
             className={`nav-btn${view === item.id ? ' is-active' : ''}`}
             aria-current={view === item.id ? 'page' : undefined}
-            onClick={() => {
-              unlockSpeech();
-              setView(item.id);
-            }}
+            onClick={() => selectView(item.id)}
           >
             <span className="nav-icon" aria-hidden="true">
               <Icon name={item.icon} />
@@ -201,23 +233,36 @@ export function App() {
       </nav>
 
       <main id="content" className={view === 'map' ? 'page page-map' : 'page'} tabIndex={-1}>
-        <div key={view} className="view-stage">
-          {view === 'map' && (
-            <MapPage learned={progress.learned} onComplete={progress.markLearned} />
-          )}
-          {view === 'tone' && <TonePage />}
-          {view === 'blend' && <BlendPage onBlend={() => recordBlend()} />}
-          {view === 'quiz' && (
-            <QuizPage
-              quizBest={progress.quizBest}
-              recentScores={progress.quizRecent}
-              onQuizComplete={(score, total) => {
-                progress.recordQuiz(score);
-                recordQuiz(score, total);
+        {VIEWS.map((item) => {
+          if (!loadedViews.has(item.id)) return null;
+          const isActive = view === item.id;
+          return (
+            <div
+              key={item.id}
+              ref={(node) => {
+                stageRefs.current[item.id] = node;
               }}
-            />
-          )}
-        </div>
+              className={`view-stage${item.id === 'map' ? ' view-stage-map' : ''}`}
+              hidden={!isActive}
+            >
+              {item.id === 'map' && (
+                <MapPage learned={progress.learned} onComplete={progress.markLearned} />
+              )}
+              {item.id === 'tone' && <TonePage />}
+              {item.id === 'blend' && <BlendPage onBlend={() => recordBlend()} />}
+              {item.id === 'quiz' && (
+                <QuizPage
+                  quizBest={progress.quizBest}
+                  recentScores={progress.quizRecent}
+                  onQuizComplete={(score, total) => {
+                    progress.recordQuiz(score);
+                    recordQuiz(score, total);
+                  }}
+                />
+              )}
+            </div>
+          );
+        })}
       </main>
 
     </>
