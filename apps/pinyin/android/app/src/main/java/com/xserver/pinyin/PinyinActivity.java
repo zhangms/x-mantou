@@ -26,6 +26,7 @@ public class PinyinActivity extends Activity {
 
     private WebView webView;
     private PinyinAssetServer server;
+    private boolean handlingBack;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -162,6 +163,24 @@ public class PinyinActivity extends Activity {
         if (hasFocus && webView != null) {
             hideSystemBars();
         }
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onBackPressed() {
+        if (webView == null || server == null || handlingBack) {
+            if (webView == null) super.onBackPressed();
+            return;
+        }
+        handlingBack = true;
+        webView.evaluateJavascript(
+                "(function(){try{return !!(window.__pinyinHandleBack && window.__pinyinHandleBack());}catch(e){return false;}})()",
+                value -> {
+                    handlingBack = false;
+                    if (!"true".equals(value) && webView != null) {
+                        finish();
+                    }
+                });
     }
 
     @Override

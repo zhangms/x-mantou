@@ -79,6 +79,39 @@ export function App() {
 
   useEffect(() => stopSpeech, [view]);
 
+  // Android hardware/gesture back: close dialogs, leave sub pages, then exit.
+  useEffect(() => {
+    type BackWindow = Window & { __pinyinHandleBack?: () => boolean };
+    const backWindow = window as BackWindow;
+    const handleBack = (): boolean => {
+      const openDialog = document.querySelector<HTMLDialogElement>('dialog[open]');
+      if (openDialog) {
+        const closeButton = openDialog.querySelector<HTMLButtonElement>('.dialog-close');
+        if (closeButton) closeButton.click();
+        else openDialog.close();
+        return true;
+      }
+      if (view !== 'map') {
+        setView('map');
+        return true;
+      }
+      const openPanel = document.querySelector<HTMLButtonElement>(
+        '.map-missions-toggle[aria-expanded="true"]',
+      );
+      if (openPanel) {
+        openPanel.click();
+        return true;
+      }
+      return false;
+    };
+    backWindow.__pinyinHandleBack = handleBack;
+    return () => {
+      if (backWindow.__pinyinHandleBack === handleBack) {
+        delete backWindow.__pinyinHandleBack;
+      }
+    };
+  }, [view]);
+
   function toggleTheme() {
     sfx.pop();
     updateSettings({ themeMode: theme === 'candy' ? 'space' : 'candy' });
