@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#070a0e"/>
+  <circle cx="980" cy="180" r="250" fill="none" stroke="#e6b45f" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="980" cy="180" r="160" fill="none" stroke="#78d7c2" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="980" cy="180" r="70" fill="none" stroke="#e6b45f" stroke-opacity="0.65" stroke-width="2"/>
+  <circle cx="980" cy="180" r="12" fill="#78d7c2"/>
+  <text x="96" y="240" fill="#e8eef3" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="64" font-weight="500">Personal Agent 技术方案</text>
+  <text x="96" y="320" fill="#a9b6c2" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="28">独立环境 · 连接器审批 · 后台任务 · 可编辑记忆</text>
+  <line x1="96" y1="400" x2="760" y2="400" stroke="#e6b45f" stroke-opacity="0.35"/>
+  <text x="96" y="462" fill="#78d7c2" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="22">PERSONAL AGENT RUNTIME</text>
+</svg>

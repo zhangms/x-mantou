@@ -1,0 +1,163 @@
+/* Shared design system tokens: colors, typography, spacing, radii, motion */
+
+:root {
+  color-scheme: dark;
+  accent-color: var(--accent);
+
+  /* Palette */
+  --bg: #070a0e;
+  --bg-soft: #0a1016;
+  --panel: #0d151e;
+  --panel-2: #111c27;
+  --panel-glass: rgba(13, 21, 30, 0.78);
+  --overlay-bg: rgba(7, 10, 14, 0.84);
+  --overlay-solid: rgba(7, 10, 14, 0.97);
+  --line: rgba(220, 230, 240, 0.11);
+  --line-strong: rgba(220, 230, 240, 0.2);
+  --line-rgb: 220, 230, 240;
+  --divider-soft: rgba(220, 230, 240, 0.07);
+
+  --text: #e9eff5;
+  --text-soft: #c1ccd6;
+  --muted: #8d9ba8;
+  --faint: #6d7c8a;
+
+  --accent: #e6b45f;
+  --accent-rgb: 230, 180, 95;
+  --accent-ink: #201606;
+  --accent-soft: rgba(230, 180, 95, 0.12);
+  --accent-2: #78d7c2;
+  --accent-2-rgb: 120, 215, 194;
+  --accent-2-soft: rgba(120, 215, 194, 0.12);
+  --warm: #d89a6b;
+  --warm-rgb: 216, 154, 107;
+  --ok: #7dd6a4;
+  --ok-rgb: 125, 214, 164;
+  --warning: #e2a85a;
+  --warning-rgb: 226, 168, 90;
+
+  --card-surface: rgba(10, 16, 23, 0.82);
+  --card-surface-soft: rgba(255, 255, 255, 0.02);
+  --card-surface-hover: rgba(255, 255, 255, 0.04);
+
+  /* Typography */
+  --font-sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --fs-body: 16px;
+  --fs-h1: clamp(40px, 4.5vw, 112px);
+  --fs-h2: clamp(30px, 3.5vw, 88px);
+  --fs-h3: clamp(18px, 1.6vw, 36px);
+  --fs-lead: clamp(16px, 1.25vw, 26px);
+  --fs-eyebrow: clamp(12px, 0.85vw, 22px);
+  --fs-label: clamp(11px, 0.78vw, 15px);
+  --fs-label-sm: clamp(10px, 0.72vw, 13px);
+  --fs-card-title: clamp(18px, 1.45vw, 30px);
+  --fs-card-title-sm: clamp(16px, 1.25vw, 26px);
+  --fs-card-title-xs: clamp(14px, 1.15vw, 22px);
+  --fs-stage-title: clamp(19px, 1.55vw, 30px);
+  --fs-card-body: clamp(12.5px, 0.9vw, 17px);
+  --fs-card-body-sm: clamp(12px, 0.82vw, 16px);
+  --fs-note: clamp(12px, 0.82vw, 16px);
+  --fs-note-sm: clamp(11.5px, 0.78vw, 15px);
+  --fs-tag: clamp(10px, 0.72vw, 14px);
+  --fs-mono-sm: clamp(10px, 0.7vw, 14px);
+  --fs-micro: clamp(10px, 0.72vw, 13px);
+  --fs-tag-lg: clamp(11px, 0.78vw, 18px);
+  --fs-note-lg: clamp(14px, 0.95vw, 19px);
+  --fs-body-md: clamp(13px, 0.92vw, 17px);
+  --fs-sm: 14px;
+  --fs-xs: 12px;
+
+  --lh-tight: 1.15;
+  --lh-heading: 1.3;
+  --lh-body: 1.6;
+  --lh-lead: 1.5;
+  --lh-note: 1.5;
+  --tracking-heading: -0.02em;
+  --tracking-mono: 0.06em;
+
+  /* Spacing scale */
+  --space-0: 0;
+  --space-2xs: 2px;
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 12px;
+  --space-6: 14px;
+  --space-7: 16px;
+  --space-8: 18px;
+  --space-9: 20px;
+  --space-10: 24px;
+  --space-11: 28px;
+  --space-12: 32px;
+  --space-13: 40px;
+  --space-14: 48px;
+  --space-15: 56px;
+  --space-16: 64px;
+  --space-17: 80px;
+
+  /* Fluid spacing roles */
+  --gap-grid: clamp(14px, 1.4vw, 24px);
+  --gap-grid-sm: clamp(10px, 1vw, 16px);
+  --gap-stack: clamp(10px, 0.9vw, 16px);
+  --gap-stack-sm: clamp(8px, 0.9vw, 14px);
+  --gap-inline: clamp(6px, 0.7vw, 12px);
+  --gap-card: clamp(10px, 1.2vw, 18px);
+  --gap-stage: clamp(12px, 1.2vw, 20px);
+  --gap-board: clamp(20px, 2vw, 32px);
+  --section-lead-space-bottom: clamp(10px, 1.2vw, 18px);
+  --gap-row: clamp(6px, 0.7vw, 10px);
+  --pad-card-lg-y: clamp(12px, 1vw, 18px);
+  --pad-card-lg-x: clamp(14px, 1.2vw, 22px);
+  --pad-card-y: clamp(10px, 0.9vw, 16px);
+  --pad-card-x: clamp(12px, 1vw, 18px);
+  --pad-panel-y: clamp(16px, 1.2vw, 26px);
+  --pad-panel-x: clamp(18px, 1.5vw, 30px);
+  --pad-example-y: clamp(16px, 1.2vw, 24px);
+  --pad-example-x: clamp(18px, 1.4vw, 28px);
+  --pad-row-y: clamp(5px, 0.55vw, 8px);
+  --pad-row-x: clamp(10px, 0.9vw, 16px);
+
+  /* Layout */
+  --gutter: clamp(20px, 5vw, 80px);
+  --wrap-max: 2400px;
+  --wrap-pad: clamp(28px, 5.5vw, 180px);
+  --nav-h: 72px;
+  --btn-h: 44px;
+  --nav-button-size: clamp(32px, 2.4vw, 52px);
+  --nav-button-font: clamp(10px, 0.75vw, 16px);
+  --section-pad-top: clamp(48px, 8vh, 84px);
+  --section-pad-bottom: 80px;
+  --section-head-gap: 36px;
+  --evolution-arrow: clamp(22px, 2vw, 40px);
+
+  /* Radii */
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --radius-card: var(--radius-md);
+  --radius-pill: 999px;
+  --radius-panel: var(--radius-lg);
+
+  /* Borders and shadows */
+  --border-card: 1px solid var(--line);
+  --border-card-accent: 1px solid rgba(var(--card-accent-rgb, var(--accent-rgb)), 0.24);
+  --border-card-accent-top: 2px solid rgba(var(--card-accent-rgb, var(--accent-rgb)), 0.7);
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.38), 0 2px 12px rgba(0, 0, 0, 0.26);
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.28);
+  --shadow-float: 0 18px 42px rgba(0, 0, 0, 0.45);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-normal: 420ms;
+  --dur-reveal: 680ms;
+}
