@@ -6,7 +6,9 @@ Apps and shared packages managed with npm workspaces.
 
 - `apps/` — standalone frontend applications.
   - `apps/models` — interactive machine-learning concepts lab.
+  - `apps/solar` — solar-system viewer for web, Android, and iOS.
 - `packages/` — shared packages used by multiple apps.
+  - `packages/effects` — shared star-system scene, particle effects, and palette (`@x-forge/effects`).
 
 ## Development
 
@@ -16,10 +18,11 @@ Install dependencies from the repository root:
 npm install
 ```
 
-Start the models app:
+Start an app:
 
 ```sh
 npm run dev:models
+npm run dev:solar
 ```
 
 Build every app:
@@ -32,4 +35,5 @@ Build one app:
 
 ```sh
 npm run build:models
+npm run build:solar
 ```

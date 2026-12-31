@@ -1,0 +1,17 @@
+Earth texture
+Source: https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg
+NASA Blue Marble imagery, public domain.
+
+Moon texture
+Source: https://threejs.org/examples/textures/planets/moon_1024.jpg
+NASA lunar imagery, public domain.
+
+Planet textures (Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune)
+Source: https://www.solarsystemscope.com/textures/
+Solar System Scope, licensed under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Sun texture
+Source: https://www.solarsystemscope.com/textures/
+Solar System Scope, licensed under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/

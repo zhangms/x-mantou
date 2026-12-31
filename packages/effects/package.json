@@ -1,0 +1,19 @@
+{
+  "name": "@x-forge/effects",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./star-system": "./src/star-system/index.ts",
+    "./star-system/solar": "./src/star-system/solar/index.ts",
+    "./particle-galaxy": "./src/ParticleGalaxy.tsx",
+    "./particle-sphere": "./src/ParticleSphere.tsx",
+    "./palette": "./src/palette.ts"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "three": "^0.181.0"
+  },
+  "sideEffects": true
+}

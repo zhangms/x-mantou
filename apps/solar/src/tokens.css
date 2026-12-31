@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+  accent-color: var(--accent);
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --font-sm: 0.75rem;
+  --font-md: 0.8125rem;
+  --font-lg: 1rem;
+
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --g-radius-xl: 14px;
+  --g-radius-lg: 12px;
+  --g-radius-md: 8px;
+  --g-radius-sm: 4px;
+  --g-radius-xs: 3px;
+  --g-radius-pill: 999px;
+
+  --g-edge: rgba(120, 190, 255, 0.14);
+  --g-edge-strong: rgba(120, 190, 255, 0.32);
+  --g-surface-soft: rgba(8, 18, 33, 0.72);
+}

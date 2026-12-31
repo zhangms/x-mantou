@@ -9,8 +9,11 @@
   "scripts": {
     "dev": "npm run dev --workspace @x-forge/models",
     "dev:models": "npm run dev --workspace @x-forge/models",
+    "dev:solar": "npm run dev --workspace @x-forge/solar",
     "build": "npm run build --workspaces --if-present",
     "build:models": "npm run build --workspace @x-forge/models",
-    "preview:models": "npm run preview --workspace @x-forge/models"
+    "build:solar": "npm run build --workspace @x-forge/solar",
+    "preview:models": "npm run preview --workspace @x-forge/models",
+    "preview:solar": "npm run preview --workspace @x-forge/solar"
   }
 }
