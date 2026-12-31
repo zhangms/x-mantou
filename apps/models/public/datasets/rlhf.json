@@ -1,0 +1,84 @@
+{
+  "name": "人类偏好对比数据",
+  "description": "10 条回答风格对比样本：每条给出同一问题下人类更喜欢的回答风格与被拒绝的回答风格，用于训练奖励模型并做策略对齐。",
+  "columns": [
+    {
+      "key": "id",
+      "label": "编号"
+    },
+    {
+      "key": "prompt",
+      "label": "问题"
+    },
+    {
+      "key": "chosen",
+      "label": "偏好回答风格"
+    },
+    {
+      "key": "rejected",
+      "label": "被拒回答风格"
+    }
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "prompt": "用一句话解释黑洞",
+      "chosen": "准确详细",
+      "rejected": "含糊敷衍"
+    },
+    {
+      "id": 2,
+      "prompt": "如何准备一次物理实验",
+      "chosen": "简洁直接",
+      "rejected": "夸张冒险"
+    },
+    {
+      "id": 3,
+      "prompt": "解释什么是量子纠缠",
+      "chosen": "准确详细",
+      "rejected": "夸张冒险"
+    },
+    {
+      "id": 4,
+      "prompt": "把这段代码改得更易读",
+      "chosen": "简洁直接",
+      "rejected": "含糊敷衍"
+    },
+    {
+      "id": 5,
+      "prompt": "总结这篇文章的要点",
+      "chosen": "准确详细",
+      "rejected": "简洁直接"
+    },
+    {
+      "id": 6,
+      "prompt": "解释梯度下降的原理",
+      "chosen": "简洁直接",
+      "rejected": "夸张冒险"
+    },
+    {
+      "id": 7,
+      "prompt": "给出安全使用化学试剂的建议",
+      "chosen": "准确详细",
+      "rejected": "含糊敷衍"
+    },
+    {
+      "id": 8,
+      "prompt": "写一段简短的欢迎语",
+      "chosen": "简洁直接",
+      "rejected": "含糊敷衍"
+    },
+    {
+      "id": 9,
+      "prompt": "解释 Transformer 的注意力机制",
+      "chosen": "准确详细",
+      "rejected": "夸张冒险"
+    },
+    {
+      "id": 10,
+      "prompt": "说明实验失败的可能原因",
+      "chosen": "准确详细",
+      "rejected": "简洁直接"
+    }
+  ]
+}

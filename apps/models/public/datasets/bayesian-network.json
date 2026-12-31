@@ -1,0 +1,984 @@
+{
+  "name": "天气与草地湿润网络样本",
+  "description": "160 条二值观测样本，变量顺序为 cloudy、rain、sprinkler、wet，用于从数据估计有向无环图的条件概率表并做证据推理。",
+  "columns": [
+    {
+      "key": "cloudy",
+      "label": "多云 cloudy"
+    },
+    {
+      "key": "rain",
+      "label": "下雨 rain"
+    },
+    {
+      "key": "sprinkler",
+      "label": "洒水 sprinkler"
+    },
+    {
+      "key": "wet",
+      "label": "草地湿 wet"
+    }
+  ],
+  "rows": [
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 1,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 1,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 1,
+      "wet": 0
+    },
+    {
+      "cloudy": 0,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    },
+    {
+      "cloudy": 1,
+      "rain": 1,
+      "sprinkler": 0,
+      "wet": 1
+    },
+    {
+      "cloudy": 0,
+      "rain": 0,
+      "sprinkler": 0,
+      "wet": 0
+    }
+  ]
+}

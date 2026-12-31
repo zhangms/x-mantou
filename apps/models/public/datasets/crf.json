@@ -1,0 +1,140 @@
+{
+  "name": "二标签序列标注样本",
+  "description": "24 条长度 7 的观测-标签序列：标签 0 倾向发出观测 0，标签 1 倾向发出观测 2，观测 1 对两者都有噪声；标签链有 75% 概率保持不变。用于演示线性链条件随机场。",
+  "columns": [
+    {
+      "key": "id",
+      "label": "序列编号"
+    },
+    {
+      "key": "observations",
+      "label": "观测序列"
+    },
+    {
+      "key": "tags",
+      "label": "真实标签"
+    }
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "observations": "0 1 2 0 0 1 0",
+      "tags": "0 1 1 0 0 1 0"
+    },
+    {
+      "id": 2,
+      "observations": "2 1 2 1 1 2 1",
+      "tags": "1 1 1 1 1 1 1"
+    },
+    {
+      "id": 3,
+      "observations": "1 1 2 0 0 0 0",
+      "tags": "0 0 1 0 0 0 0"
+    },
+    {
+      "id": 4,
+      "observations": "0 1 0 2 1 0 0",
+      "tags": "0 0 0 1 1 0 0"
+    },
+    {
+      "id": 5,
+      "observations": "1 0 1 2 1 2 1",
+      "tags": "0 0 0 1 1 1 0"
+    },
+    {
+      "id": 6,
+      "observations": "2 1 0 0 0 0 0",
+      "tags": "1 1 0 0 0 0 0"
+    },
+    {
+      "id": 7,
+      "observations": "1 0 1 2 0 0 1",
+      "tags": "0 0 1 1 0 0 1"
+    },
+    {
+      "id": 8,
+      "observations": "0 0 1 1 0 1 0",
+      "tags": "0 0 0 1 0 1 0"
+    },
+    {
+      "id": 9,
+      "observations": "0 0 1 2 2 2 2",
+      "tags": "0 0 1 1 1 1 1"
+    },
+    {
+      "id": 10,
+      "observations": "1 1 2 2 0 1 0",
+      "tags": "1 1 1 1 0 0 0"
+    },
+    {
+      "id": 11,
+      "observations": "0 2 1 2 1 2 2",
+      "tags": "0 1 1 1 1 1 1"
+    },
+    {
+      "id": 12,
+      "observations": "0 0 0 2 2 2 0",
+      "tags": "0 0 0 1 1 1 0"
+    },
+    {
+      "id": 13,
+      "observations": "1 0 1 1 0 0 0",
+      "tags": "1 0 0 0 0 0 0"
+    },
+    {
+      "id": 14,
+      "observations": "2 1 2 1 1 0 1",
+      "tags": "1 1 1 0 0 0 0"
+    },
+    {
+      "id": 15,
+      "observations": "2 1 2 2 2 2 2",
+      "tags": "1 1 1 1 1 1 1"
+    },
+    {
+      "id": 16,
+      "observations": "1 0 0 0 0 0 0",
+      "tags": "0 0 0 0 0 0 0"
+    },
+    {
+      "id": 17,
+      "observations": "1 1 0 0 0 0 0",
+      "tags": "1 0 0 0 0 0 0"
+    },
+    {
+      "id": 18,
+      "observations": "0 1 0 1 1 0 1",
+      "tags": "0 0 0 1 1 0 0"
+    },
+    {
+      "id": 19,
+      "observations": "0 2 2 2 1 1 2",
+      "tags": "0 1 1 1 1 1 1"
+    },
+    {
+      "id": 20,
+      "observations": "2 2 2 2 1 2 0",
+      "tags": "1 1 1 1 1 1 0"
+    },
+    {
+      "id": 21,
+      "observations": "0 0 0 1 1 0 1",
+      "tags": "0 0 0 0 0 0 0"
+    },
+    {
+      "id": 22,
+      "observations": "1 1 2 0 1 0 1",
+      "tags": "0 0 1 0 0 0 0"
+    },
+    {
+      "id": 23,
+      "observations": "1 1 2 1 2 2 2",
+      "tags": "1 1 1 1 1 1 1"
+    },
+    {
+      "id": 24,
+      "observations": "1 0 0 0 0 1 0",
+      "tags": "0 0 0 0 0 1 0"
+    }
+  ]
+}

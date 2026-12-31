@@ -1,0 +1,16 @@
+{
+  "name": "x-forge",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @x-forge/models",
+    "dev:models": "npm run dev --workspace @x-forge/models",
+    "build": "npm run build --workspaces --if-present",
+    "build:models": "npm run build --workspace @x-forge/models",
+    "preview:models": "npm run preview --workspace @x-forge/models"
+  }
+}

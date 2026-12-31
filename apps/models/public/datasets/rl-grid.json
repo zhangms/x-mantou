@@ -1,0 +1,80 @@
+{
+  "name": "6×6 网格世界",
+  "description": "起点、终点、墙壁与陷阱组成的网格地图，智能体通过与环境交互学习安全到达终点的策略。",
+  "columns": [
+    {
+      "key": "kind",
+      "label": "类型"
+    },
+    {
+      "key": "row",
+      "label": "行"
+    },
+    {
+      "key": "col",
+      "label": "列"
+    }
+  ],
+  "rows": [
+    {
+      "kind": "start",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "kind": "goal",
+      "row": 5,
+      "col": 5
+    },
+    {
+      "kind": "wall",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "kind": "wall",
+      "row": 2,
+      "col": 2
+    },
+    {
+      "kind": "wall",
+      "row": 3,
+      "col": 2
+    },
+    {
+      "kind": "wall",
+      "row": 3,
+      "col": 3
+    },
+    {
+      "kind": "wall",
+      "row": 1,
+      "col": 4
+    },
+    {
+      "kind": "trap",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "kind": "trap",
+      "row": 4,
+      "col": 1
+    },
+    {
+      "kind": "trap",
+      "row": 4,
+      "col": 3
+    },
+    {
+      "kind": "trap",
+      "row": 2,
+      "col": 4
+    },
+    {
+      "kind": "trap",
+      "row": 4,
+      "col": 4
+    }
+  ]
+}

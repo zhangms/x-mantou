@@ -1,0 +1,150 @@
+{
+  "name": "用户-物品评分矩阵",
+  "description": "矩阵分解数据集：6 位用户对 6 个物品的稀疏评分（1–5 分），用于协同过滤推荐。",
+  "columns": [
+    {
+      "key": "user",
+      "label": "用户"
+    },
+    {
+      "key": "item",
+      "label": "物品"
+    },
+    {
+      "key": "rating",
+      "label": "评分"
+    }
+  ],
+  "rows": [
+    {
+      "user": 0,
+      "item": 0,
+      "rating": 4.2
+    },
+    {
+      "user": 0,
+      "item": 2,
+      "rating": 2.4
+    },
+    {
+      "user": 0,
+      "item": 4,
+      "rating": 4.2
+    },
+    {
+      "user": 0,
+      "item": 5,
+      "rating": 2.8
+    },
+    {
+      "user": 1,
+      "item": 0,
+      "rating": 3.7
+    },
+    {
+      "user": 1,
+      "item": 2,
+      "rating": 2.1
+    },
+    {
+      "user": 1,
+      "item": 5,
+      "rating": 2.3
+    },
+    {
+      "user": 2,
+      "item": 0,
+      "rating": 2.5
+    },
+    {
+      "user": 2,
+      "item": 2,
+      "rating": 4.4
+    },
+    {
+      "user": 2,
+      "item": 3,
+      "rating": 2.8
+    },
+    {
+      "user": 2,
+      "item": 4,
+      "rating": 3.1
+    },
+    {
+      "user": 2,
+      "item": 5,
+      "rating": 4.2
+    },
+    {
+      "user": 3,
+      "item": 0,
+      "rating": 1.9
+    },
+    {
+      "user": 3,
+      "item": 1,
+      "rating": 3
+    },
+    {
+      "user": 3,
+      "item": 2,
+      "rating": 3.1
+    },
+    {
+      "user": 3,
+      "item": 3,
+      "rating": 3.9
+    },
+    {
+      "user": 3,
+      "item": 4,
+      "rating": 2.1
+    },
+    {
+      "user": 4,
+      "item": 0,
+      "rating": 3.8
+    },
+    {
+      "user": 4,
+      "item": 1,
+      "rating": 2.3
+    },
+    {
+      "user": 4,
+      "item": 2,
+      "rating": 3.4
+    },
+    {
+      "user": 4,
+      "item": 3,
+      "rating": 2.2
+    },
+    {
+      "user": 4,
+      "item": 4,
+      "rating": 4.2
+    },
+    {
+      "user": 4,
+      "item": 5,
+      "rating": 4
+    },
+    {
+      "user": 5,
+      "item": 3,
+      "rating": 3.6
+    },
+    {
+      "user": 5,
+      "item": 4,
+      "rating": 1.9
+    },
+    {
+      "user": 5,
+      "item": 5,
+      "rating": 2.2
+    }
+  ]
+}

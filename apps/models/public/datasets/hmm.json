@@ -1,0 +1,320 @@
+{
+  "name": "天气与活动观测序列",
+  "description": "隐马尔可夫模型数据集：60 天连续观测序列，隐状态 0=晴、1=雨，观测 0=散步、1=购物、2=打扫。",
+  "columns": [
+    {
+      "key": "step",
+      "label": "时间步"
+    },
+    {
+      "key": "state",
+      "label": "隐状态"
+    },
+    {
+      "key": "observation",
+      "label": "观测"
+    }
+  ],
+  "rows": [
+    {
+      "step": 0,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 1,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 2,
+      "state": 1,
+      "observation": 1
+    },
+    {
+      "step": 3,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 4,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 5,
+      "state": 1,
+      "observation": 2
+    },
+    {
+      "step": 6,
+      "state": 1,
+      "observation": 2
+    },
+    {
+      "step": 7,
+      "state": 1,
+      "observation": 2
+    },
+    {
+      "step": 8,
+      "state": 1,
+      "observation": 1
+    },
+    {
+      "step": 9,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 10,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 11,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 12,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 13,
+      "state": 1,
+      "observation": 2
+    },
+    {
+      "step": 14,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 15,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 16,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 17,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 18,
+      "state": 0,
+      "observation": 2
+    },
+    {
+      "step": 19,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 20,
+      "state": 1,
+      "observation": 2
+    },
+    {
+      "step": 21,
+      "state": 1,
+      "observation": 2
+    },
+    {
+      "step": 22,
+      "state": 1,
+      "observation": 1
+    },
+    {
+      "step": 23,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 24,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 25,
+      "state": 1,
+      "observation": 2
+    },
+    {
+      "step": 26,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 27,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 28,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 29,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 30,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 31,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 32,
+      "state": 1,
+      "observation": 1
+    },
+    {
+      "step": 33,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 34,
+      "state": 0,
+      "observation": 2
+    },
+    {
+      "step": 35,
+      "state": 1,
+      "observation": 1
+    },
+    {
+      "step": 36,
+      "state": 1,
+      "observation": 0
+    },
+    {
+      "step": 37,
+      "state": 1,
+      "observation": 1
+    },
+    {
+      "step": 38,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 39,
+      "state": 0,
+      "observation": 2
+    },
+    {
+      "step": 40,
+      "state": 1,
+      "observation": 2
+    },
+    {
+      "step": 41,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 42,
+      "state": 1,
+      "observation": 2
+    },
+    {
+      "step": 43,
+      "state": 1,
+      "observation": 2
+    },
+    {
+      "step": 44,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 45,
+      "state": 1,
+      "observation": 1
+    },
+    {
+      "step": 46,
+      "state": 1,
+      "observation": 2
+    },
+    {
+      "step": 47,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 48,
+      "state": 0,
+      "observation": 1
+    },
+    {
+      "step": 49,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 50,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 51,
+      "state": 1,
+      "observation": 0
+    },
+    {
+      "step": 52,
+      "state": 1,
+      "observation": 0
+    },
+    {
+      "step": 53,
+      "state": 1,
+      "observation": 2
+    },
+    {
+      "step": 54,
+      "state": 1,
+      "observation": 0
+    },
+    {
+      "step": 55,
+      "state": 1,
+      "observation": 2
+    },
+    {
+      "step": 56,
+      "state": 1,
+      "observation": 1
+    },
+    {
+      "step": 57,
+      "state": 0,
+      "observation": 2
+    },
+    {
+      "step": 58,
+      "state": 0,
+      "observation": 0
+    },
+    {
+      "step": 59,
+      "state": 1,
+      "observation": 1
+    }
+  ]
+}

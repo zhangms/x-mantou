@@ -1,0 +1,48 @@
+{
+  "name": "双模式循环序列",
+  "description": "8 条由两个不同循环模式（A→B→C→D 与 A→C→B→D）和不同起点生成的 9 词序列，用于演示循环神经网络按上下文记住当前模式。",
+  "columns": [
+    {
+      "key": "id",
+      "label": "序列编号"
+    },
+    {
+      "key": "text",
+      "label": "符号序列"
+    }
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "text": "A B C D A B C D A"
+    },
+    {
+      "id": 2,
+      "text": "B C D A B C D A B"
+    },
+    {
+      "id": 3,
+      "text": "C D A B C D A B C"
+    },
+    {
+      "id": 4,
+      "text": "D A B C D A B C D"
+    },
+    {
+      "id": 5,
+      "text": "A C B D A C B D A"
+    },
+    {
+      "id": 6,
+      "text": "C B D A C B D A C"
+    },
+    {
+      "id": 7,
+      "text": "B D A C B D A C B"
+    },
+    {
+      "id": 8,
+      "text": "D A C B D A C B D"
+    }
+  ]
+}
