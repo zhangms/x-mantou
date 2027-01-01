@@ -26,3 +26,8 @@ __pinyinUnlockAll();
 ## 验证
 
 埋点、指标口径与儿童可用性测试方法见 [VALIDATION.md](./VALIDATION.md)。
+
+## 第三方资源
+
+- 音频来源说明见 [scripts/pinyin-fallbacks/NOTICE.txt](./scripts/pinyin-fallbacks/NOTICE.txt)。
+- 「写一写」描红使用 Andika 字体（SIL Open Font License 1.1）的子集，重命名为 `Pinyin Trace`；许可文本见 [src/assets/Andika-OFL.txt](./src/assets/Andika-OFL.txt)。

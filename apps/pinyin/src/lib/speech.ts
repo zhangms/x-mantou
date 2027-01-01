@@ -74,14 +74,49 @@ function clipUrls(key: string): string[] | null {
   return files.map((file) => `${audioBase()}${file}`);
 }
 
+/** Clips are mastered quiet, so lift the whole app output a bit. */
+const OUTPUT_GAIN = 1.8;
+
 let sharedAudio: HTMLAudioElement | null = null;
+let audioContext: AudioContext | null = null;
 let audioToken = 0;
+
+function routeThroughGain(audio: HTMLAudioElement): void {
+  if (audioContext || typeof window === 'undefined') return;
+  const Ctor = window.AudioContext ?? window.webkitAudioContext;
+  if (!Ctor) return;
+  try {
+    const ctx = new Ctor();
+    const source = ctx.createMediaElementSource(audio);
+    const gain = ctx.createGain();
+    gain.gain.value = OUTPUT_GAIN;
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -3;
+    limiter.knee.value = 6;
+    limiter.ratio.value = 12;
+    limiter.attack.value = 0.003;
+    limiter.release.value = 0.1;
+    source.connect(gain);
+    gain.connect(limiter);
+    limiter.connect(ctx.destination);
+    audioContext = ctx;
+  } catch {
+    // Keep the plain element output when Web Audio is unavailable.
+  }
+}
+
+function resumeAudioContext(): void {
+  if (audioContext && audioContext.state === 'suspended') {
+    void audioContext.resume();
+  }
+}
 
 function ensureAudio(): HTMLAudioElement | null {
   if (typeof Audio === 'undefined') return null;
   if (!sharedAudio) {
     sharedAudio = new Audio();
     sharedAudio.preload = 'auto';
+    routeThroughGain(sharedAudio);
   }
   return sharedAudio;
 }
@@ -180,6 +215,7 @@ function playClip(
     audio.src = urls[index];
     audio.currentTime = 0;
     setAudioRate(audio);
+    resumeAudioContext();
     armSafety(5000);
     const promise = audio.play();
     if (promise && typeof promise.catch === 'function') {
@@ -237,6 +273,8 @@ let unlocked = false;
 export function unlockSpeech(): void {
   if (unlocked) return;
   unlocked = true;
+  ensureAudio();
+  resumeAudioContext();
   if (synth) {
     try {
       const utterance = makeUtterance(' ', 1);

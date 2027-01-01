@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Pinyin Trace";
+  src: url('./assets/Andika-Pinyin.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+
 :root {
   --safe-top: max(env(safe-area-inset-top, 0px), var(--android-safe-area-top, 0px));
   --safe-right: max(env(safe-area-inset-right, 0px), var(--android-safe-area-right, 0px));
@@ -1478,7 +1486,7 @@
 
 .trace-caption strong {
   color: var(--cat-ink);
-  font-family: var(--font-pinyin);
+  font-family: var(--font-trace);
   font-size: 1.25rem;
 }
 

@@ -56,27 +56,27 @@ function tone(
 
 export const sfx = {
   tap(): void {
-    tone(600, 0, 0.08, 'sine', 0.035);
+    tone(600, 0, 0.08, 'sine', 0.055);
   },
   collect(): void {
-    tone(830, 0, 0.14, 'sine', 0.05);
+    tone(830, 0, 0.14, 'sine', 0.075);
   },
   pop(): void {
-    tone(480, 0, 0.12, 'sine', 0.045);
-    tone(720, 0.05, 0.12, 'sine', 0.03);
+    tone(480, 0, 0.12, 'sine', 0.065);
+    tone(720, 0.05, 0.12, 'sine', 0.045);
   },
   correct(): void {
     [523.25, 659.25, 783.99].forEach((frequency, index) => {
-      tone(frequency, index * 0.09, 0.24, 'sine', 0.06);
+      tone(frequency, index * 0.09, 0.24, 'sine', 0.09);
     });
   },
   wrong(): void {
-    tone(300, 0, 0.18, 'sine', 0.05);
-    tone(220, 0.13, 0.24, 'sine', 0.045);
+    tone(300, 0, 0.18, 'sine', 0.075);
+    tone(220, 0.13, 0.24, 'sine', 0.067);
   },
   star(): void {
     [784, 988, 1175, 1568].forEach((frequency, index) => {
-      tone(frequency, index * 0.07, 0.28, 'sine', 0.05);
+      tone(frequency, index * 0.07, 0.28, 'sine', 0.075);
     });
   },
 };

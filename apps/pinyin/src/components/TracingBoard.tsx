@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
+import { TRACE_GLYPHS } from '../data/traceGlyphs';
 import { sfx } from '../lib/sfx';
 import { speak, unlockSpeech } from '../lib/speech';
 import { Icon } from './Icon';
@@ -9,6 +10,8 @@ const H = 300;
 const LINES = [38, 86, 198, 264];
 const BASELINE = LINES[2];
 const FONT_SIZE = 220;
+const PEN_WIDTH = 12;
+const GUIDE_COLOR = 'rgba(129, 104, 232, 0.24)';
 const PASS_COVERAGE = 0.6;
 const REVIEW_DELAY_MS = 1200;
 
@@ -21,7 +24,7 @@ type Stroke = Point[];
 
 function pinyinFont(): string {
   const family =
-    getComputedStyle(document.documentElement).getPropertyValue('--font-pinyin').trim() || 'sans-serif';
+    getComputedStyle(document.documentElement).getPropertyValue('--font-trace').trim() || 'sans-serif';
   return `900 ${FONT_SIZE}px ${family}`;
 }
 
@@ -45,15 +48,36 @@ function drawBase(ctx: CanvasRenderingContext2D, pinyin: string) {
     ctx.stroke();
   }
   ctx.setLineDash([]);
-  ctx.font = pinyinFont();
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = 'rgba(129, 104, 232, 0.12)';
-  ctx.fillText(pinyin, W / 2, BASELINE);
-  ctx.strokeStyle = 'rgba(129, 104, 232, 0.4)';
-  ctx.lineWidth = 2.5;
-  ctx.setLineDash([6, 6]);
-  ctx.strokeText(pinyin, W / 2, BASELINE);
+  const glyph = TRACE_GLYPHS[pinyin];
+  if (!glyph) {
+    // Future characters without stroke data still get a light letter guide.
+    ctx.font = pinyinFont();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = 'rgba(129, 104, 232, 0.12)';
+    ctx.fillText(pinyin, W / 2, BASELINE);
+    ctx.restore();
+    return;
+  }
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = PEN_WIDTH;
+  ctx.strokeStyle = GUIDE_COLOR;
+  ctx.fillStyle = GUIDE_COLOR;
+  ctx.beginPath();
+  for (const path of glyph.paths) {
+    ctx.moveTo(path[0][0], path[0][1]);
+    for (let index = 1; index < path.length; index += 1) {
+      ctx.lineTo(path[index][0], path[index][1]);
+    }
+  }
+  ctx.stroke();
+  ctx.beginPath();
+  for (const dot of glyph.dots) {
+    ctx.moveTo(dot[0] + PEN_WIDTH / 2, dot[1]);
+    ctx.arc(dot[0], dot[1], PEN_WIDTH / 2, 0, Math.PI * 2);
+  }
+  ctx.fill();
   ctx.restore();
 }
 
@@ -63,11 +87,11 @@ function drawStrokes(ctx: CanvasRenderingContext2D, strokes: Stroke[]) {
   ctx.lineJoin = 'round';
   ctx.strokeStyle = '#6b4ce6';
   ctx.fillStyle = '#6b4ce6';
-  ctx.lineWidth = 12;
+  ctx.lineWidth = PEN_WIDTH;
   for (const stroke of strokes) {
     if (stroke.length === 1) {
       ctx.beginPath();
-      ctx.arc(stroke[0].x, stroke[0].y, 6, 0, Math.PI * 2);
+      ctx.arc(stroke[0].x, stroke[0].y, PEN_WIDTH / 2, 0, Math.PI * 2);
       ctx.fill();
       continue;
     }
@@ -92,11 +116,32 @@ function traceCoverage(pinyin: string, strokes: Stroke[]): number {
   const inkedCtx = inked.getContext('2d');
   if (!targetCtx || !inkedCtx) return 0;
 
-  targetCtx.font = pinyinFont();
-  targetCtx.textAlign = 'center';
-  targetCtx.textBaseline = 'alphabetic';
+  const glyph = TRACE_GLYPHS[pinyin];
+  targetCtx.strokeStyle = '#000';
   targetCtx.fillStyle = '#000';
-  targetCtx.fillText(pinyin, W / 2, BASELINE);
+  targetCtx.lineCap = 'round';
+  targetCtx.lineJoin = 'round';
+  targetCtx.lineWidth = 40;
+  if (glyph) {
+    for (const path of glyph.paths) {
+      targetCtx.beginPath();
+      targetCtx.moveTo(path[0][0], path[0][1]);
+      for (let index = 1; index < path.length; index += 1) {
+        targetCtx.lineTo(path[index][0], path[index][1]);
+      }
+      targetCtx.stroke();
+    }
+    for (const dot of glyph.dots) {
+      targetCtx.beginPath();
+      targetCtx.arc(dot[0], dot[1], 20, 0, Math.PI * 2);
+      targetCtx.fill();
+    }
+  } else {
+    targetCtx.font = pinyinFont();
+    targetCtx.textAlign = 'center';
+    targetCtx.textBaseline = 'alphabetic';
+    targetCtx.fillText(pinyin, W / 2, BASELINE);
+  }
   const targetData = targetCtx.getImageData(0, 0, W, H).data;
 
   inkedCtx.lineCap = 'round';
