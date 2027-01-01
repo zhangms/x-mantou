@@ -292,11 +292,11 @@ export function BlendPage({ onBlend }: BlendPageProps) {
                 type="button"
                 className={`blend-tile${blend.id === current.id ? ' is-current' : ''}`}
                 aria-current={blend.id === current.id ? 'true' : undefined}
-                aria-label={`${blend.syllable}，${BLEND_WORDS[blend.syllable] ?? blend.word}`}
+                aria-label={`${blend.syllable}，${blend.char}`}
                 onClick={() => chooseBlend(blend.id)}
               >
                 <span className="blend-tile-word" aria-hidden="true">
-                  {BLEND_WORDS[blend.syllable] ?? blend.word}
+                  {blend.char}
                 </span>
                 <span className="blend-tile-syllable" aria-hidden="true">
                   {blend.syllable}
