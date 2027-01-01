@@ -17,10 +17,11 @@ import { stopSpeech, unlockSpeech } from '../lib/speech';
 
 interface MapPageProps {
   learned: Set<string>;
+  unlockAll: boolean;
   onComplete: (id: string) => void;
 }
 
-export function MapPage({ learned, onComplete }: MapPageProps) {
+export function MapPage({ learned, unlockAll, onComplete }: MapPageProps) {
   const currentIndex = findCurrentLevelIndex(learned);
   const allCleared = currentIndex === -1;
   const currentLevel = LEVELS[currentIndex >= 0 ? currentIndex : TOTAL_LEVELS - 1];
@@ -61,7 +62,7 @@ export function MapPage({ learned, onComplete }: MapPageProps) {
     const level = LEVELS[index];
     if (!level) return;
     const current = findCurrentLevelIndex(learned);
-    if (!isLevelUnlocked(level, learned, current)) {
+    if (!unlockAll && !isLevelUnlocked(level, learned, current)) {
       sfx.tap();
       setToast(`先通过第 ${current + 1} 关才能解锁哦`);
       return;
@@ -149,6 +150,7 @@ export function MapPage({ learned, onComplete }: MapPageProps) {
             levels={LEVELS}
             learned={learned}
             currentIndex={currentIndex}
+            unlockAll={unlockAll}
             focusRequest={focusRequest}
             travelRequest={travelRequest}
             onLevelSelect={openLevel}
@@ -165,7 +167,7 @@ export function MapPage({ learned, onComplete }: MapPageProps) {
                 <ul>
                   {LEVELS.slice(tab.start, tab.end + 1).map((level) => {
                     const cleared = learned.has(level.id);
-                    const unlocked = isLevelUnlocked(level, learned, currentIndex);
+                    const unlocked = unlockAll || isLevelUnlocked(level, learned, currentIndex);
                     return (
                       <li key={level.id}>
                         <button
@@ -363,7 +365,7 @@ export function MapPage({ learned, onComplete }: MapPageProps) {
           key={activeLevel.id}
           level={activeLevel}
           isCleared={learned.has(activeLevel.id)}
-          nextUnlocked={isNextLevelUnlocked(activeLevel, learned)}
+          nextUnlocked={unlockAll || isNextLevelUnlocked(activeLevel, learned)}
           allCleared={allCleared}
           onClose={() => setActiveIndex(null)}
           onComplete={handleComplete}

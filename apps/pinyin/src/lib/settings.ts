@@ -11,6 +11,7 @@ export interface SettingsState {
   speechSpeed: SpeechSpeed;
   soundEnabled: boolean;
   themeMode: ThemeMode;
+  unlockAll: boolean;
 }
 
 export const SPEECH_SCALE: Record<SpeechSpeed, number> = {
@@ -42,7 +43,9 @@ function parseSettings(raw: string, defaults: SettingsState): SettingsState {
     record.themeMode === 'candy' || record.themeMode === 'space'
       ? record.themeMode
       : defaults.themeMode;
-  return { speechSpeed, soundEnabled, themeMode };
+  const unlockAll =
+    typeof record.unlockAll === 'boolean' ? record.unlockAll : defaults.unlockAll;
+  return { speechSpeed, soundEnabled, themeMode, unlockAll };
 }
 
 function loadSettings(): SettingsState {
@@ -50,6 +53,7 @@ function loadSettings(): SettingsState {
     speechSpeed: 'slow',
     soundEnabled: true,
     themeMode: legacyThemeMode(),
+    unlockAll: false,
   };
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);

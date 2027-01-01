@@ -8,6 +8,7 @@ interface GameMapProps {
   levels: LevelDef[];
   learned: Set<string>;
   currentIndex: number;
+  unlockAll: boolean;
   focusRequest: { index: number; key: number };
   travelRequest: { from: number; to: number; key: number };
   onLevelSelect: (index: number) => void;
@@ -984,6 +985,7 @@ export function GameMap({
   levels,
   learned,
   currentIndex,
+  unlockAll,
   focusRequest,
   travelRequest,
   onLevelSelect,
@@ -1002,7 +1004,10 @@ export function GameMap({
   const onErrorRef = useRef(onError);
   const learnedRef = useRef(learned);
   const currentIndexRef = useRef(currentIndex);
-  const updateNodesRef = useRef<((nextLearned: Set<string>, nextCurrent: number) => void) | null>(null);
+  const unlockAllRef = useRef(unlockAll);
+  const updateNodesRef = useRef<
+    ((nextLearned: Set<string>, nextCurrent: number, nextUnlockAll: boolean) => void) | null
+  >(null);
   const focusOnRef = useRef<((index: number) => void) | null>(null);
   const travelOnRef = useRef<((from: number, to: number) => void) | null>(null);
 
@@ -1011,6 +1016,7 @@ export function GameMap({
   onErrorRef.current = onError;
   learnedRef.current = learned;
   currentIndexRef.current = currentIndex;
+  unlockAllRef.current = unlockAll;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -2103,12 +2109,16 @@ export function GameMap({
     let activeNodeGroup: THREE.Group | null = null;
 
     // --- State updates ----------------------------------------------------
-    const updateNodes = (nextLearned: Set<string>, nextCurrent: number) => {
+    const updateNodes = (
+      nextLearned: Set<string>,
+      nextCurrent: number,
+      nextUnlockAll: boolean,
+    ) => {
       nodes.forEach((node, index) => {
         const level = levels[index];
         const state: NodeState = nextLearned.has(level.id)
           ? 'cleared'
-          : index === nextCurrent
+          : nextUnlockAll || index === nextCurrent
             ? 'current'
             : 'locked';
         if (node.state === state) return;
@@ -2606,7 +2616,7 @@ export function GameMap({
     };
     frameId = window.requestAnimationFrame(renderFrame);
 
-    updateNodes(learnedRef.current, currentIndexRef.current);
+    updateNodes(learnedRef.current, currentIndexRef.current, unlockAllRef.current);
 
     return () => {
       window.cancelAnimationFrame(frameId);
@@ -2635,8 +2645,8 @@ export function GameMap({
   }, [levels]);
 
   useEffect(() => {
-    updateNodesRef.current?.(learned, currentIndex);
-  }, [learned, currentIndex]);
+    updateNodesRef.current?.(learned, currentIndex, unlockAll);
+  }, [learned, currentIndex, unlockAll]);
 
   useEffect(() => {
     focusOnRef.current?.(focusRequest.index);

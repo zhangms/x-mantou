@@ -224,6 +224,10 @@
   --tile-final-bg-2: #ffc2dd;
   --tile-final-ink: #b0155a;
   --tile-final-shadow: #ff8abd;
+  --tile-medial-bg: #d9f6ff;
+  --tile-medial-bg-2: #b8ecff;
+  --tile-medial-ink: #0b5f85;
+  --tile-medial-shadow: #8fd9f5;
   --tile-result-bg: #fff2c9;
   --tile-result-bg-2: #ffe3a0;
   --tile-result-ink: #8a5600;
@@ -569,6 +573,10 @@
   --tile-final-bg-2: #34103f;
   --tile-final-ink: #ffc2e2;
   --tile-final-shadow: #3a104e;
+  --tile-medial-bg: #1b3b63;
+  --tile-medial-bg-2: #102447;
+  --tile-medial-ink: #bfe9ff;
+  --tile-medial-shadow: #0b2142;
   --tile-result-bg: #3a2d6b;
   --tile-result-bg-2: #21194a;
   --tile-result-ink: #ffe0a3;

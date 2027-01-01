@@ -106,6 +106,20 @@ export function App() {
 
   useEffect(() => stopSpeech, [view]);
 
+  // Developer-only switch: call `__pinyinUnlockAll()` in the console (no UI).
+  useEffect(() => {
+    type DevWindow = Window & { __pinyinUnlockAll?: (enabled?: boolean) => void };
+    const devWindow = window as DevWindow;
+    devWindow.__pinyinUnlockAll = (enabled) => {
+      updateSettings({
+        unlockAll: typeof enabled === 'boolean' ? enabled : !settings.unlockAll,
+      });
+    };
+    return () => {
+      delete devWindow.__pinyinUnlockAll;
+    };
+  }, [settings.unlockAll, updateSettings]);
+
   // Android hardware/gesture back: close dialogs, leave sub pages, then exit.
   useEffect(() => {
     type BackWindow = Window & { __pinyinHandleBack?: () => boolean };
@@ -246,7 +260,11 @@ export function App() {
               hidden={!isActive}
             >
               {item.id === 'map' && (
-                <MapPage learned={progress.learned} onComplete={progress.markLearned} />
+                <MapPage
+                  learned={progress.learned}
+                  unlockAll={settings.unlockAll}
+                  onComplete={progress.markLearned}
+                />
               )}
               {item.id === 'tone' && <TonePage />}
               {item.id === 'blend' && <BlendPage onBlend={() => recordBlend()} />}

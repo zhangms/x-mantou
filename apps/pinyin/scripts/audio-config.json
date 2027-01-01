@@ -15,6 +15,54 @@
   },
   "clips": [
     {
+      "key": "a",
+      "group": "pinyin",
+      "subgroup": "韵母",
+      "pinyin": [
+        "a1"
+      ]
+    },
+    {
+      "key": "o",
+      "group": "pinyin",
+      "subgroup": "韵母",
+      "pinyin": [
+        "wo1"
+      ]
+    },
+    {
+      "key": "e",
+      "group": "pinyin",
+      "subgroup": "韵母",
+      "pinyin": [
+        "e1"
+      ]
+    },
+    {
+      "key": "i",
+      "group": "pinyin",
+      "subgroup": "韵母",
+      "pinyin": [
+        "yi1"
+      ]
+    },
+    {
+      "key": "u",
+      "group": "pinyin",
+      "subgroup": "韵母",
+      "pinyin": [
+        "wu1"
+      ]
+    },
+    {
+      "key": "ü",
+      "group": "pinyin",
+      "subgroup": "韵母",
+      "pinyin": [
+        "yu1"
+      ]
+    },
+    {
       "key": "b",
       "group": "pinyin",
       "subgroup": "声母",
@@ -199,54 +247,6 @@
       ]
     },
     {
-      "key": "a",
-      "group": "pinyin",
-      "subgroup": "韵母",
-      "pinyin": [
-        "a1"
-      ]
-    },
-    {
-      "key": "o",
-      "group": "pinyin",
-      "subgroup": "韵母",
-      "pinyin": [
-        "wo1"
-      ]
-    },
-    {
-      "key": "e",
-      "group": "pinyin",
-      "subgroup": "韵母",
-      "pinyin": [
-        "e1"
-      ]
-    },
-    {
-      "key": "i",
-      "group": "pinyin",
-      "subgroup": "韵母",
-      "pinyin": [
-        "yi1"
-      ]
-    },
-    {
-      "key": "u",
-      "group": "pinyin",
-      "subgroup": "韵母",
-      "pinyin": [
-        "wu1"
-      ]
-    },
-    {
-      "key": "ü",
-      "group": "pinyin",
-      "subgroup": "韵母",
-      "pinyin": [
-        "yu1"
-      ]
-    },
-    {
       "key": "ai",
       "group": "pinyin",
       "subgroup": "韵母",
@@ -387,7 +387,7 @@
       "group": "pinyin",
       "subgroup": "韵母",
       "pinyin": [
-        "weng1"
+        "ong1"
       ]
     },
     {
@@ -518,302 +518,493 @@
         "ying1"
       ]
     },
-    {
-      "key": "ā",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "a1"
-      ]
-    },
-    {
-      "key": "à",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "a4"
-      ]
-    },
-    {
-      "key": "ó",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "wo2"
-      ]
-    },
-    {
-      "key": "ǎ",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "a3"
-      ]
-    },
-    {
-      "key": "ù",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "wu4"
-      ]
-    },
-    {
-      "key": "ǐ",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "yi3"
-      ]
-    },
-    {
-      "key": "í",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "yi2"
-      ]
-    },
-    {
-      "key": "ē",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "e1"
-      ]
-    },
-    {
-      "key": "ǔ",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "wu3"
-      ]
-    },
-    {
-      "key": "ī",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "yi1"
-      ]
-    },
-    {
-      "key": "ū",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "wu1"
-      ]
-    },
-    {
-      "key": "è",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "e4"
-      ]
-    },
-    {
-      "key": "ēi",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "ei1"
-      ]
-    },
-    {
-      "key": "uǐ",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "wei3"
-      ]
-    },
-    {
-      "key": "ǎo",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "ao3"
-      ]
-    },
-    {
-      "key": "āo",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "ao1"
-      ]
-    },
-    {
-      "key": "òu",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "ou4"
-      ]
-    },
-    {
-      "key": "óu",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "ou2"
-      ]
-    },
-    {
-      "key": "ǒu",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "ou3"
-      ]
-    },
-    {
-      "key": "iú",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "you2"
-      ]
-    },
-    {
-      "key": "iù",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "you4"
-      ]
-    },
-    {
-      "key": "ié",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "ye2"
-      ]
-    },
-    {
-      "key": "ān",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "an1"
-      ]
-    },
-    {
-      "key": "àn",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "an4"
-      ]
-    },
-    {
-      "key": "án",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "an2"
-      ]
-    },
-    {
-      "key": "én",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "en2"
-      ]
-    },
-    {
-      "key": "īn",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "yin1"
-      ]
-    },
-    {
-      "key": "áng",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "ang2"
-      ]
-    },
-    {
-      "key": "àng",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "ang4"
-      ]
-    },
-    {
-      "key": "ēng",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "weng1"
-      ]
-    },
-    {
-      "key": "ěng",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "weng3"
-      ]
-    },
-    {
-      "key": "īng",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "ying1"
-      ]
-    },
-    {
-      "key": "ōng",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "yong1"
-      ]
-    },
-    {
-      "key": "óng",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "yong2"
-      ]
-    },
-    {
-      "key": "òng",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "yong4"
-      ]
-    },
-    {
-      "key": "ǜ",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "yu4"
-      ]
-    },
-    {
-      "key": "üé",
-      "group": "pinyin",
-      "subgroup": "带调韵母（拼一拼）",
-      "pinyin": [
-        "yue2"
-      ]
-    },
+    { "key": "ā", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["a1"] },
+    { "key": "á", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["a2"] },
+    { "key": "ǎ", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["a3"] },
+    { "key": "à", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["a4"] },
+    { "key": "ō", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["o1"] },
+    { "key": "ó", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["o2"] },
+    { "key": "ǒ", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["o3"] },
+    { "key": "ò", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["o4"] },
+    { "key": "ē", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["e1"] },
+    { "key": "é", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["e2"] },
+    { "key": "ě", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["e3"] },
+    { "key": "è", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["e4"] },
+    { "key": "ī", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["i1"] },
+    { "key": "í", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["i2"] },
+    { "key": "ǐ", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["i3"] },
+    { "key": "ì", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["i4"] },
+    { "key": "ū", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["u1"] },
+    { "key": "ú", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["u2"] },
+    { "key": "ǔ", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["u3"] },
+    { "key": "ù", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["u4"] },
+    { "key": "ǖ", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["v1"] },
+    { "key": "ǘ", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["v2"] },
+    { "key": "ǚ", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["v3"] },
+    { "key": "ǜ", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["v4"] },
+    { "key": "āi", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ai1"] },
+    { "key": "ái", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ai2"] },
+    { "key": "ǎi", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ai3"] },
+    { "key": "ài", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ai4"] },
+    { "key": "ēi", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ei1"] },
+    { "key": "éi", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ei2"] },
+    { "key": "ěi", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ei3"] },
+    { "key": "èi", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ei4"] },
+    { "key": "uī", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ui1"] },
+    { "key": "uí", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ui2"] },
+    { "key": "uǐ", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ui3"] },
+    { "key": "uì", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ui4"] },
+    { "key": "āo", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ao1"] },
+    { "key": "áo", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ao2"] },
+    { "key": "ǎo", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ao3"] },
+    { "key": "ào", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ao4"] },
+    { "key": "ōu", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ou1"] },
+    { "key": "óu", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ou2"] },
+    { "key": "ǒu", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ou3"] },
+    { "key": "òu", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ou4"] },
+    { "key": "iū", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["iu1"] },
+    { "key": "iú", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["iu2"] },
+    { "key": "iǔ", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["iu3"] },
+    { "key": "iù", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["iu4"] },
+    { "key": "iē", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ie1"] },
+    { "key": "ié", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ie2"] },
+    { "key": "iě", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ie3"] },
+    { "key": "iè", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ie4"] },
+    { "key": "üē", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ve1"] },
+    { "key": "üé", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ve2"] },
+    { "key": "üě", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ve3"] },
+    { "key": "üè", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ve4"] },
+    { "key": "ēr", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["er1"] },
+    { "key": "ér", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["er2"] },
+    { "key": "ěr", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["er3"] },
+    { "key": "èr", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["er4"] },
+    { "key": "ān", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["an1"] },
+    { "key": "án", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["an2"] },
+    { "key": "ǎn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["an3"] },
+    { "key": "àn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["an4"] },
+    { "key": "ēn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["en1"] },
+    { "key": "én", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["en2"] },
+    { "key": "ěn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["en3"] },
+    { "key": "èn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["en4"] },
+    { "key": "īn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["in1"] },
+    { "key": "ín", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["in2"] },
+    { "key": "ǐn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["in3"] },
+    { "key": "ìn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["in4"] },
+    { "key": "ūn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["un1"] },
+    { "key": "ún", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["un2"] },
+    { "key": "ǔn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["un3"] },
+    { "key": "ùn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["un4"] },
+    { "key": "ǖn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["vn1"] },
+    { "key": "ǘn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["vn2"] },
+    { "key": "ǚn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["vn3"] },
+    { "key": "ǜn", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["vn4"] },
+    { "key": "āng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ang1"] },
+    { "key": "áng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ang2"] },
+    { "key": "ǎng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ang3"] },
+    { "key": "àng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ang4"] },
+    { "key": "ēng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["eng1"] },
+    { "key": "éng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["eng2"] },
+    { "key": "ěng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["eng3"] },
+    { "key": "èng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["eng4"] },
+    { "key": "īng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ing1"] },
+    { "key": "íng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ing2"] },
+    { "key": "ǐng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ing3"] },
+    { "key": "ìng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ing4"] },
+    { "key": "ōng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ong1"] },
+    { "key": "óng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ong2"] },
+    { "key": "ǒng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ong3"] },
+    { "key": "òng", "group": "pinyin", "subgroup": "带调韵母", "pinyin": ["ong4"] },
+    { "key": "bā", "group": "pinyin", "subgroup": "音节", "pinyin": ["ba1"] },
+    { "key": "bái", "group": "pinyin", "subgroup": "音节", "pinyin": ["bai2"] },
+    { "key": "bàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["ban4"] },
+    { "key": "bāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["bang1"] },
+    { "key": "bāo", "group": "pinyin", "subgroup": "音节", "pinyin": ["bao1"] },
+    { "key": "bèi", "group": "pinyin", "subgroup": "音节", "pinyin": ["bei4"] },
+    { "key": "běn", "group": "pinyin", "subgroup": "音节", "pinyin": ["ben3"] },
+    { "key": "bèng", "group": "pinyin", "subgroup": "音节", "pinyin": ["beng4"] },
+    { "key": "bǐ", "group": "pinyin", "subgroup": "音节", "pinyin": ["bi3"] },
+    { "key": "biān", "group": "pinyin", "subgroup": "音节", "pinyin": ["bian1"] },
+    { "key": "biǎo", "group": "pinyin", "subgroup": "音节", "pinyin": ["biao3"] },
+    { "key": "bié", "group": "pinyin", "subgroup": "音节", "pinyin": ["bie2"] },
+    { "key": "bīn", "group": "pinyin", "subgroup": "音节", "pinyin": ["bin1"] },
+    { "key": "bǐng", "group": "pinyin", "subgroup": "音节", "pinyin": ["bing3"] },
+    { "key": "bó", "group": "pinyin", "subgroup": "音节", "pinyin": ["bo2"] },
+    { "key": "bǔ", "group": "pinyin", "subgroup": "音节", "pinyin": ["bu3"] },
+    { "key": "cā", "group": "pinyin", "subgroup": "音节", "pinyin": ["ca1"] },
+    { "key": "cái", "group": "pinyin", "subgroup": "音节", "pinyin": ["cai2"] },
+    { "key": "càn", "group": "pinyin", "subgroup": "音节", "pinyin": ["can4"] },
+    { "key": "cāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["cang1"] },
+    { "key": "cǎo", "group": "pinyin", "subgroup": "音节", "pinyin": ["cao3"] },
+    { "key": "cè", "group": "pinyin", "subgroup": "音节", "pinyin": ["ce4"] },
+    { "key": "cén", "group": "pinyin", "subgroup": "音节", "pinyin": ["cen2"] },
+    { "key": "céng", "group": "pinyin", "subgroup": "音节", "pinyin": ["ceng2"] },
+    { "key": "chā", "group": "pinyin", "subgroup": "音节", "pinyin": ["cha1"] },
+    { "key": "chāi", "group": "pinyin", "subgroup": "音节", "pinyin": ["chai1"] },
+    { "key": "chǎn", "group": "pinyin", "subgroup": "音节", "pinyin": ["chan3"] },
+    { "key": "chǎng", "group": "pinyin", "subgroup": "音节", "pinyin": ["chang3"] },
+    { "key": "chāo", "group": "pinyin", "subgroup": "音节", "pinyin": ["chao1"] },
+    { "key": "chē", "group": "pinyin", "subgroup": "音节", "pinyin": ["che1"] },
+    { "key": "chén", "group": "pinyin", "subgroup": "音节", "pinyin": ["chen2"] },
+    { "key": "chéng", "group": "pinyin", "subgroup": "音节", "pinyin": ["cheng2"] },
+    { "key": "chǐ", "group": "pinyin", "subgroup": "音节", "pinyin": ["chi3"] },
+    { "key": "chōng", "group": "pinyin", "subgroup": "音节", "pinyin": ["chong1"] },
+    { "key": "chóu", "group": "pinyin", "subgroup": "音节", "pinyin": ["chou2"] },
+    { "key": "chū", "group": "pinyin", "subgroup": "音节", "pinyin": ["chu1"] },
+    { "key": "chuāi", "group": "pinyin", "subgroup": "音节", "pinyin": ["chuai1"] },
+    { "key": "chuān", "group": "pinyin", "subgroup": "音节", "pinyin": ["chuan1"] },
+    { "key": "chuǎng", "group": "pinyin", "subgroup": "音节", "pinyin": ["chuang3"] },
+    { "key": "chuī", "group": "pinyin", "subgroup": "音节", "pinyin": ["chui1"] },
+    { "key": "chún", "group": "pinyin", "subgroup": "音节", "pinyin": ["chun2"] },
+    { "key": "chuò", "group": "pinyin", "subgroup": "音节", "pinyin": ["chuo4"] },
+    { "key": "cǐ", "group": "pinyin", "subgroup": "音节", "pinyin": ["ci3"] },
+    { "key": "cóng", "group": "pinyin", "subgroup": "音节", "pinyin": ["cong2"] },
+    { "key": "còu", "group": "pinyin", "subgroup": "音节", "pinyin": ["cou4"] },
+    { "key": "cù", "group": "pinyin", "subgroup": "音节", "pinyin": ["cu4"] },
+    { "key": "cuàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["cuan4"] },
+    { "key": "cuì", "group": "pinyin", "subgroup": "音节", "pinyin": ["cui4"] },
+    { "key": "cùn", "group": "pinyin", "subgroup": "音节", "pinyin": ["cun4"] },
+    { "key": "cuò", "group": "pinyin", "subgroup": "音节", "pinyin": ["cuo4"] },
+    { "key": "dà", "group": "pinyin", "subgroup": "音节", "pinyin": ["da4"] },
+    { "key": "dǎi", "group": "pinyin", "subgroup": "音节", "pinyin": ["dai3"] },
+    { "key": "dān", "group": "pinyin", "subgroup": "音节", "pinyin": ["dan1"] },
+    { "key": "dāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["dang1"] },
+    { "key": "dāo", "group": "pinyin", "subgroup": "音节", "pinyin": ["dao1"] },
+    { "key": "dé", "group": "pinyin", "subgroup": "音节", "pinyin": ["de2"] },
+    { "key": "děi", "group": "pinyin", "subgroup": "音节", "pinyin": ["dei3"] },
+    { "key": "dèng", "group": "pinyin", "subgroup": "音节", "pinyin": ["deng4"] },
+    { "key": "dì", "group": "pinyin", "subgroup": "音节", "pinyin": ["di4"] },
+    { "key": "diàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["dian4"] },
+    { "key": "diāo", "group": "pinyin", "subgroup": "音节", "pinyin": ["diao1"] },
+    { "key": "dié", "group": "pinyin", "subgroup": "音节", "pinyin": ["die2"] },
+    { "key": "dīng", "group": "pinyin", "subgroup": "音节", "pinyin": ["ding1"] },
+    { "key": "diū", "group": "pinyin", "subgroup": "音节", "pinyin": ["diu1"] },
+    { "key": "dōng", "group": "pinyin", "subgroup": "音节", "pinyin": ["dong1"] },
+    { "key": "dòu", "group": "pinyin", "subgroup": "音节", "pinyin": ["dou4"] },
+    { "key": "dù", "group": "pinyin", "subgroup": "音节", "pinyin": ["du4"] },
+    { "key": "duàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["duan4"] },
+    { "key": "duì", "group": "pinyin", "subgroup": "音节", "pinyin": ["dui4"] },
+    { "key": "dūn", "group": "pinyin", "subgroup": "音节", "pinyin": ["dun1"] },
+    { "key": "duō", "group": "pinyin", "subgroup": "音节", "pinyin": ["duo1"] },
+    { "key": "fá", "group": "pinyin", "subgroup": "音节", "pinyin": ["fa2"] },
+    { "key": "fán", "group": "pinyin", "subgroup": "音节", "pinyin": ["fan2"] },
+    { "key": "fāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["fang1"] },
+    { "key": "fēi", "group": "pinyin", "subgroup": "音节", "pinyin": ["fei1"] },
+    { "key": "fēn", "group": "pinyin", "subgroup": "音节", "pinyin": ["fen1"] },
+    { "key": "fēng", "group": "pinyin", "subgroup": "音节", "pinyin": ["feng1"] },
+    { "key": "fó", "group": "pinyin", "subgroup": "音节", "pinyin": ["fo2"] },
+    { "key": "fǒu", "group": "pinyin", "subgroup": "音节", "pinyin": ["fou3"] },
+    { "key": "fū", "group": "pinyin", "subgroup": "音节", "pinyin": ["fu1"] },
+    { "key": "gà", "group": "pinyin", "subgroup": "音节", "pinyin": ["ga4"] },
+    { "key": "gài", "group": "pinyin", "subgroup": "音节", "pinyin": ["gai4"] },
+    { "key": "gàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["gan4"] },
+    { "key": "gāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["gang1"] },
+    { "key": "gào", "group": "pinyin", "subgroup": "音节", "pinyin": ["gao4"] },
+    { "key": "gè", "group": "pinyin", "subgroup": "音节", "pinyin": ["ge4"] },
+    { "key": "gěi", "group": "pinyin", "subgroup": "音节", "pinyin": ["gei3"] },
+    { "key": "gēn", "group": "pinyin", "subgroup": "音节", "pinyin": ["gen1"] },
+    { "key": "gēng", "group": "pinyin", "subgroup": "音节", "pinyin": ["geng1"] },
+    { "key": "gōng", "group": "pinyin", "subgroup": "音节", "pinyin": ["gong1"] },
+    { "key": "gōu", "group": "pinyin", "subgroup": "音节", "pinyin": ["gou1"] },
+    { "key": "gǔ", "group": "pinyin", "subgroup": "音节", "pinyin": ["gu3"] },
+    { "key": "guā", "group": "pinyin", "subgroup": "音节", "pinyin": ["gua1"] },
+    { "key": "guāi", "group": "pinyin", "subgroup": "音节", "pinyin": ["guai1"] },
+    { "key": "guān", "group": "pinyin", "subgroup": "音节", "pinyin": ["guan1"] },
+    { "key": "guǎng", "group": "pinyin", "subgroup": "音节", "pinyin": ["guang3"] },
+    { "key": "guī", "group": "pinyin", "subgroup": "音节", "pinyin": ["gui1"] },
+    { "key": "gùn", "group": "pinyin", "subgroup": "音节", "pinyin": ["gun4"] },
+    { "key": "guò", "group": "pinyin", "subgroup": "音节", "pinyin": ["guo4"] },
+    { "key": "hā", "group": "pinyin", "subgroup": "音节", "pinyin": ["ha1"] },
+    { "key": "hài", "group": "pinyin", "subgroup": "音节", "pinyin": ["hai4"] },
+    { "key": "hàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["han4"] },
+    { "key": "hāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["hang1"] },
+    { "key": "hào", "group": "pinyin", "subgroup": "音节", "pinyin": ["hao4"] },
+    { "key": "hé", "group": "pinyin", "subgroup": "音节", "pinyin": ["he2"] },
+    { "key": "hēi", "group": "pinyin", "subgroup": "音节", "pinyin": ["hei1"] },
+    { "key": "hěn", "group": "pinyin", "subgroup": "音节", "pinyin": ["hen3"] },
+    { "key": "héng", "group": "pinyin", "subgroup": "音节", "pinyin": ["heng2"] },
+    { "key": "hóng", "group": "pinyin", "subgroup": "音节", "pinyin": ["hong2"] },
+    { "key": "hòu", "group": "pinyin", "subgroup": "音节", "pinyin": ["hou4"] },
+    { "key": "hù", "group": "pinyin", "subgroup": "音节", "pinyin": ["hu4"] },
+    { "key": "huà", "group": "pinyin", "subgroup": "音节", "pinyin": ["hua4"] },
+    { "key": "huái", "group": "pinyin", "subgroup": "音节", "pinyin": ["huai2"] },
+    { "key": "huàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["huan4"] },
+    { "key": "huāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["huang1"] },
+    { "key": "huì", "group": "pinyin", "subgroup": "音节", "pinyin": ["hui4"] },
+    { "key": "hūn", "group": "pinyin", "subgroup": "音节", "pinyin": ["hun1"] },
+    { "key": "huǒ", "group": "pinyin", "subgroup": "音节", "pinyin": ["huo3"] },
+    { "key": "jǐ", "group": "pinyin", "subgroup": "音节", "pinyin": ["ji3"] },
+    { "key": "jiā", "group": "pinyin", "subgroup": "音节", "pinyin": ["jia1"] },
+    { "key": "jiàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["jian4"] },
+    { "key": "jiāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["jiang1"] },
+    { "key": "jiào", "group": "pinyin", "subgroup": "音节", "pinyin": ["jiao4"] },
+    { "key": "jiè", "group": "pinyin", "subgroup": "音节", "pinyin": ["jie4"] },
+    { "key": "jīn", "group": "pinyin", "subgroup": "音节", "pinyin": ["jin1"] },
+    { "key": "jǐng", "group": "pinyin", "subgroup": "音节", "pinyin": ["jing3"] },
+    { "key": "jiǒng", "group": "pinyin", "subgroup": "音节", "pinyin": ["jiong3"] },
+    { "key": "jiǔ", "group": "pinyin", "subgroup": "音节", "pinyin": ["jiu3"] },
+    { "key": "jù", "group": "pinyin", "subgroup": "音节", "pinyin": ["ju4"] },
+    { "key": "juàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["juan4"] },
+    { "key": "jué", "group": "pinyin", "subgroup": "音节", "pinyin": ["jue2"] },
+    { "key": "jūn", "group": "pinyin", "subgroup": "音节", "pinyin": ["jun1"] },
+    { "key": "kǎ", "group": "pinyin", "subgroup": "音节", "pinyin": ["ka3"] },
+    { "key": "kāi", "group": "pinyin", "subgroup": "音节", "pinyin": ["kai1"] },
+    { "key": "kān", "group": "pinyin", "subgroup": "音节", "pinyin": ["kan1"] },
+    { "key": "kàng", "group": "pinyin", "subgroup": "音节", "pinyin": ["kang4"] },
+    { "key": "kǎo", "group": "pinyin", "subgroup": "音节", "pinyin": ["kao3"] },
+    { "key": "kě", "group": "pinyin", "subgroup": "音节", "pinyin": ["ke3"] },
+    { "key": "kěn", "group": "pinyin", "subgroup": "音节", "pinyin": ["ken3"] },
+    { "key": "kēng", "group": "pinyin", "subgroup": "音节", "pinyin": ["keng1"] },
+    { "key": "kǒng", "group": "pinyin", "subgroup": "音节", "pinyin": ["kong3"] },
+    { "key": "kǒu", "group": "pinyin", "subgroup": "音节", "pinyin": ["kou3"] },
+    { "key": "kù", "group": "pinyin", "subgroup": "音节", "pinyin": ["ku4"] },
+    { "key": "kuā", "group": "pinyin", "subgroup": "音节", "pinyin": ["kua1"] },
+    { "key": "kuài", "group": "pinyin", "subgroup": "音节", "pinyin": ["kuai4"] },
+    { "key": "kuān", "group": "pinyin", "subgroup": "音节", "pinyin": ["kuan1"] },
+    { "key": "kuáng", "group": "pinyin", "subgroup": "音节", "pinyin": ["kuang2"] },
+    { "key": "kuī", "group": "pinyin", "subgroup": "音节", "pinyin": ["kui1"] },
+    { "key": "kùn", "group": "pinyin", "subgroup": "音节", "pinyin": ["kun4"] },
+    { "key": "kuò", "group": "pinyin", "subgroup": "音节", "pinyin": ["kuo4"] },
+    { "key": "lā", "group": "pinyin", "subgroup": "音节", "pinyin": ["la1"] },
+    { "key": "lái", "group": "pinyin", "subgroup": "音节", "pinyin": ["lai2"] },
+    { "key": "lán", "group": "pinyin", "subgroup": "音节", "pinyin": ["lan2"] },
+    { "key": "láng", "group": "pinyin", "subgroup": "音节", "pinyin": ["lang2"] },
+    { "key": "lǎo", "group": "pinyin", "subgroup": "音节", "pinyin": ["lao3"] },
+    { "key": "lè", "group": "pinyin", "subgroup": "音节", "pinyin": ["le4"] },
+    { "key": "lèi", "group": "pinyin", "subgroup": "音节", "pinyin": ["lei4"] },
+    { "key": "lěng", "group": "pinyin", "subgroup": "音节", "pinyin": ["leng3"] },
+    { "key": "lì", "group": "pinyin", "subgroup": "音节", "pinyin": ["li4"] },
+    { "key": "liǎ", "group": "pinyin", "subgroup": "音节", "pinyin": ["lia3"] },
+    { "key": "lián", "group": "pinyin", "subgroup": "音节", "pinyin": ["lian2"] },
+    { "key": "liáng", "group": "pinyin", "subgroup": "音节", "pinyin": ["liang2"] },
+    { "key": "liáo", "group": "pinyin", "subgroup": "音节", "pinyin": ["liao2"] },
+    { "key": "liè", "group": "pinyin", "subgroup": "音节", "pinyin": ["lie4"] },
+    { "key": "lín", "group": "pinyin", "subgroup": "音节", "pinyin": ["lin2"] },
+    { "key": "lìng", "group": "pinyin", "subgroup": "音节", "pinyin": ["ling4"] },
+    { "key": "liù", "group": "pinyin", "subgroup": "音节", "pinyin": ["liu4"] },
+    { "key": "lóng", "group": "pinyin", "subgroup": "音节", "pinyin": ["long2"] },
+    { "key": "lòu", "group": "pinyin", "subgroup": "音节", "pinyin": ["lou4"] },
+    { "key": "lú", "group": "pinyin", "subgroup": "音节", "pinyin": ["lu2"] },
+    { "key": "luǎn", "group": "pinyin", "subgroup": "音节", "pinyin": ["luan3"] },
+    { "key": "lún", "group": "pinyin", "subgroup": "音节", "pinyin": ["lun2"] },
+    { "key": "luó", "group": "pinyin", "subgroup": "音节", "pinyin": ["luo2"] },
+    { "key": "lǚ", "group": "pinyin", "subgroup": "音节", "pinyin": ["lv3"] },
+    { "key": "lüè", "group": "pinyin", "subgroup": "音节", "pinyin": ["lve4"] },
+    { "key": "mǎ", "group": "pinyin", "subgroup": "音节", "pinyin": ["ma3"] },
+    { "key": "mǎi", "group": "pinyin", "subgroup": "音节", "pinyin": ["mai3"] },
+    { "key": "màn", "group": "pinyin", "subgroup": "音节", "pinyin": ["man4"] },
+    { "key": "máng", "group": "pinyin", "subgroup": "音节", "pinyin": ["mang2"] },
+    { "key": "máo", "group": "pinyin", "subgroup": "音节", "pinyin": ["mao2"] },
+    { "key": "me", "group": "pinyin", "subgroup": "音节", "pinyin": ["me1"] },
+    { "key": "méi", "group": "pinyin", "subgroup": "音节", "pinyin": ["mei2"] },
+    { "key": "mén", "group": "pinyin", "subgroup": "音节", "pinyin": ["men2"] },
+    { "key": "méng", "group": "pinyin", "subgroup": "音节", "pinyin": ["meng2"] },
+    { "key": "mǐ", "group": "pinyin", "subgroup": "音节", "pinyin": ["mi3"] },
+    { "key": "miǎn", "group": "pinyin", "subgroup": "音节", "pinyin": ["mian3"] },
+    { "key": "miào", "group": "pinyin", "subgroup": "音节", "pinyin": ["miao4"] },
+    { "key": "miè", "group": "pinyin", "subgroup": "音节", "pinyin": ["mie4"] },
+    { "key": "mín", "group": "pinyin", "subgroup": "音节", "pinyin": ["min2"] },
+    { "key": "míng", "group": "pinyin", "subgroup": "音节", "pinyin": ["ming2"] },
+    { "key": "miù", "group": "pinyin", "subgroup": "音节", "pinyin": ["miu4"] },
+    { "key": "mò", "group": "pinyin", "subgroup": "音节", "pinyin": ["mo4"] },
+    { "key": "mǒu", "group": "pinyin", "subgroup": "音节", "pinyin": ["mou3"] },
+    { "key": "mù", "group": "pinyin", "subgroup": "音节", "pinyin": ["mu4"] },
+    { "key": "nà", "group": "pinyin", "subgroup": "音节", "pinyin": ["na4"] },
+    { "key": "nǎi", "group": "pinyin", "subgroup": "音节", "pinyin": ["nai3"] },
+    { "key": "nán", "group": "pinyin", "subgroup": "音节", "pinyin": ["nan2"] },
+    { "key": "náng", "group": "pinyin", "subgroup": "音节", "pinyin": ["nang2"] },
+    { "key": "nào", "group": "pinyin", "subgroup": "音节", "pinyin": ["nao4"] },
+    { "key": "nè", "group": "pinyin", "subgroup": "音节", "pinyin": ["ne4"] },
+    { "key": "nèi", "group": "pinyin", "subgroup": "音节", "pinyin": ["nei4"] },
+    { "key": "nèn", "group": "pinyin", "subgroup": "音节", "pinyin": ["nen4"] },
+    { "key": "néng", "group": "pinyin", "subgroup": "音节", "pinyin": ["neng2"] },
+    { "key": "ní", "group": "pinyin", "subgroup": "音节", "pinyin": ["ni2"] },
+    { "key": "nián", "group": "pinyin", "subgroup": "音节", "pinyin": ["nian2"] },
+    { "key": "niáng", "group": "pinyin", "subgroup": "音节", "pinyin": ["niang2"] },
+    { "key": "niǎo", "group": "pinyin", "subgroup": "音节", "pinyin": ["niao3"] },
+    { "key": "niē", "group": "pinyin", "subgroup": "音节", "pinyin": ["nie1"] },
+    { "key": "nín", "group": "pinyin", "subgroup": "音节", "pinyin": ["nin2"] },
+    { "key": "níng", "group": "pinyin", "subgroup": "音节", "pinyin": ["ning2"] },
+    { "key": "niú", "group": "pinyin", "subgroup": "音节", "pinyin": ["niu2"] },
+    { "key": "nóng", "group": "pinyin", "subgroup": "音节", "pinyin": ["nong2"] },
+    { "key": "nòu", "group": "pinyin", "subgroup": "音节", "pinyin": ["nou4"] },
+    { "key": "nú", "group": "pinyin", "subgroup": "音节", "pinyin": ["nu2"] },
+    { "key": "nuǎn", "group": "pinyin", "subgroup": "音节", "pinyin": ["nuan3"] },
+    { "key": "nuó", "group": "pinyin", "subgroup": "音节", "pinyin": ["nuo2"] },
+    { "key": "nǚ", "group": "pinyin", "subgroup": "音节", "pinyin": ["nv3"] },
+    { "key": "nüè", "group": "pinyin", "subgroup": "音节", "pinyin": ["nve4"] },
+    { "key": "pá", "group": "pinyin", "subgroup": "音节", "pinyin": ["pa2"] },
+    { "key": "pāi", "group": "pinyin", "subgroup": "音节", "pinyin": ["pai1"] },
+    { "key": "pàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["pan4"] },
+    { "key": "pāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["pang1"] },
+    { "key": "pāo", "group": "pinyin", "subgroup": "音节", "pinyin": ["pao1"] },
+    { "key": "pèi", "group": "pinyin", "subgroup": "音节", "pinyin": ["pei4"] },
+    { "key": "pén", "group": "pinyin", "subgroup": "音节", "pinyin": ["pen2"] },
+    { "key": "péng", "group": "pinyin", "subgroup": "音节", "pinyin": ["peng2"] },
+    { "key": "pǐ", "group": "pinyin", "subgroup": "音节", "pinyin": ["pi3"] },
+    { "key": "piàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["pian4"] },
+    { "key": "piào", "group": "pinyin", "subgroup": "音节", "pinyin": ["piao4"] },
+    { "key": "piě", "group": "pinyin", "subgroup": "音节", "pinyin": ["pie3"] },
+    { "key": "pín", "group": "pinyin", "subgroup": "音节", "pinyin": ["pin2"] },
+    { "key": "píng", "group": "pinyin", "subgroup": "音节", "pinyin": ["ping2"] },
+    { "key": "pō", "group": "pinyin", "subgroup": "音节", "pinyin": ["po1"] },
+    { "key": "pōu", "group": "pinyin", "subgroup": "音节", "pinyin": ["pou1"] },
+    { "key": "pú", "group": "pinyin", "subgroup": "音节", "pinyin": ["pu2"] },
+    { "key": "qī", "group": "pinyin", "subgroup": "音节", "pinyin": ["qi1"] },
+    { "key": "qià", "group": "pinyin", "subgroup": "音节", "pinyin": ["qia4"] },
+    { "key": "qiān", "group": "pinyin", "subgroup": "音节", "pinyin": ["qian1"] },
+    { "key": "qiāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["qiang1"] },
+    { "key": "qiǎo", "group": "pinyin", "subgroup": "音节", "pinyin": ["qiao3"] },
+    { "key": "qiē", "group": "pinyin", "subgroup": "音节", "pinyin": ["qie1"] },
+    { "key": "qín", "group": "pinyin", "subgroup": "音节", "pinyin": ["qin2"] },
+    { "key": "qìng", "group": "pinyin", "subgroup": "音节", "pinyin": ["qing4"] },
+    { "key": "qióng", "group": "pinyin", "subgroup": "音节", "pinyin": ["qiong2"] },
+    { "key": "qiū", "group": "pinyin", "subgroup": "音节", "pinyin": ["qiu1"] },
+    { "key": "qū", "group": "pinyin", "subgroup": "音节", "pinyin": ["qu1"] },
+    { "key": "quǎn", "group": "pinyin", "subgroup": "音节", "pinyin": ["quan3"] },
+    { "key": "què", "group": "pinyin", "subgroup": "音节", "pinyin": ["que4"] },
+    { "key": "qún", "group": "pinyin", "subgroup": "音节", "pinyin": ["qun2"] },
+    { "key": "rǎn", "group": "pinyin", "subgroup": "音节", "pinyin": ["ran3"] },
+    { "key": "ràng", "group": "pinyin", "subgroup": "音节", "pinyin": ["rang4"] },
+    { "key": "rǎo", "group": "pinyin", "subgroup": "音节", "pinyin": ["rao3"] },
+    { "key": "rè", "group": "pinyin", "subgroup": "音节", "pinyin": ["re4"] },
+    { "key": "rén", "group": "pinyin", "subgroup": "音节", "pinyin": ["ren2"] },
+    { "key": "réng", "group": "pinyin", "subgroup": "音节", "pinyin": ["reng2"] },
+    { "key": "rì", "group": "pinyin", "subgroup": "音节", "pinyin": ["ri4"] },
+    { "key": "rǒng", "group": "pinyin", "subgroup": "音节", "pinyin": ["rong3"] },
+    { "key": "ròu", "group": "pinyin", "subgroup": "音节", "pinyin": ["rou4"] },
+    { "key": "rù", "group": "pinyin", "subgroup": "音节", "pinyin": ["ru4"] },
+    { "key": "ruǎn", "group": "pinyin", "subgroup": "音节", "pinyin": ["ruan3"] },
+    { "key": "ruì", "group": "pinyin", "subgroup": "音节", "pinyin": ["rui4"] },
+    { "key": "rùn", "group": "pinyin", "subgroup": "音节", "pinyin": ["run4"] },
+    { "key": "ruò", "group": "pinyin", "subgroup": "音节", "pinyin": ["ruo4"] },
+    { "key": "sǎ", "group": "pinyin", "subgroup": "音节", "pinyin": ["sa3"] },
+    { "key": "sāi", "group": "pinyin", "subgroup": "音节", "pinyin": ["sai1"] },
+    { "key": "sān", "group": "pinyin", "subgroup": "音节", "pinyin": ["san1"] },
+    { "key": "sàng", "group": "pinyin", "subgroup": "音节", "pinyin": ["sang4"] },
+    { "key": "sǎo", "group": "pinyin", "subgroup": "音节", "pinyin": ["sao3"] },
+    { "key": "sè", "group": "pinyin", "subgroup": "音节", "pinyin": ["se4"] },
+    { "key": "sēn", "group": "pinyin", "subgroup": "音节", "pinyin": ["sen1"] },
+    { "key": "sēng", "group": "pinyin", "subgroup": "音节", "pinyin": ["seng1"] },
+    { "key": "shā", "group": "pinyin", "subgroup": "音节", "pinyin": ["sha1"] },
+    { "key": "shài", "group": "pinyin", "subgroup": "音节", "pinyin": ["shai4"] },
+    { "key": "shān", "group": "pinyin", "subgroup": "音节", "pinyin": ["shan1"] },
+    { "key": "shàng", "group": "pinyin", "subgroup": "音节", "pinyin": ["shang4"] },
+    { "key": "sháo", "group": "pinyin", "subgroup": "音节", "pinyin": ["shao2"] },
+    { "key": "shé", "group": "pinyin", "subgroup": "音节", "pinyin": ["she2"] },
+    { "key": "shéi", "group": "pinyin", "subgroup": "音节", "pinyin": ["shei2"] },
+    { "key": "shēn", "group": "pinyin", "subgroup": "音节", "pinyin": ["shen1"] },
+    { "key": "shēng", "group": "pinyin", "subgroup": "音节", "pinyin": ["sheng1"] },
+    { "key": "shí", "group": "pinyin", "subgroup": "音节", "pinyin": ["shi2"] },
+    { "key": "shǒu", "group": "pinyin", "subgroup": "音节", "pinyin": ["shou3"] },
+    { "key": "shū", "group": "pinyin", "subgroup": "音节", "pinyin": ["shu1"] },
+    { "key": "shuā", "group": "pinyin", "subgroup": "音节", "pinyin": ["shua1"] },
+    { "key": "shuǎi", "group": "pinyin", "subgroup": "音节", "pinyin": ["shuai3"] },
+    { "key": "shuān", "group": "pinyin", "subgroup": "音节", "pinyin": ["shuan1"] },
+    { "key": "shuāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["shuang1"] },
+    { "key": "shuǐ", "group": "pinyin", "subgroup": "音节", "pinyin": ["shui3"] },
+    { "key": "shǔn", "group": "pinyin", "subgroup": "音节", "pinyin": ["shun3"] },
+    { "key": "shuō", "group": "pinyin", "subgroup": "音节", "pinyin": ["shuo1"] },
+    { "key": "sì", "group": "pinyin", "subgroup": "音节", "pinyin": ["si4"] },
+    { "key": "sòng", "group": "pinyin", "subgroup": "音节", "pinyin": ["song4"] },
+    { "key": "sōu", "group": "pinyin", "subgroup": "音节", "pinyin": ["sou1"] },
+    { "key": "sū", "group": "pinyin", "subgroup": "音节", "pinyin": ["su1"] },
+    { "key": "suàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["suan4"] },
+    { "key": "suì", "group": "pinyin", "subgroup": "音节", "pinyin": ["sui4"] },
+    { "key": "sūn", "group": "pinyin", "subgroup": "音节", "pinyin": ["sun1"] },
+    { "key": "suǒ", "group": "pinyin", "subgroup": "音节", "pinyin": ["suo3"] },
+    { "key": "tā", "group": "pinyin", "subgroup": "音节", "pinyin": ["ta1"] },
+    { "key": "tài", "group": "pinyin", "subgroup": "音节", "pinyin": ["tai4"] },
+    { "key": "tàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["tan4"] },
+    { "key": "tāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["tang1"] },
+    { "key": "tǎo", "group": "pinyin", "subgroup": "音节", "pinyin": ["tao3"] },
+    { "key": "tè", "group": "pinyin", "subgroup": "音节", "pinyin": ["te4"] },
+    { "key": "téng", "group": "pinyin", "subgroup": "音节", "pinyin": ["teng2"] },
+    { "key": "tǐ", "group": "pinyin", "subgroup": "音节", "pinyin": ["ti3"] },
+    { "key": "tiān", "group": "pinyin", "subgroup": "音节", "pinyin": ["tian1"] },
+    { "key": "tiáo", "group": "pinyin", "subgroup": "音节", "pinyin": ["tiao2"] },
+    { "key": "tiē", "group": "pinyin", "subgroup": "音节", "pinyin": ["tie1"] },
+    { "key": "tīng", "group": "pinyin", "subgroup": "音节", "pinyin": ["ting1"] },
+    { "key": "tóng", "group": "pinyin", "subgroup": "音节", "pinyin": ["tong2"] },
+    { "key": "tóu", "group": "pinyin", "subgroup": "音节", "pinyin": ["tou2"] },
+    { "key": "tǔ", "group": "pinyin", "subgroup": "音节", "pinyin": ["tu3"] },
+    { "key": "tuán", "group": "pinyin", "subgroup": "音节", "pinyin": ["tuan2"] },
+    { "key": "tuì", "group": "pinyin", "subgroup": "音节", "pinyin": ["tui4"] },
+    { "key": "tún", "group": "pinyin", "subgroup": "音节", "pinyin": ["tun2"] },
+    { "key": "tuō", "group": "pinyin", "subgroup": "音节", "pinyin": ["tuo1"] },
+    { "key": "wǎ", "group": "pinyin", "subgroup": "音节", "pinyin": ["wa3"] },
+    { "key": "wài", "group": "pinyin", "subgroup": "音节", "pinyin": ["wai4"] },
+    { "key": "wán", "group": "pinyin", "subgroup": "音节", "pinyin": ["wan2"] },
+    { "key": "wáng", "group": "pinyin", "subgroup": "音节", "pinyin": ["wang2"] },
+    { "key": "wèi", "group": "pinyin", "subgroup": "音节", "pinyin": ["wei4"] },
+    { "key": "wén", "group": "pinyin", "subgroup": "音节", "pinyin": ["wen2"] },
+    { "key": "wēng", "group": "pinyin", "subgroup": "音节", "pinyin": ["weng1"] },
+    { "key": "wǒ", "group": "pinyin", "subgroup": "音节", "pinyin": ["wo3"] },
+    { "key": "wū", "group": "pinyin", "subgroup": "音节", "pinyin": ["wu1"] },
+    { "key": "xī", "group": "pinyin", "subgroup": "音节", "pinyin": ["xi1"] },
+    { "key": "xià", "group": "pinyin", "subgroup": "音节", "pinyin": ["xia4"] },
+    { "key": "xiān", "group": "pinyin", "subgroup": "音节", "pinyin": ["xian1"] },
+    { "key": "xiāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["xiang1"] },
+    { "key": "xiǎo", "group": "pinyin", "subgroup": "音节", "pinyin": ["xiao3"] },
+    { "key": "xiě", "group": "pinyin", "subgroup": "音节", "pinyin": ["xie3"] },
+    { "key": "xīn", "group": "pinyin", "subgroup": "音节", "pinyin": ["xin1"] },
+    { "key": "xīng", "group": "pinyin", "subgroup": "音节", "pinyin": ["xing1"] },
+    { "key": "xiōng", "group": "pinyin", "subgroup": "音节", "pinyin": ["xiong1"] },
+    { "key": "xiū", "group": "pinyin", "subgroup": "音节", "pinyin": ["xiu1"] },
+    { "key": "xū", "group": "pinyin", "subgroup": "音节", "pinyin": ["xu1"] },
+    { "key": "xuán", "group": "pinyin", "subgroup": "音节", "pinyin": ["xuan2"] },
+    { "key": "xué", "group": "pinyin", "subgroup": "音节", "pinyin": ["xue2"] },
+    { "key": "xùn", "group": "pinyin", "subgroup": "音节", "pinyin": ["xun4"] },
+    { "key": "yā", "group": "pinyin", "subgroup": "音节", "pinyin": ["ya1"] },
+    { "key": "yán", "group": "pinyin", "subgroup": "音节", "pinyin": ["yan2"] },
+    { "key": "yāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["yang1"] },
+    { "key": "yāo", "group": "pinyin", "subgroup": "音节", "pinyin": ["yao1"] },
+    { "key": "yě", "group": "pinyin", "subgroup": "音节", "pinyin": ["ye3"] },
+    { "key": "yī", "group": "pinyin", "subgroup": "音节", "pinyin": ["yi1"] },
+    { "key": "yǐn", "group": "pinyin", "subgroup": "音节", "pinyin": ["yin3"] },
+    { "key": "yíng", "group": "pinyin", "subgroup": "音节", "pinyin": ["ying2"] },
+    { "key": "yǒng", "group": "pinyin", "subgroup": "音节", "pinyin": ["yong3"] },
+    { "key": "yòu", "group": "pinyin", "subgroup": "音节", "pinyin": ["you4"] },
+    { "key": "yú", "group": "pinyin", "subgroup": "音节", "pinyin": ["yu2"] },
+    { "key": "yuán", "group": "pinyin", "subgroup": "音节", "pinyin": ["yuan2"] },
+    { "key": "yuē", "group": "pinyin", "subgroup": "音节", "pinyin": ["yue1"] },
+    { "key": "yún", "group": "pinyin", "subgroup": "音节", "pinyin": ["yun2"] },
+    { "key": "zá", "group": "pinyin", "subgroup": "音节", "pinyin": ["za2"] },
+    { "key": "zǎi", "group": "pinyin", "subgroup": "音节", "pinyin": ["zai3"] },
+    { "key": "zán", "group": "pinyin", "subgroup": "音节", "pinyin": ["zan2"] },
+    { "key": "zāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["zang1"] },
+    { "key": "zǎo", "group": "pinyin", "subgroup": "音节", "pinyin": ["zao3"] },
+    { "key": "zé", "group": "pinyin", "subgroup": "音节", "pinyin": ["ze2"] },
+    { "key": "zéi", "group": "pinyin", "subgroup": "音节", "pinyin": ["zei2"] },
+    { "key": "zěn", "group": "pinyin", "subgroup": "音节", "pinyin": ["zen3"] },
+    { "key": "zēng", "group": "pinyin", "subgroup": "音节", "pinyin": ["zeng1"] },
+    { "key": "zhā", "group": "pinyin", "subgroup": "音节", "pinyin": ["zha1"] },
+    { "key": "zhái", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhai2"] },
+    { "key": "zhàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhan4"] },
+    { "key": "zhàng", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhang4"] },
+    { "key": "zhǎo", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhao3"] },
+    { "key": "zhè", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhe4"] },
+    { "key": "zhēn", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhen1"] },
+    { "key": "zhèng", "group": "pinyin", "subgroup": "音节", "pinyin": ["zheng4"] },
+    { "key": "zhī", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhi1"] },
+    { "key": "zhōng", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhong1"] },
+    { "key": "zhōu", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhou1"] },
+    { "key": "zhǔ", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhu3"] },
+    { "key": "zhuā", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhua1"] },
+    { "key": "zhuài", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhuai4"] },
+    { "key": "zhuān", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhuan1"] },
+    { "key": "zhuāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhuang1"] },
+    { "key": "zhuì", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhui4"] },
+    { "key": "zhūn", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhun1"] },
+    { "key": "zhuó", "group": "pinyin", "subgroup": "音节", "pinyin": ["zhuo2"] },
+    { "key": "zǐ", "group": "pinyin", "subgroup": "音节", "pinyin": ["zi3"] },
+    { "key": "zòng", "group": "pinyin", "subgroup": "音节", "pinyin": ["zong4"] },
+    { "key": "zǒu", "group": "pinyin", "subgroup": "音节", "pinyin": ["zou3"] },
+    { "key": "zú", "group": "pinyin", "subgroup": "音节", "pinyin": ["zu2"] },
+    { "key": "zuàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["zuan4"] },
+    { "key": "zuì", "group": "pinyin", "subgroup": "音节", "pinyin": ["zui4"] },
+    { "key": "zūn", "group": "pinyin", "subgroup": "音节", "pinyin": ["zun1"] },
+    { "key": "zuǒ", "group": "pinyin", "subgroup": "音节", "pinyin": ["zuo3"] },
+    { "key": "yō", "group": "pinyin", "subgroup": "音节", "pinyin": ["yo1"] },
     {
       "key": "天鹅",
       "group": "text",
@@ -1356,6 +1547,13 @@
       ]
     },
     {
+      "key": "去",
+      "group": "text",
+      "pinyin": [
+        "qu4"
+      ]
+    },
+    {
       "key": "裙子",
       "group": "text",
       "tts": "裙子"
@@ -1606,6 +1804,13 @@
       "key": "星星",
       "group": "text",
       "tts": "星星"
+    },
+    {
+      "key": "学",
+      "group": "text",
+      "pinyin": [
+        "xue2"
+      ]
     },
     {
       "key": "鸭",

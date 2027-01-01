@@ -33,11 +33,20 @@ export interface PinyinGroup {
   items: PinyinItem[];
 }
 
-export type BlendGroup = 'simple' | 'compound' | 'front-nasal' | 'back-nasal' | 'umlaut';
+export type BlendGroup =
+  | 'simple'
+  | 'compound'
+  | 'front-nasal'
+  | 'back-nasal'
+  | 'umlaut'
+  | 'three-part';
 
 export interface Blend {
   id: string;
+  /** Empty string for zero-initial syllables. */
   initial: string;
+  /** Medial vowel i / u / ü for three-part syllables. */
+  medial?: 'i' | 'u' | 'ü';
   final: string;
   syllable: string;
   /** Single character that reads with the syllable; used for speech and the quiz. */

@@ -1,23 +1,27 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Icon, type IconName } from '../components/Icon';
-import { Illustration } from '../components/Illustration';
 import { PageHero } from '../components/PageHero';
-import { BLENDS, INITIAL_SAY, type BlendGroup } from '../data/pinyin';
-import { motionForWord } from '../lib/pictures';
+import { BLEND_SYLLABLES } from '../data/blendSyllables';
+import { INITIAL_SAY, type BlendGroup } from '../data/pinyin';
 import { sfx } from '../lib/sfx';
-import { speak, speakSequence, speechSupported, stopSpeech } from '../lib/speech';
+import { speakSequence, speechSupported, stopSpeech, type SpeechStep } from '../lib/speech';
 
 const FILTERS: { id: BlendGroup | 'all'; label: string; icon?: IconName; glyph?: string }[] = [
   { id: 'simple', label: '单韵母', glyph: 'a' },
   { id: 'compound', label: '复韵母', glyph: 'ai' },
   { id: 'front-nasal', label: '前鼻韵母', glyph: 'an' },
   { id: 'back-nasal', label: '后鼻韵母', glyph: 'ang' },
+  { id: 'three-part', label: '三拼音节', glyph: 'ia' },
   { id: 'umlaut', label: '小 ü 规则', glyph: 'ü' },
   { id: 'all', label: '全部音节', icon: 'star' },
 ];
 
+const MEDIAL_SAY = { i: '衣', u: '乌', ü: '迂' } as const;
+
 function listFor(filter: BlendGroup | 'all') {
-  return filter === 'all' ? BLENDS : BLENDS.filter((blend) => blend.group === filter);
+  return filter === 'all'
+    ? BLEND_SYLLABLES
+    : BLEND_SYLLABLES.filter((blend) => blend.group === filter);
 }
 
 interface BlendPageProps {
@@ -26,9 +30,8 @@ interface BlendPageProps {
 
 export function BlendPage({ onBlend }: BlendPageProps) {
   const [filter, setFilter] = useState<BlendGroup | 'all'>('simple');
-  const [currentId, setCurrentId] = useState(BLENDS[0].id);
+  const [currentId, setCurrentId] = useState(BLEND_SYLLABLES[0].id);
   const [step, setStep] = useState<number | null>(null);
-  const [motionTick, setMotionTick] = useState(0);
   const stopRef = useRef<(() => void) | null>(null);
 
   const list = useMemo(() => listFor(filter), [filter]);
@@ -63,28 +66,35 @@ export function BlendPage({ onBlend }: BlendPageProps) {
     stopRef.current = null;
     sfx.pop();
     onBlend();
-    const initialSay = INITIAL_SAY[current.initial] ?? current.initial;
+    const steps: SpeechStep[] = [];
+    if (current.initial) {
+      steps.push({
+        text: INITIAL_SAY[current.initial] ?? current.initial,
+        clipKey: current.initial,
+        rate: 0.8,
+        pauseAfter: 380,
+      });
+    }
+    if (current.medial) {
+      steps.push({
+        text: MEDIAL_SAY[current.medial],
+        clipKey: current.medial,
+        rate: 0.75,
+        pauseAfter: 340,
+      });
+    }
+    if (current.initial || current.medial) {
+      steps.push({ text: current.final, clipKey: current.final, rate: 0.6, pauseAfter: 320 });
+    }
+    steps.push({ text: current.char, clipKey: current.syllable, rate: 0.55, pauseAfter: 300 });
     stopRef.current = speakSequence(
-      [
-        { text: initialSay, clipKey: current.initial, rate: 0.8, pauseAfter: 380 },
-        { text: current.final, clipKey: current.final, rate: 0.6, pauseAfter: 320 },
-        { text: current.char, rate: 0.55, pauseAfter: 300 },
-      ],
+      steps,
       (stepIndex) => setStep(stepIndex),
       () => {
         setStep(null);
         stopRef.current = null;
       },
     );
-  }
-
-  function playWord() {
-    stopRef.current?.();
-    stopRef.current = null;
-    setStep(null);
-    setMotionTick((tick) => tick + 1);
-    sfx.tap();
-    speak(current.word);
   }
 
   function chooseBlend(id: string) {
@@ -97,9 +107,60 @@ export function BlendPage({ onBlend }: BlendPageProps) {
     sfx.tap();
   }
 
-  const initialActive = step === 0;
-  const finalActive = step === 1 || step === 2;
-  const syllableActive = step === 2;
+  const hasParts = Boolean(current.initial || current.medial);
+  const initialStep = current.initial ? 0 : -1;
+  let cursor = current.initial ? 1 : 0;
+  const medialStep = current.medial ? cursor++ : -1;
+  const finalStep = hasParts ? cursor++ : -1;
+  const resultStep = cursor;
+  const initialActive = initialStep >= 0 && step === initialStep;
+  const medialActive = medialStep >= 0 && step === medialStep;
+  const finalActive = finalStep >= 0 && step === finalStep;
+  const syllableActive = step === resultStep;
+  const equationParts: {
+    key: string;
+    className: string;
+    pinyin: string;
+    label: string;
+    active: boolean;
+  }[] = [];
+  if (current.initial) {
+    equationParts.push({
+      key: 'initial',
+      className: 'blend-part blend-part-initial',
+      pinyin: current.initial,
+      label: '声母',
+      active: initialActive,
+    });
+  }
+  if (current.medial) {
+    equationParts.push({
+      key: 'medial',
+      className: 'blend-part blend-part-medial',
+      pinyin: current.medial,
+      label: '介母',
+      active: medialActive,
+    });
+  }
+  if (hasParts) {
+    equationParts.push({
+      key: 'final',
+      className: 'blend-part blend-part-final',
+      pinyin: current.final,
+      label: '韵母',
+      active: finalActive,
+    });
+  }
+  equationParts.push({
+    key: 'result',
+    className: 'blend-part blend-part-result',
+    pinyin: current.syllable,
+    label: hasParts ? '音节' : '零声母',
+    active: syllableActive,
+  });
+  const blendDescription = hasParts
+    ? `拼读：${[current.initial, current.medial, current.final].filter(Boolean).join(' 加 ')} 等于 ${current.syllable}`
+    : `零声母音节：${current.syllable}`;
 
   return (
     <>
@@ -132,45 +193,25 @@ export function BlendPage({ onBlend }: BlendPageProps) {
         ))}
       </div>
 
-      <section
-        className="blend-stage"
-        aria-label={`拼读：${current.initial} 加 ${current.final} 等于 ${current.syllable}`}
-      >
+      <section className="blend-stage" aria-label={blendDescription}>
         <div className="blend-equation" aria-hidden="true">
-          <div className={`blend-part blend-part-initial${initialActive ? ' is-active' : ''}`}>
-            <span className="part-pinyin">{current.initial}</span>
-            <span className="part-label">声母</span>
-          </div>
-          <span className="blend-op">+</span>
-          <div className={`blend-part blend-part-final${finalActive ? ' is-active' : ''}`}>
-            <span className="part-pinyin">{current.final}</span>
-            <span className="part-label">韵母</span>
-          </div>
-          <span className="blend-op">=</span>
-          <div className={`blend-part blend-part-result${syllableActive ? ' is-active' : ''}`}>
-            <span className="part-pinyin">{current.syllable}</span>
-            <span className="part-label">音节</span>
-          </div>
+          {equationParts.map((part, partIndex) => (
+            <Fragment key={part.key}>
+              {partIndex > 0 && (
+                <span className="blend-op">
+                  {partIndex === equationParts.length - 1 ? '=' : '+'}
+                </span>
+              )}
+              <div className={`${part.className}${part.active ? ' is-active' : ''}`}>
+                <span className="part-pinyin">{part.pinyin}</span>
+                <span className="part-label">{part.label}</span>
+              </div>
+            </Fragment>
+          ))}
         </div>
 
         <div className="blend-word">
-          <button
-            type="button"
-            className="blend-picture"
-            aria-label={`听词语：${current.word}`}
-            onClick={playWord}
-          >
-            <span
-              key={`${current.id}-${motionTick}`}
-              className={`blend-emoji motion motion-${motionForWord(current.word)} is-playing`}
-              aria-hidden="true"
-            >
-              <Illustration word={current.word} />
-            </span>
-            <span className="blend-picture-badge" aria-hidden="true">
-              <Icon name="speaker" />
-            </span>
-          </button>
+          <span className="blend-word-text">{current.char}</span>
         </div>
 
         {current.note && <p className="blend-note">{current.note}</p>}
@@ -221,11 +262,11 @@ export function BlendPage({ onBlend }: BlendPageProps) {
                 type="button"
                 className={`blend-tile${blend.id === current.id ? ' is-current' : ''}`}
                 aria-current={blend.id === current.id ? 'true' : undefined}
-                aria-label={`${blend.syllable}，${blend.word}`}
+                aria-label={`${blend.syllable}，${blend.char}`}
                 onClick={() => chooseBlend(blend.id)}
               >
-                <span className="blend-tile-pic" aria-hidden="true">
-                  <Illustration word={blend.word} />
+                <span className="blend-tile-word" aria-hidden="true">
+                  {blend.char}
                 </span>
                 <span className="blend-tile-syllable" aria-hidden="true">
                   {blend.syllable}
