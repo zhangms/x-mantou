@@ -7,6 +7,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: env.VITE_BASE || './',
+    cacheDir: resolve(process.cwd(), '../../node_modules/.vite/solar'),
     publicDir: false,
     plugins: [react()],
     build: {
