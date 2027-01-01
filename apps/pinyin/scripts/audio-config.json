@@ -3736,6 +3736,91 @@
       "key": "蜂蜜",
       "group": "text",
       "tts": "蜂蜜"
+    },
+    {
+      "key": "波涛",
+      "group": "text",
+      "tts": "波涛"
+    },
+    {
+      "key": "桃子",
+      "group": "text",
+      "tts": "桃子"
+    },
+    {
+      "key": "手套",
+      "group": "text",
+      "tts": "手套"
+    },
+    {
+      "key": "火锅",
+      "group": "text",
+      "tts": "火锅"
+    },
+    {
+      "key": "水果",
+      "group": "text",
+      "tts": "水果"
+    },
+    {
+      "key": "过年",
+      "group": "text",
+      "tts": "过年"
+    },
+    {
+      "key": "微笑",
+      "group": "text",
+      "tts": "微笑"
+    },
+    {
+      "key": "伟大",
+      "group": "text",
+      "tts": "伟大"
+    },
+    {
+      "key": "味道",
+      "group": "text",
+      "tts": "味道"
+    },
+    {
+      "key": "溜冰",
+      "group": "text",
+      "tts": "溜冰"
+    },
+    {
+      "key": "流水",
+      "group": "text",
+      "tts": "流水"
+    },
+    {
+      "key": "柳树",
+      "group": "text",
+      "tts": "柳树"
+    },
+    {
+      "key": "六月",
+      "group": "text",
+      "tts": "六月"
+    },
+    {
+      "key": "灰色",
+      "group": "text",
+      "tts": "灰色"
+    },
+    {
+      "key": "回家",
+      "group": "text",
+      "tts": "回家"
+    },
+    {
+      "key": "悔改",
+      "group": "text",
+      "tts": "悔改"
+    },
+    {
+      "key": "开会",
+      "group": "text",
+      "tts": "开会"
     }
   ]
 }

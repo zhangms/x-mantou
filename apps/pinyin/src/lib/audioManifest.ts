@@ -1094,6 +1094,23 @@ export const TEXT_AUDIO: Record<string, string[]> = {
   "猫咪": ["teacher/bcec392856d1.mp3"],
   "谜语": ["teacher/1b319cdb14a8.mp3"],
   "蜂蜜": ["teacher/7b6df15747b2.mp3"],
+  "波涛": ["teacher/b0e348cdde04.mp3"],
+  "桃子": ["teacher/3a6fb4e252f3.mp3"],
+  "手套": ["teacher/cd0e240548af.mp3"],
+  "火锅": ["teacher/041f1ca89bb0.mp3"],
+  "水果": ["teacher/6fe427c5de77.mp3"],
+  "过年": ["teacher/71305051604e.mp3"],
+  "微笑": ["teacher/79851d106a5b.mp3"],
+  "伟大": ["teacher/6a2cc4eedc58.mp3"],
+  "味道": ["teacher/74b2456775a1.mp3"],
+  "溜冰": ["teacher/f9a731dbe360.mp3"],
+  "流水": ["teacher/e87d332fdec7.mp3"],
+  "柳树": ["teacher/9b6cc7453cd2.mp3"],
+  "六月": ["teacher/0770a62027a0.mp3"],
+  "灰色": ["teacher/460a81eae1d4.mp3"],
+  "回家": ["teacher/235bce563701.mp3"],
+  "悔改": ["teacher/6366fb2c1d31.mp3"],
+  "开会": ["teacher/295d20f87231.mp3"],
 };
 
 export const AUDIO_MANIFEST: Record<string, string[]> = {

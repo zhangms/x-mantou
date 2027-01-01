@@ -92,7 +92,7 @@ export function ToneSection() {
         </h3>
         <span className="group-peek" aria-hidden="true">
           <span className="group-peek-pic">
-            <Illustration word={currentSet.cards[0].word} />
+            <Illustration word={currentSet.cards[0].char} />
           </span>
           <span className="group-peek-letters">
             {currentSet.cards.map((tone) => (
@@ -141,10 +141,10 @@ export function ToneSection() {
                 </span>
                 <span
                   key={`emoji-${setId}-${tone.id}-${playing[tone.id] ?? 0}`}
-                  className={`tone-emoji motion motion-${motionForWord(tone.word)}${playing[tone.id] ? ' is-playing' : ''}`}
+                  className={`tone-emoji motion motion-${motionForWord(tone.char)}${playing[tone.id] ? ' is-playing' : ''}`}
                   aria-hidden="true"
                 >
-                  <Illustration word={tone.word} />
+                  <Illustration word={tone.char} />
                 </span>
                 <span className="tone-name" aria-hidden="true">
                   {tone.name}
@@ -231,15 +231,15 @@ export function ToneSection() {
                 clearPendingSpeak();
                 setMotionTick((tick) => tick + 1);
                 sfx.tap();
-                speak(selectedTone.say);
+                speak(selectedTone.word);
               }}
             >
               <span
                 key={`dialog-pic-${selectedTone.id}-${motionTick}`}
-                className={`dialog-emoji motion motion-${motionForWord(selectedTone.word)} is-playing`}
+                className={`dialog-emoji motion motion-${motionForWord(selectedTone.char)} is-playing`}
                 aria-hidden="true"
               >
-                <Illustration word={selectedTone.word} />
+                <Illustration word={selectedTone.char} />
               </span>
               <span className="dialog-picture-badge" aria-hidden="true">
                 <Icon name="speaker" />

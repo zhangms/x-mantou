@@ -2081,9 +2081,9 @@
   align-items: baseline;
   gap: 6px;
   padding: 5px 12px 6px;
-  border: 0;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
   font: inherit;

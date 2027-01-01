@@ -7,6 +7,7 @@ export interface ToneCard {
   name: string;
   sign: string;
   shape: string;
+  char: string;
   word: string;
   say: string;
   contour: string;
@@ -53,60 +54,60 @@ export const TONE_SETS: ToneSet[] = [
     id: 'a',
     rule: 0,
     cards: [
-      { id: 't1', tone: 1, pinyin: 'ā', name: '第一声', sign: 'ˉ', shape: '又平又长', word: '阿', say: 'ā', contour: CONTOURS.t1 },
-      { id: 't2', tone: 2, pinyin: 'á', name: '第二声', sign: 'ˊ', shape: '往上扬', word: '啊', say: 'á', contour: CONTOURS.t2 },
-      { id: 't3', tone: 3, pinyin: 'ǎ', name: '第三声', sign: 'ˇ', shape: '拐个弯', word: '啊', say: 'ǎ', contour: CONTOURS.t3 },
-      { id: 't4', tone: 4, pinyin: 'à', name: '第四声', sign: 'ˋ', shape: '往下落', word: '啊', say: 'à', contour: CONTOURS.t4 },
+      { id: 't1', tone: 1, pinyin: 'ā', name: '第一声', sign: 'ˉ', shape: '又平又长', char: '阿', word: '阿姨', say: 'ā', contour: CONTOURS.t1 },
+      { id: 't2', tone: 2, pinyin: 'á', name: '第二声', sign: 'ˊ', shape: '往上扬', char: '啊', word: '啊？', say: 'á', contour: CONTOURS.t2 },
+      { id: 't3', tone: 3, pinyin: 'ǎ', name: '第三声', sign: 'ˇ', shape: '拐个弯', char: '啊', word: '啊？', say: 'ǎ', contour: CONTOURS.t3 },
+      { id: 't4', tone: 4, pinyin: 'à', name: '第四声', sign: 'ˋ', shape: '往下落', char: '啊', word: '啊！', say: 'à', contour: CONTOURS.t4 },
     ],
   },
   {
     id: 'tao',
     rule: 0,
     cards: [
-      { id: 't1', tone: 1, pinyin: 'tāo', name: '第一声', sign: 'ˉ', shape: '又平又长', word: '涛', say: 'tāo', contour: CONTOURS.t1 },
-      { id: 't2', tone: 2, pinyin: 'táo', name: '第二声', sign: 'ˊ', shape: '往上扬', word: '桃', say: 'táo', contour: CONTOURS.t2 },
-      { id: 't3', tone: 3, pinyin: 'tǎo', name: '第三声', sign: 'ˇ', shape: '拐个弯', word: '讨', say: 'tǎo', contour: CONTOURS.t3 },
-      { id: 't4', tone: 4, pinyin: 'tào', name: '第四声', sign: 'ˋ', shape: '往下落', word: '套', say: 'tào', contour: CONTOURS.t4 },
+      { id: 't1', tone: 1, pinyin: 'tāo', name: '第一声', sign: 'ˉ', shape: '又平又长', char: '涛', word: '波涛', say: 'tāo', contour: CONTOURS.t1 },
+      { id: 't2', tone: 2, pinyin: 'táo', name: '第二声', sign: 'ˊ', shape: '往上扬', char: '桃', word: '桃子', say: 'táo', contour: CONTOURS.t2 },
+      { id: 't3', tone: 3, pinyin: 'tǎo', name: '第三声', sign: 'ˇ', shape: '拐个弯', char: '讨', word: '讨论', say: 'tǎo', contour: CONTOURS.t3 },
+      { id: 't4', tone: 4, pinyin: 'tào', name: '第四声', sign: 'ˋ', shape: '往下落', char: '套', word: '手套', say: 'tào', contour: CONTOURS.t4 },
     ],
   },
   {
     id: 'guo',
     rule: 1,
     cards: [
-      { id: 't1', tone: 1, pinyin: 'guō', name: '第一声', sign: 'ˉ', shape: '又平又长', word: '锅', say: 'guō', contour: CONTOURS.t1 },
-      { id: 't2', tone: 2, pinyin: 'guó', name: '第二声', sign: 'ˊ', shape: '往上扬', word: '国', say: 'guó', contour: CONTOURS.t2 },
-      { id: 't3', tone: 3, pinyin: 'guǒ', name: '第三声', sign: 'ˇ', shape: '拐个弯', word: '果', say: 'guǒ', contour: CONTOURS.t3 },
-      { id: 't4', tone: 4, pinyin: 'guò', name: '第四声', sign: 'ˋ', shape: '往下落', word: '过', say: 'guò', contour: CONTOURS.t4 },
+      { id: 't1', tone: 1, pinyin: 'guō', name: '第一声', sign: 'ˉ', shape: '又平又长', char: '锅', word: '火锅', say: 'guō', contour: CONTOURS.t1 },
+      { id: 't2', tone: 2, pinyin: 'guó', name: '第二声', sign: 'ˊ', shape: '往上扬', char: '国', word: '中国', say: 'guó', contour: CONTOURS.t2 },
+      { id: 't3', tone: 3, pinyin: 'guǒ', name: '第三声', sign: 'ˇ', shape: '拐个弯', char: '果', word: '水果', say: 'guǒ', contour: CONTOURS.t3 },
+      { id: 't4', tone: 4, pinyin: 'guò', name: '第四声', sign: 'ˋ', shape: '往下落', char: '过', word: '过年', say: 'guò', contour: CONTOURS.t4 },
     ],
   },
   {
     id: 'wei',
     rule: 1,
     cards: [
-      { id: 't1', tone: 1, pinyin: 'wēi', name: '第一声', sign: 'ˉ', shape: '又平又长', word: '微', say: 'wēi', contour: CONTOURS.t1 },
-      { id: 't2', tone: 2, pinyin: 'wéi', name: '第二声', sign: 'ˊ', shape: '往上扬', word: '为', say: 'wéi', contour: CONTOURS.t2 },
-      { id: 't3', tone: 3, pinyin: 'wěi', name: '第三声', sign: 'ˇ', shape: '拐个弯', word: '伟', say: 'wěi', contour: CONTOURS.t3 },
-      { id: 't4', tone: 4, pinyin: 'wèi', name: '第四声', sign: 'ˋ', shape: '往下落', word: '味', say: 'wèi', contour: CONTOURS.t4 },
+      { id: 't1', tone: 1, pinyin: 'wēi', name: '第一声', sign: 'ˉ', shape: '又平又长', char: '微', word: '微笑', say: 'wēi', contour: CONTOURS.t1 },
+      { id: 't2', tone: 2, pinyin: 'wéi', name: '第二声', sign: 'ˊ', shape: '往上扬', char: '为', word: '成为', say: 'wéi', contour: CONTOURS.t2 },
+      { id: 't3', tone: 3, pinyin: 'wěi', name: '第三声', sign: 'ˇ', shape: '拐个弯', char: '伟', word: '伟大', say: 'wěi', contour: CONTOURS.t3 },
+      { id: 't4', tone: 4, pinyin: 'wèi', name: '第四声', sign: 'ˋ', shape: '往下落', char: '味', word: '味道', say: 'wèi', contour: CONTOURS.t4 },
     ],
   },
   {
     id: 'liu',
     rule: 2,
     cards: [
-      { id: 't1', tone: 1, pinyin: 'liū', name: '第一声', sign: 'ˉ', shape: '又平又长', word: '溜', say: 'liū', contour: CONTOURS.t1 },
-      { id: 't2', tone: 2, pinyin: 'liú', name: '第二声', sign: 'ˊ', shape: '往上扬', word: '流', say: 'liú', contour: CONTOURS.t2 },
-      { id: 't3', tone: 3, pinyin: 'liǔ', name: '第三声', sign: 'ˇ', shape: '拐个弯', word: '柳', say: 'liǔ', contour: CONTOURS.t3 },
-      { id: 't4', tone: 4, pinyin: 'liù', name: '第四声', sign: 'ˋ', shape: '往下落', word: '六', say: 'liù', contour: CONTOURS.t4 },
+      { id: 't1', tone: 1, pinyin: 'liū', name: '第一声', sign: 'ˉ', shape: '又平又长', char: '溜', word: '溜冰', say: 'liū', contour: CONTOURS.t1 },
+      { id: 't2', tone: 2, pinyin: 'liú', name: '第二声', sign: 'ˊ', shape: '往上扬', char: '流', word: '流水', say: 'liú', contour: CONTOURS.t2 },
+      { id: 't3', tone: 3, pinyin: 'liǔ', name: '第三声', sign: 'ˇ', shape: '拐个弯', char: '柳', word: '柳树', say: 'liǔ', contour: CONTOURS.t3 },
+      { id: 't4', tone: 4, pinyin: 'liù', name: '第四声', sign: 'ˋ', shape: '往下落', char: '六', word: '六月', say: 'liù', contour: CONTOURS.t4 },
     ],
   },
   {
     id: 'hui',
     rule: 2,
     cards: [
-      { id: 't1', tone: 1, pinyin: 'huī', name: '第一声', sign: 'ˉ', shape: '又平又长', word: '辉', say: 'huī', contour: CONTOURS.t1 },
-      { id: 't2', tone: 2, pinyin: 'huí', name: '第二声', sign: 'ˊ', shape: '往上扬', word: '回', say: 'huí', contour: CONTOURS.t2 },
-      { id: 't3', tone: 3, pinyin: 'huǐ', name: '第三声', sign: 'ˇ', shape: '拐个弯', word: '悔', say: 'huǐ', contour: CONTOURS.t3 },
-      { id: 't4', tone: 4, pinyin: 'huì', name: '第四声', sign: 'ˋ', shape: '往下落', word: '会', say: 'huì', contour: CONTOURS.t4 },
+      { id: 't1', tone: 1, pinyin: 'huī', name: '第一声', sign: 'ˉ', shape: '又平又长', char: '灰', word: '灰色', say: 'huī', contour: CONTOURS.t1 },
+      { id: 't2', tone: 2, pinyin: 'huí', name: '第二声', sign: 'ˊ', shape: '往上扬', char: '回', word: '回家', say: 'huí', contour: CONTOURS.t2 },
+      { id: 't3', tone: 3, pinyin: 'huǐ', name: '第三声', sign: 'ˇ', shape: '拐个弯', char: '悔', word: '悔改', say: 'huǐ', contour: CONTOURS.t3 },
+      { id: 't4', tone: 4, pinyin: 'huì', name: '第四声', sign: 'ˋ', shape: '往下落', char: '会', word: '开会', say: 'huì', contour: CONTOURS.t4 },
     ],
   },
 ];
