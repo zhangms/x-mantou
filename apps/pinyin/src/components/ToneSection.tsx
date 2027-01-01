@@ -79,6 +79,13 @@ export function ToneSection() {
     dialogRef.current?.close();
   }
 
+  function playToneWord(tone: ToneCard) {
+    clearPendingSpeak();
+    setMotionTick((tick) => tick + 1);
+    sfx.tap();
+    speak(tone.word);
+  }
+
   return (
     <>
       <section
@@ -227,12 +234,7 @@ export function ToneSection() {
               type="button"
               className="dialog-picture"
               aria-label={`点一点，听${selectedTone.word}`}
-              onClick={() => {
-                clearPendingSpeak();
-                setMotionTick((tick) => tick + 1);
-                sfx.tap();
-                speak(selectedTone.word);
-              }}
+              onClick={() => playToneWord(selectedTone)}
             >
               <span
                 key={`dialog-pic-${selectedTone.id}-${motionTick}`}
@@ -241,13 +243,18 @@ export function ToneSection() {
               >
                 <Illustration word={selectedTone.char} />
               </span>
-              <span className="dialog-picture-badge" aria-hidden="true">
-                <Icon name="speaker" />
-              </span>
             </button>
             <p className="dialog-example">
               <strong>{selectedTone.word}</strong>
               <span>{selectedTone.pinyin}</span>
+              <button
+                type="button"
+                className="example-speaker"
+                aria-label={`听一听 ${selectedTone.word}`}
+                onClick={() => playToneWord(selectedTone)}
+              >
+                <Icon name="speaker" />
+              </button>
             </p>
             <div className="dialog-actions">
               <button

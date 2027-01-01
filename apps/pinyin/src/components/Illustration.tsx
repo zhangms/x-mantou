@@ -946,7 +946,15 @@ function FallbackTile({ word }: { word: string }) {
   );
 }
 
-export function Illustration({ word, className }: { word: string; className?: string }) {
+export function Illustration({
+  word,
+  className,
+  asTile = false,
+}: {
+  word: string;
+  className?: string;
+  asTile?: boolean;
+}) {
   const { id } = pictureFor(word);
   return (
     <svg
@@ -955,7 +963,9 @@ export function Illustration({ word, className }: { word: string; className?: st
       aria-hidden="true"
       focusable="false"
     >
-      {id === 'number' ? (
+      {asTile ? (
+        <FallbackTile word={word} />
+      ) : id === 'number' ? (
         <NumberTile word={word} />
       ) : id ? (
         ART[id]

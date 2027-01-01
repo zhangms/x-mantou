@@ -270,24 +270,29 @@ export function LevelDialog({
               )}
               <button
                 type="button"
-                className="dialog-picture level-picture"
+                className="dialog-picture"
                 aria-label={`点一点，看${displayExample.word}动一动，听词语`}
                 onClick={playExample}
               >
                 <span
                   key={motionTick}
-                  className={`dialog-emoji level-emoji motion motion-${motionForWord(displayExample.word)} is-playing`}
+                  className={`dialog-emoji motion motion-${motionForWord(displayExample.word)} is-playing`}
                   aria-hidden="true"
                 >
                   <Illustration word={displayExample.word} />
                 </span>
-                <span className="dialog-picture-badge" aria-hidden="true">
-                  <Icon name="speaker" />
-                </span>
               </button>
-              <p className="dialog-example level-example">
+              <p className="dialog-example">
                 <strong>{displayExample.word}</strong>
                 <span>{displayExample.pinyin}</span>
+                <button
+                  type="button"
+                  className="example-speaker"
+                  aria-label={`听一听 ${displayExample.word}`}
+                  onClick={playExample}
+                >
+                  <Icon name="speaker" />
+                </button>
               </p>
             </div>
 

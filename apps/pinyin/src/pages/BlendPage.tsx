@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Icon, type IconName } from '../components/Icon';
+import { Illustration } from '../components/Illustration';
 import { PageHero } from '../components/PageHero';
 import { BLEND_SYLLABLES } from '../data/blendSyllables';
 import { BLEND_WORDS } from '../data/blendWords';
@@ -212,20 +213,36 @@ export function BlendPage({ onBlend }: BlendPageProps) {
           ))}
         </div>
 
-        <button
-          type="button"
-          className="blend-word"
-          aria-label={`点一点，听${currentWord}`}
-          onClick={() => {
-            sfx.tap();
-            speak(currentWord);
-          }}
-        >
-          <span className="blend-word-text">{currentWord}</span>
-          <span className="blend-word-badge" aria-hidden="true">
-            <Icon name="speaker" />
-          </span>
-        </button>
+        <div className="blend-example">
+          <button
+            type="button"
+            className="blend-picture dialog-picture"
+            aria-label={`点一点，听${currentWord}`}
+            onClick={() => {
+              sfx.tap();
+              speak(currentWord);
+            }}
+          >
+            <span className="dialog-emoji">
+              <Illustration word={current.char} asTile />
+            </span>
+          </button>
+          <p className="dialog-example blend-word-example">
+            <strong>{currentWord}</strong>
+            <span>{current.syllable}</span>
+            <button
+              type="button"
+              className="example-speaker"
+              aria-label={`听一听 ${currentWord}`}
+              onClick={() => {
+                sfx.tap();
+                speak(currentWord);
+              }}
+            >
+              <Icon name="speaker" />
+            </button>
+          </p>
+        </div>
 
         {current.note && <p className="blend-note">{current.note}</p>}
 
