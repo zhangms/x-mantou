@@ -685,10 +685,16 @@
     { "key": "duì", "group": "pinyin", "subgroup": "音节", "pinyin": ["dui4"] },
     { "key": "dūn", "group": "pinyin", "subgroup": "音节", "pinyin": ["dun1"] },
     { "key": "duō", "group": "pinyin", "subgroup": "音节", "pinyin": ["duo1"] },
+    { "key": "duó", "group": "pinyin", "subgroup": "音节", "pinyin": ["duo2"] },
+    { "key": "duǒ", "group": "pinyin", "subgroup": "音节", "pinyin": ["duo3"] },
+    { "key": "duò", "group": "pinyin", "subgroup": "音节", "pinyin": ["duo4"] },
     { "key": "fá", "group": "pinyin", "subgroup": "音节", "pinyin": ["fa2"] },
     { "key": "fán", "group": "pinyin", "subgroup": "音节", "pinyin": ["fan2"] },
     { "key": "fāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["fang1"] },
     { "key": "fēi", "group": "pinyin", "subgroup": "音节", "pinyin": ["fei1"] },
+    { "key": "féi", "group": "pinyin", "subgroup": "音节", "pinyin": ["fei2"] },
+    { "key": "fěi", "group": "pinyin", "subgroup": "音节", "pinyin": ["fei3"] },
+    { "key": "fèi", "group": "pinyin", "subgroup": "音节", "pinyin": ["fei4"] },
     { "key": "fēn", "group": "pinyin", "subgroup": "音节", "pinyin": ["fen1"] },
     { "key": "fēng", "group": "pinyin", "subgroup": "音节", "pinyin": ["feng1"] },
     { "key": "fó", "group": "pinyin", "subgroup": "音节", "pinyin": ["fo2"] },
@@ -707,6 +713,9 @@
     { "key": "gōu", "group": "pinyin", "subgroup": "音节", "pinyin": ["gou1"] },
     { "key": "gǔ", "group": "pinyin", "subgroup": "音节", "pinyin": ["gu3"] },
     { "key": "guā", "group": "pinyin", "subgroup": "音节", "pinyin": ["gua1"] },
+    { "key": "guō", "group": "pinyin", "subgroup": "音节", "pinyin": ["guo1"] },
+    { "key": "guó", "group": "pinyin", "subgroup": "音节", "pinyin": ["guo2"] },
+    { "key": "guǒ", "group": "pinyin", "subgroup": "音节", "pinyin": ["guo3"] },
     { "key": "guāi", "group": "pinyin", "subgroup": "音节", "pinyin": ["guai1"] },
     { "key": "guān", "group": "pinyin", "subgroup": "音节", "pinyin": ["guan1"] },
     { "key": "guǎng", "group": "pinyin", "subgroup": "音节", "pinyin": ["guang3"] },
@@ -729,6 +738,9 @@
     { "key": "huái", "group": "pinyin", "subgroup": "音节", "pinyin": ["huai2"] },
     { "key": "huàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["huan4"] },
     { "key": "huāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["huang1"] },
+    { "key": "huī", "group": "pinyin", "subgroup": "音节", "pinyin": ["hui1"] },
+    { "key": "huí", "group": "pinyin", "subgroup": "音节", "pinyin": ["hui2"] },
+    { "key": "huǐ", "group": "pinyin", "subgroup": "音节", "pinyin": ["hui3"] },
     { "key": "huì", "group": "pinyin", "subgroup": "音节", "pinyin": ["hui4"] },
     { "key": "hūn", "group": "pinyin", "subgroup": "音节", "pinyin": ["hun1"] },
     { "key": "huǒ", "group": "pinyin", "subgroup": "音节", "pinyin": ["huo3"] },
@@ -780,6 +792,9 @@
     { "key": "liè", "group": "pinyin", "subgroup": "音节", "pinyin": ["lie4"] },
     { "key": "lín", "group": "pinyin", "subgroup": "音节", "pinyin": ["lin2"] },
     { "key": "lìng", "group": "pinyin", "subgroup": "音节", "pinyin": ["ling4"] },
+    { "key": "liū", "group": "pinyin", "subgroup": "音节", "pinyin": ["liu1"] },
+    { "key": "liú", "group": "pinyin", "subgroup": "音节", "pinyin": ["liu2"] },
+    { "key": "liǔ", "group": "pinyin", "subgroup": "音节", "pinyin": ["liu3"] },
     { "key": "liù", "group": "pinyin", "subgroup": "音节", "pinyin": ["liu4"] },
     { "key": "lóng", "group": "pinyin", "subgroup": "音节", "pinyin": ["long2"] },
     { "key": "lòu", "group": "pinyin", "subgroup": "音节", "pinyin": ["lou4"] },
@@ -793,7 +808,10 @@
     { "key": "mǎi", "group": "pinyin", "subgroup": "音节", "pinyin": ["mai3"] },
     { "key": "màn", "group": "pinyin", "subgroup": "音节", "pinyin": ["man4"] },
     { "key": "máng", "group": "pinyin", "subgroup": "音节", "pinyin": ["mang2"] },
+    { "key": "māo", "group": "pinyin", "subgroup": "音节", "pinyin": ["mao1"] },
     { "key": "máo", "group": "pinyin", "subgroup": "音节", "pinyin": ["mao2"] },
+    { "key": "mǎo", "group": "pinyin", "subgroup": "音节", "pinyin": ["mao3"] },
+    { "key": "mào", "group": "pinyin", "subgroup": "音节", "pinyin": ["mao4"] },
     { "key": "me", "group": "pinyin", "subgroup": "音节", "pinyin": ["me1"] },
     { "key": "méi", "group": "pinyin", "subgroup": "音节", "pinyin": ["mei2"] },
     { "key": "mén", "group": "pinyin", "subgroup": "音节", "pinyin": ["men2"] },
@@ -913,6 +931,9 @@
     { "key": "sūn", "group": "pinyin", "subgroup": "音节", "pinyin": ["sun1"] },
     { "key": "suǒ", "group": "pinyin", "subgroup": "音节", "pinyin": ["suo3"] },
     { "key": "tā", "group": "pinyin", "subgroup": "音节", "pinyin": ["ta1"] },
+    { "key": "tāo", "group": "pinyin", "subgroup": "音节", "pinyin": ["tao1"] },
+    { "key": "táo", "group": "pinyin", "subgroup": "音节", "pinyin": ["tao2"] },
+    { "key": "tào", "group": "pinyin", "subgroup": "音节", "pinyin": ["tao4"] },
     { "key": "tài", "group": "pinyin", "subgroup": "音节", "pinyin": ["tai4"] },
     { "key": "tàn", "group": "pinyin", "subgroup": "音节", "pinyin": ["tan4"] },
     { "key": "tāng", "group": "pinyin", "subgroup": "音节", "pinyin": ["tang1"] },
@@ -938,6 +959,9 @@
     { "key": "wèi", "group": "pinyin", "subgroup": "音节", "pinyin": ["wei4"] },
     { "key": "wén", "group": "pinyin", "subgroup": "音节", "pinyin": ["wen2"] },
     { "key": "wēng", "group": "pinyin", "subgroup": "音节", "pinyin": ["weng1"] },
+    { "key": "wēi", "group": "pinyin", "subgroup": "音节", "pinyin": ["wei1"] },
+    { "key": "wéi", "group": "pinyin", "subgroup": "音节", "pinyin": ["wei2"] },
+    { "key": "wěi", "group": "pinyin", "subgroup": "音节", "pinyin": ["wei3"] },
     { "key": "wǒ", "group": "pinyin", "subgroup": "音节", "pinyin": ["wo3"] },
     { "key": "wū", "group": "pinyin", "subgroup": "音节", "pinyin": ["wu1"] },
     { "key": "xī", "group": "pinyin", "subgroup": "音节", "pinyin": ["xi1"] },
@@ -1912,6 +1936,1806 @@
       "pinyin": [
         "zi4"
       ]
+    },
+    {
+      "key": "安全",
+      "group": "text",
+      "tts": "安全"
+    },
+    {
+      "key": "凹陷",
+      "group": "text",
+      "tts": "凹陷"
+    },
+    {
+      "key": "八月",
+      "group": "text",
+      "tts": "八月"
+    },
+    {
+      "key": "办法",
+      "group": "text",
+      "tts": "办法"
+    },
+    {
+      "key": "帮助",
+      "group": "text",
+      "tts": "帮助"
+    },
+    {
+      "key": "包括",
+      "group": "text",
+      "tts": "包括"
+    },
+    {
+      "key": "宝贝",
+      "group": "text",
+      "tts": "宝贝"
+    },
+    {
+      "key": "蹦跳",
+      "group": "text",
+      "tts": "蹦跳"
+    },
+    {
+      "key": "比较",
+      "group": "text",
+      "tts": "比较"
+    },
+    {
+      "key": "一边",
+      "group": "text",
+      "tts": "一边"
+    },
+    {
+      "key": "代表",
+      "group": "text",
+      "tts": "代表"
+    },
+    {
+      "key": "特别",
+      "group": "text",
+      "tts": "特别"
+    },
+    {
+      "key": "宾馆",
+      "group": "text",
+      "tts": "宾馆"
+    },
+    {
+      "key": "饼干",
+      "group": "text",
+      "tts": "饼干"
+    },
+    {
+      "key": "博士",
+      "group": "text",
+      "tts": "博士"
+    },
+    {
+      "key": "补充",
+      "group": "text",
+      "tts": "补充"
+    },
+    {
+      "key": "摩擦",
+      "group": "text",
+      "tts": "摩擦"
+    },
+    {
+      "key": "人才",
+      "group": "text",
+      "tts": "人才"
+    },
+    {
+      "key": "灿烂",
+      "group": "text",
+      "tts": "灿烂"
+    },
+    {
+      "key": "仓库",
+      "group": "text",
+      "tts": "仓库"
+    },
+    {
+      "key": "草原",
+      "group": "text",
+      "tts": "草原"
+    },
+    {
+      "key": "图册",
+      "group": "text",
+      "tts": "图册"
+    },
+    {
+      "key": "岑溪",
+      "group": "text",
+      "tts": "岑溪"
+    },
+    {
+      "key": "一层",
+      "group": "text",
+      "tts": "一层"
+    },
+    {
+      "key": "交叉",
+      "group": "text",
+      "tts": "交叉"
+    },
+    {
+      "key": "拆除",
+      "group": "text",
+      "tts": "拆除"
+    },
+    {
+      "key": "生产",
+      "group": "text",
+      "tts": "生产"
+    },
+    {
+      "key": "工厂",
+      "group": "text",
+      "tts": "工厂"
+    },
+    {
+      "key": "抄写",
+      "group": "text",
+      "tts": "抄写"
+    },
+    {
+      "key": "灰尘",
+      "group": "text",
+      "tts": "灰尘"
+    },
+    {
+      "key": "成为",
+      "group": "text",
+      "tts": "成为"
+    },
+    {
+      "key": "尺寸",
+      "group": "text",
+      "tts": "尺寸"
+    },
+    {
+      "key": "充分",
+      "group": "text",
+      "tts": "充分"
+    },
+    {
+      "key": "筹备",
+      "group": "text",
+      "tts": "筹备"
+    },
+    {
+      "key": "出来",
+      "group": "text",
+      "tts": "出来"
+    },
+    {
+      "key": "怀揣",
+      "group": "text",
+      "tts": "怀揣"
+    },
+    {
+      "key": "四川",
+      "group": "text",
+      "tts": "四川"
+    },
+    {
+      "key": "闯关",
+      "group": "text",
+      "tts": "闯关"
+    },
+    {
+      "key": "吹风",
+      "group": "text",
+      "tts": "吹风"
+    },
+    {
+      "key": "单纯",
+      "group": "text",
+      "tts": "单纯"
+    },
+    {
+      "key": "绰号",
+      "group": "text",
+      "tts": "绰号"
+    },
+    {
+      "key": "因此",
+      "group": "text",
+      "tts": "因此"
+    },
+    {
+      "key": "从而",
+      "group": "text",
+      "tts": "从而"
+    },
+    {
+      "key": "凑巧",
+      "group": "text",
+      "tts": "凑巧"
+    },
+    {
+      "key": "吃醋",
+      "group": "text",
+      "tts": "吃醋"
+    },
+    {
+      "key": "蹿跳",
+      "group": "text",
+      "tts": "蹿跳"
+    },
+    {
+      "key": "干脆",
+      "group": "text",
+      "tts": "干脆"
+    },
+    {
+      "key": "英寸",
+      "group": "text",
+      "tts": "英寸"
+    },
+    {
+      "key": "不错",
+      "group": "text",
+      "tts": "不错"
+    },
+    {
+      "key": "逮住",
+      "group": "text",
+      "tts": "逮住"
+    },
+    {
+      "key": "单位",
+      "group": "text",
+      "tts": "单位"
+    },
+    {
+      "key": "当时",
+      "group": "text",
+      "tts": "当时"
+    },
+    {
+      "key": "大刀",
+      "group": "text",
+      "tts": "大刀"
+    },
+    {
+      "key": "德国",
+      "group": "text",
+      "tts": "德国"
+    },
+    {
+      "key": "总得",
+      "group": "text",
+      "tts": "总得"
+    },
+    {
+      "key": "凳子",
+      "group": "text",
+      "tts": "凳子"
+    },
+    {
+      "key": "地方",
+      "group": "text",
+      "tts": "地方"
+    },
+    {
+      "key": "电话",
+      "group": "text",
+      "tts": "电话"
+    },
+    {
+      "key": "雕刻",
+      "group": "text",
+      "tts": "雕刻"
+    },
+    {
+      "key": "蝴蝶",
+      "group": "text",
+      "tts": "蝴蝶"
+    },
+    {
+      "key": "补丁",
+      "group": "text",
+      "tts": "补丁"
+    },
+    {
+      "key": "丢球",
+      "group": "text",
+      "tts": "丢球"
+    },
+    {
+      "key": "东西",
+      "group": "text",
+      "tts": "东西"
+    },
+    {
+      "key": "制度",
+      "group": "text",
+      "tts": "制度"
+    },
+    {
+      "key": "阶段",
+      "group": "text",
+      "tts": "阶段"
+    },
+    {
+      "key": "部队",
+      "group": "text",
+      "tts": "部队"
+    },
+    {
+      "key": "吨位",
+      "group": "text",
+      "tts": "吨位"
+    },
+    {
+      "key": "许多",
+      "group": "text",
+      "tts": "许多"
+    },
+    {
+      "key": "诶呀",
+      "group": "text",
+      "tts": "诶呀"
+    },
+    {
+      "key": "感恩",
+      "group": "text",
+      "tts": "感恩"
+    },
+    {
+      "key": "儿子",
+      "group": "text",
+      "tts": "儿子"
+    },
+    {
+      "key": "缺乏",
+      "group": "text",
+      "tts": "缺乏"
+    },
+    {
+      "key": "凡是",
+      "group": "text",
+      "tts": "凡是"
+    },
+    {
+      "key": "分别",
+      "group": "text",
+      "tts": "分别"
+    },
+    {
+      "key": "丰富",
+      "group": "text",
+      "tts": "丰富"
+    },
+    {
+      "key": "佛教",
+      "group": "text",
+      "tts": "佛教"
+    },
+    {
+      "key": "是否",
+      "group": "text",
+      "tts": "是否"
+    },
+    {
+      "key": "夫人",
+      "group": "text",
+      "tts": "夫人"
+    },
+    {
+      "key": "覆盖",
+      "group": "text",
+      "tts": "覆盖"
+    },
+    {
+      "key": "干部",
+      "group": "text",
+      "tts": "干部"
+    },
+    {
+      "key": "刚才",
+      "group": "text",
+      "tts": "刚才"
+    },
+    {
+      "key": "报告",
+      "group": "text",
+      "tts": "报告"
+    },
+    {
+      "key": "个人",
+      "group": "text",
+      "tts": "个人"
+    },
+    {
+      "key": "交给",
+      "group": "text",
+      "tts": "交给"
+    },
+    {
+      "key": "根据",
+      "group": "text",
+      "tts": "根据"
+    },
+    {
+      "key": "更新",
+      "group": "text",
+      "tts": "更新"
+    },
+    {
+      "key": "工作",
+      "group": "text",
+      "tts": "工作"
+    },
+    {
+      "key": "勾画",
+      "group": "text",
+      "tts": "勾画"
+    },
+    {
+      "key": "古代",
+      "group": "text",
+      "tts": "古代"
+    },
+    {
+      "key": "乖乖",
+      "group": "text",
+      "tts": "乖乖"
+    },
+    {
+      "key": "关系",
+      "group": "text",
+      "tts": "关系"
+    },
+    {
+      "key": "广泛",
+      "group": "text",
+      "tts": "广泛"
+    },
+    {
+      "key": "回归",
+      "group": "text",
+      "tts": "回归"
+    },
+    {
+      "key": "棍子",
+      "group": "text",
+      "tts": "棍子"
+    },
+    {
+      "key": "通过",
+      "group": "text",
+      "tts": "通过"
+    },
+    {
+      "key": "哈哈",
+      "group": "text",
+      "tts": "哈哈"
+    },
+    {
+      "key": "辛亥",
+      "group": "text",
+      "tts": "辛亥"
+    },
+    {
+      "key": "武汉",
+      "group": "text",
+      "tts": "武汉"
+    },
+    {
+      "key": "夯土",
+      "group": "text",
+      "tts": "夯土"
+    },
+    {
+      "key": "称号",
+      "group": "text",
+      "tts": "称号"
+    },
+    {
+      "key": "河流",
+      "group": "text",
+      "tts": "河流"
+    },
+    {
+      "key": "黑色",
+      "group": "text",
+      "tts": "黑色"
+    },
+    {
+      "key": "很多",
+      "group": "text",
+      "tts": "很多"
+    },
+    {
+      "key": "恒星",
+      "group": "text",
+      "tts": "恒星"
+    },
+    {
+      "key": "以后",
+      "group": "text",
+      "tts": "以后"
+    },
+    {
+      "key": "相互",
+      "group": "text",
+      "tts": "相互"
+    },
+    {
+      "key": "文化",
+      "group": "text",
+      "tts": "文化"
+    },
+    {
+      "key": "怀疑",
+      "group": "text",
+      "tts": "怀疑"
+    },
+    {
+      "key": "幻想",
+      "group": "text",
+      "tts": "幻想"
+    },
+    {
+      "key": "荒漠",
+      "group": "text",
+      "tts": "荒漠"
+    },
+    {
+      "key": "社会",
+      "group": "text",
+      "tts": "社会"
+    },
+    {
+      "key": "结婚",
+      "group": "text",
+      "tts": "结婚"
+    },
+    {
+      "key": "火箭",
+      "group": "text",
+      "tts": "火箭"
+    },
+    {
+      "key": "几个",
+      "group": "text",
+      "tts": "几个"
+    },
+    {
+      "key": "参加",
+      "group": "text",
+      "tts": "参加"
+    },
+    {
+      "key": "意见",
+      "group": "text",
+      "tts": "意见"
+    },
+    {
+      "key": "长江",
+      "group": "text",
+      "tts": "长江"
+    },
+    {
+      "key": "叫做",
+      "group": "text",
+      "tts": "叫做"
+    },
+    {
+      "key": "介绍",
+      "group": "text",
+      "tts": "介绍"
+    },
+    {
+      "key": "水井",
+      "group": "text",
+      "tts": "水井"
+    },
+    {
+      "key": "炯炯",
+      "group": "text",
+      "tts": "炯炯"
+    },
+    {
+      "key": "九月",
+      "group": "text",
+      "tts": "九月"
+    },
+    {
+      "key": "巨大",
+      "group": "text",
+      "tts": "巨大"
+    },
+    {
+      "key": "试卷",
+      "group": "text",
+      "tts": "试卷"
+    },
+    {
+      "key": "决定",
+      "group": "text",
+      "tts": "决定"
+    },
+    {
+      "key": "军事",
+      "group": "text",
+      "tts": "军事"
+    },
+    {
+      "key": "卡车",
+      "group": "text",
+      "tts": "卡车"
+    },
+    {
+      "key": "开始",
+      "group": "text",
+      "tts": "开始"
+    },
+    {
+      "key": "刊物",
+      "group": "text",
+      "tts": "刊物"
+    },
+    {
+      "key": "抵抗",
+      "group": "text",
+      "tts": "抵抗"
+    },
+    {
+      "key": "考虑",
+      "group": "text",
+      "tts": "考虑"
+    },
+    {
+      "key": "可以",
+      "group": "text",
+      "tts": "可以"
+    },
+    {
+      "key": "肯定",
+      "group": "text",
+      "tts": "肯定"
+    },
+    {
+      "key": "坑道",
+      "group": "text",
+      "tts": "坑道"
+    },
+    {
+      "key": "孔雀",
+      "group": "text",
+      "tts": "孔雀"
+    },
+    {
+      "key": "人口",
+      "group": "text",
+      "tts": "人口"
+    },
+    {
+      "key": "车库",
+      "group": "text",
+      "tts": "车库"
+    },
+    {
+      "key": "夸张",
+      "group": "text",
+      "tts": "夸张"
+    },
+    {
+      "key": "一块",
+      "group": "text",
+      "tts": "一块"
+    },
+    {
+      "key": "宽阔",
+      "group": "text",
+      "tts": "宽阔"
+    },
+    {
+      "key": "狂欢",
+      "group": "text",
+      "tts": "狂欢"
+    },
+    {
+      "key": "幸亏",
+      "group": "text",
+      "tts": "幸亏"
+    },
+    {
+      "key": "犯困",
+      "group": "text",
+      "tts": "犯困"
+    },
+    {
+      "key": "扩大",
+      "group": "text",
+      "tts": "扩大"
+    },
+    {
+      "key": "拉开",
+      "group": "text",
+      "tts": "拉开"
+    },
+    {
+      "key": "荷兰",
+      "group": "text",
+      "tts": "荷兰"
+    },
+    {
+      "key": "新郎",
+      "group": "text",
+      "tts": "新郎"
+    },
+    {
+      "key": "快乐",
+      "group": "text",
+      "tts": "快乐"
+    },
+    {
+      "key": "寒冷",
+      "group": "text",
+      "tts": "寒冷"
+    },
+    {
+      "key": "能力",
+      "group": "text",
+      "tts": "能力"
+    },
+    {
+      "key": "咱俩",
+      "group": "text",
+      "tts": "咱俩"
+    },
+    {
+      "key": "连续",
+      "group": "text",
+      "tts": "连续"
+    },
+    {
+      "key": "良好",
+      "group": "text",
+      "tts": "良好"
+    },
+    {
+      "key": "聊天",
+      "group": "text",
+      "tts": "聊天"
+    },
+    {
+      "key": "排列",
+      "group": "text",
+      "tts": "排列"
+    },
+    {
+      "key": "邻近",
+      "group": "text",
+      "tts": "邻近"
+    },
+    {
+      "key": "命令",
+      "group": "text",
+      "tts": "命令"
+    },
+    {
+      "key": "十六",
+      "group": "text",
+      "tts": "十六"
+    },
+    {
+      "key": "小龙",
+      "group": "text",
+      "tts": "小龙"
+    },
+    {
+      "key": "漏洞",
+      "group": "text",
+      "tts": "漏洞"
+    },
+    {
+      "key": "炉子",
+      "group": "text",
+      "tts": "炉子"
+    },
+    {
+      "key": "产卵",
+      "group": "text",
+      "tts": "产卵"
+    },
+    {
+      "key": "一轮",
+      "group": "text",
+      "tts": "一轮"
+    },
+    {
+      "key": "罗马",
+      "group": "text",
+      "tts": "罗马"
+    },
+    {
+      "key": "旅游",
+      "group": "text",
+      "tts": "旅游"
+    },
+    {
+      "key": "略微",
+      "group": "text",
+      "tts": "略微"
+    },
+    {
+      "key": "购买",
+      "group": "text",
+      "tts": "购买"
+    },
+    {
+      "key": "慢慢",
+      "group": "text",
+      "tts": "慢慢"
+    },
+    {
+      "key": "急忙",
+      "group": "text",
+      "tts": "急忙"
+    },
+    {
+      "key": "毛巾",
+      "group": "text",
+      "tts": "毛巾"
+    },
+    {
+      "key": "什么",
+      "group": "text",
+      "tts": "什么"
+    },
+    {
+      "key": "梅花",
+      "group": "text",
+      "tts": "梅花"
+    },
+    {
+      "key": "部门",
+      "group": "text",
+      "tts": "部门"
+    },
+    {
+      "key": "萌芽",
+      "group": "text",
+      "tts": "萌芽"
+    },
+    {
+      "key": "大米",
+      "group": "text",
+      "tts": "大米"
+    },
+    {
+      "key": "任免",
+      "group": "text",
+      "tts": "任免"
+    },
+    {
+      "key": "巧妙",
+      "group": "text",
+      "tts": "巧妙"
+    },
+    {
+      "key": "灭火",
+      "group": "text",
+      "tts": "灭火"
+    },
+    {
+      "key": "人民",
+      "group": "text",
+      "tts": "人民"
+    },
+    {
+      "key": "著名",
+      "group": "text",
+      "tts": "著名"
+    },
+    {
+      "key": "清末",
+      "group": "text",
+      "tts": "清末"
+    },
+    {
+      "key": "某些",
+      "group": "text",
+      "tts": "某些"
+    },
+    {
+      "key": "木材",
+      "group": "text",
+      "tts": "木材"
+    },
+    {
+      "key": "那么",
+      "group": "text",
+      "tts": "那么"
+    },
+    {
+      "key": "奶奶",
+      "group": "text",
+      "tts": "奶奶"
+    },
+    {
+      "key": "气囊",
+      "group": "text",
+      "tts": "气囊"
+    },
+    {
+      "key": "热闹",
+      "group": "text",
+      "tts": "热闹"
+    },
+    {
+      "key": "内容",
+      "group": "text",
+      "tts": "内容"
+    },
+    {
+      "key": "细嫩",
+      "group": "text",
+      "tts": "细嫩"
+    },
+    {
+      "key": "不能",
+      "group": "text",
+      "tts": "不能"
+    },
+    {
+      "key": "水泥",
+      "group": "text",
+      "tts": "水泥"
+    },
+    {
+      "key": "年代",
+      "group": "text",
+      "tts": "年代"
+    },
+    {
+      "key": "姑娘",
+      "group": "text",
+      "tts": "姑娘"
+    },
+    {
+      "key": "鸟类",
+      "group": "text",
+      "tts": "鸟类"
+    },
+    {
+      "key": "捏紧",
+      "group": "text",
+      "tts": "捏紧"
+    },
+    {
+      "key": "您好",
+      "group": "text",
+      "tts": "您好"
+    },
+    {
+      "key": "安宁",
+      "group": "text",
+      "tts": "安宁"
+    },
+    {
+      "key": "农业",
+      "group": "text",
+      "tts": "农业"
+    },
+    {
+      "key": "温暖",
+      "group": "text",
+      "tts": "温暖"
+    },
+    {
+      "key": "挪动",
+      "group": "text",
+      "tts": "挪动"
+    },
+    {
+      "key": "女人",
+      "group": "text",
+      "tts": "女人"
+    },
+    {
+      "key": "哦哦",
+      "group": "text",
+      "tts": "哦哦"
+    },
+    {
+      "key": "莲藕",
+      "group": "text",
+      "tts": "莲藕"
+    },
+    {
+      "key": "爬行",
+      "group": "text",
+      "tts": "爬行"
+    },
+    {
+      "key": "拍摄",
+      "group": "text",
+      "tts": "拍摄"
+    },
+    {
+      "key": "判断",
+      "group": "text",
+      "tts": "判断"
+    },
+    {
+      "key": "乒乓",
+      "group": "text",
+      "tts": "乒乓"
+    },
+    {
+      "key": "抛球",
+      "group": "text",
+      "tts": "抛球"
+    },
+    {
+      "key": "分配",
+      "group": "text",
+      "tts": "分配"
+    },
+    {
+      "key": "盆地",
+      "group": "text",
+      "tts": "盆地"
+    },
+    {
+      "key": "朋友",
+      "group": "text",
+      "tts": "朋友"
+    },
+    {
+      "key": "马匹",
+      "group": "text",
+      "tts": "马匹"
+    },
+    {
+      "key": "图片",
+      "group": "text",
+      "tts": "图片"
+    },
+    {
+      "key": "投票",
+      "group": "text",
+      "tts": "投票"
+    },
+    {
+      "key": "撇开",
+      "group": "text",
+      "tts": "撇开"
+    },
+    {
+      "key": "频率",
+      "group": "text",
+      "tts": "频率"
+    },
+    {
+      "key": "水平",
+      "group": "text",
+      "tts": "水平"
+    },
+    {
+      "key": "山坡",
+      "group": "text",
+      "tts": "山坡"
+    },
+    {
+      "key": "解剖",
+      "group": "text",
+      "tts": "解剖"
+    },
+    {
+      "key": "葡萄",
+      "group": "text",
+      "tts": "葡萄"
+    },
+    {
+      "key": "七月",
+      "group": "text",
+      "tts": "七月"
+    },
+    {
+      "key": "恰好",
+      "group": "text",
+      "tts": "恰好"
+    },
+    {
+      "key": "千米",
+      "group": "text",
+      "tts": "千米"
+    },
+    {
+      "key": "步枪",
+      "group": "text",
+      "tts": "步枪"
+    },
+    {
+      "key": "技巧",
+      "group": "text",
+      "tts": "技巧"
+    },
+    {
+      "key": "切割",
+      "group": "text",
+      "tts": "切割"
+    },
+    {
+      "key": "钢琴",
+      "group": "text",
+      "tts": "钢琴"
+    },
+    {
+      "key": "重庆",
+      "group": "text",
+      "tts": "重庆"
+    },
+    {
+      "key": "琼花",
+      "group": "text",
+      "tts": "琼花"
+    },
+    {
+      "key": "丘陵",
+      "group": "text",
+      "tts": "丘陵"
+    },
+    {
+      "key": "地区",
+      "group": "text",
+      "tts": "地区"
+    },
+    {
+      "key": "警犬",
+      "group": "text",
+      "tts": "警犬"
+    },
+    {
+      "key": "却是",
+      "group": "text",
+      "tts": "却是"
+    },
+    {
+      "key": "染色",
+      "group": "text",
+      "tts": "染色"
+    },
+    {
+      "key": "转让",
+      "group": "text",
+      "tts": "转让"
+    },
+    {
+      "key": "干扰",
+      "group": "text",
+      "tts": "干扰"
+    },
+    {
+      "key": "热情",
+      "group": "text",
+      "tts": "热情"
+    },
+    {
+      "key": "仍然",
+      "group": "text",
+      "tts": "仍然"
+    },
+    {
+      "key": "日本",
+      "group": "text",
+      "tts": "日本"
+    },
+    {
+      "key": "冗长",
+      "group": "text",
+      "tts": "冗长"
+    },
+    {
+      "key": "肌肉",
+      "group": "text",
+      "tts": "肌肉"
+    },
+    {
+      "key": "进入",
+      "group": "text",
+      "tts": "进入"
+    },
+    {
+      "key": "软件",
+      "group": "text",
+      "tts": "软件"
+    },
+    {
+      "key": "尖锐",
+      "group": "text",
+      "tts": "尖锐"
+    },
+    {
+      "key": "利润",
+      "group": "text",
+      "tts": "利润"
+    },
+    {
+      "key": "若干",
+      "group": "text",
+      "tts": "若干"
+    },
+    {
+      "key": "潇洒",
+      "group": "text",
+      "tts": "潇洒"
+    },
+    {
+      "key": "塞子",
+      "group": "text",
+      "tts": "塞子"
+    },
+    {
+      "key": "三峡",
+      "group": "text",
+      "tts": "三峡"
+    },
+    {
+      "key": "扫描",
+      "group": "text",
+      "tts": "扫描"
+    },
+    {
+      "key": "森林",
+      "group": "text",
+      "tts": "森林"
+    },
+    {
+      "key": "僧人",
+      "group": "text",
+      "tts": "僧人"
+    },
+    {
+      "key": "沙子",
+      "group": "text",
+      "tts": "沙子"
+    },
+    {
+      "key": "防晒",
+      "group": "text",
+      "tts": "防晒"
+    },
+    {
+      "key": "以上",
+      "group": "text",
+      "tts": "以上"
+    },
+    {
+      "key": "勺子",
+      "group": "text",
+      "tts": "勺子"
+    },
+    {
+      "key": "舌头",
+      "group": "text",
+      "tts": "舌头"
+    },
+    {
+      "key": "谁知",
+      "group": "text",
+      "tts": "谁知"
+    },
+    {
+      "key": "申请",
+      "group": "text",
+      "tts": "申请"
+    },
+    {
+      "key": "上升",
+      "group": "text",
+      "tts": "上升"
+    },
+    {
+      "key": "十分",
+      "group": "text",
+      "tts": "十分"
+    },
+    {
+      "key": "手段",
+      "group": "text",
+      "tts": "手段"
+    },
+    {
+      "key": "印刷",
+      "group": "text",
+      "tts": "印刷"
+    },
+    {
+      "key": "甩开",
+      "group": "text",
+      "tts": "甩开"
+    },
+    {
+      "key": "拴住",
+      "group": "text",
+      "tts": "拴住"
+    },
+    {
+      "key": "双方",
+      "group": "text",
+      "tts": "双方"
+    },
+    {
+      "key": "说道",
+      "group": "text",
+      "tts": "说道"
+    },
+    {
+      "key": "四季",
+      "group": "text",
+      "tts": "四季"
+    },
+    {
+      "key": "搜索",
+      "group": "text",
+      "tts": "搜索"
+    },
+    {
+      "key": "苏醒",
+      "group": "text",
+      "tts": "苏醒"
+    },
+    {
+      "key": "大蒜",
+      "group": "text",
+      "tts": "大蒜"
+    },
+    {
+      "key": "岁月",
+      "group": "text",
+      "tts": "岁月"
+    },
+    {
+      "key": "子孙",
+      "group": "text",
+      "tts": "子孙"
+    },
+    {
+      "key": "所以",
+      "group": "text",
+      "tts": "所以"
+    },
+    {
+      "key": "他们",
+      "group": "text",
+      "tts": "他们"
+    },
+    {
+      "key": "太阳",
+      "group": "text",
+      "tts": "太阳"
+    },
+    {
+      "key": "探索",
+      "group": "text",
+      "tts": "探索"
+    },
+    {
+      "key": "鸡汤",
+      "group": "text",
+      "tts": "鸡汤"
+    },
+    {
+      "key": "讨论",
+      "group": "text",
+      "tts": "讨论"
+    },
+    {
+      "key": "藤椅",
+      "group": "text",
+      "tts": "藤椅"
+    },
+    {
+      "key": "身体",
+      "group": "text",
+      "tts": "身体"
+    },
+    {
+      "key": "条件",
+      "group": "text",
+      "tts": "条件"
+    },
+    {
+      "key": "贴纸",
+      "group": "text",
+      "tts": "贴纸"
+    },
+    {
+      "key": "大厅",
+      "group": "text",
+      "tts": "大厅"
+    },
+    {
+      "key": "同时",
+      "group": "text",
+      "tts": "同时"
+    },
+    {
+      "key": "头发",
+      "group": "text",
+      "tts": "头发"
+    },
+    {
+      "key": "土地",
+      "group": "text",
+      "tts": "土地"
+    },
+    {
+      "key": "集团",
+      "group": "text",
+      "tts": "集团"
+    },
+    {
+      "key": "退出",
+      "group": "text",
+      "tts": "退出"
+    },
+    {
+      "key": "屯子",
+      "group": "text",
+      "tts": "屯子"
+    },
+    {
+      "key": "委托",
+      "group": "text",
+      "tts": "委托"
+    },
+    {
+      "key": "瓦片",
+      "group": "text",
+      "tts": "瓦片"
+    },
+    {
+      "key": "完成",
+      "group": "text",
+      "tts": "完成"
+    },
+    {
+      "key": "王子",
+      "group": "text",
+      "tts": "王子"
+    },
+    {
+      "key": "卫生",
+      "group": "text",
+      "tts": "卫生"
+    },
+    {
+      "key": "嗡嗡",
+      "group": "text",
+      "tts": "嗡嗡"
+    },
+    {
+      "key": "我们",
+      "group": "text",
+      "tts": "我们"
+    },
+    {
+      "key": "下来",
+      "group": "text",
+      "tts": "下来"
+    },
+    {
+      "key": "先生",
+      "group": "text",
+      "tts": "先生"
+    },
+    {
+      "key": "家乡",
+      "group": "text",
+      "tts": "家乡"
+    },
+    {
+      "key": "描写",
+      "group": "text",
+      "tts": "描写"
+    },
+    {
+      "key": "兴奋",
+      "group": "text",
+      "tts": "兴奋"
+    },
+    {
+      "key": "兄弟",
+      "group": "text",
+      "tts": "兄弟"
+    },
+    {
+      "key": "休息",
+      "group": "text",
+      "tts": "休息"
+    },
+    {
+      "key": "需要",
+      "group": "text",
+      "tts": "需要"
+    },
+    {
+      "key": "旋转",
+      "group": "text",
+      "tts": "旋转"
+    },
+    {
+      "key": "学习",
+      "group": "text",
+      "tts": "学习"
+    },
+    {
+      "key": "训练",
+      "group": "text",
+      "tts": "训练"
+    },
+    {
+      "key": "延长",
+      "group": "text",
+      "tts": "延长"
+    },
+    {
+      "key": "中央",
+      "group": "text",
+      "tts": "中央"
+    },
+    {
+      "key": "弯腰",
+      "group": "text",
+      "tts": "弯腰"
+    },
+    {
+      "key": "也许",
+      "group": "text",
+      "tts": "也许"
+    },
+    {
+      "key": "一个",
+      "group": "text",
+      "tts": "一个"
+    },
+    {
+      "key": "引起",
+      "group": "text",
+      "tts": "引起"
+    },
+    {
+      "key": "欢迎",
+      "group": "text",
+      "tts": "欢迎"
+    },
+    {
+      "key": "永远",
+      "group": "text",
+      "tts": "永远"
+    },
+    {
+      "key": "又称",
+      "group": "text",
+      "tts": "又称"
+    },
+    {
+      "key": "由于",
+      "group": "text",
+      "tts": "由于"
+    },
+    {
+      "key": "公元",
+      "group": "text",
+      "tts": "公元"
+    },
+    {
+      "key": "条约",
+      "group": "text",
+      "tts": "条约"
+    },
+    {
+      "key": "复杂",
+      "group": "text",
+      "tts": "复杂"
+    },
+    {
+      "key": "牛仔",
+      "group": "text",
+      "tts": "牛仔"
+    },
+    {
+      "key": "咱们",
+      "group": "text",
+      "tts": "咱们"
+    },
+    {
+      "key": "原则",
+      "group": "text",
+      "tts": "原则"
+    },
+    {
+      "key": "乌贼",
+      "group": "text",
+      "tts": "乌贼"
+    },
+    {
+      "key": "怎么",
+      "group": "text",
+      "tts": "怎么"
+    },
+    {
+      "key": "曾孙",
+      "group": "text",
+      "tts": "曾孙"
+    },
+    {
+      "key": "驻扎",
+      "group": "text",
+      "tts": "驻扎"
+    },
+    {
+      "key": "住宅",
+      "group": "text",
+      "tts": "住宅"
+    },
+    {
+      "key": "站立",
+      "group": "text",
+      "tts": "站立"
+    },
+    {
+      "key": "丈夫",
+      "group": "text",
+      "tts": "丈夫"
+    },
+    {
+      "key": "找到",
+      "group": "text",
+      "tts": "找到"
+    },
+    {
+      "key": "这个",
+      "group": "text",
+      "tts": "这个"
+    },
+    {
+      "key": "真正",
+      "group": "text",
+      "tts": "真正"
+    },
+    {
+      "key": "知道",
+      "group": "text",
+      "tts": "知道"
+    },
+    {
+      "key": "中国",
+      "group": "text",
+      "tts": "中国"
+    },
+    {
+      "key": "亚洲",
+      "group": "text",
+      "tts": "亚洲"
+    },
+    {
+      "key": "主要",
+      "group": "text",
+      "tts": "主要"
+    },
+    {
+      "key": "抓住",
+      "group": "text",
+      "tts": "抓住"
+    },
+    {
+      "key": "拖拽",
+      "group": "text",
+      "tts": "拖拽"
+    },
+    {
+      "key": "专业",
+      "group": "text",
+      "tts": "专业"
+    },
+    {
+      "key": "装备",
+      "group": "text",
+      "tts": "装备"
+    },
+    {
+      "key": "点缀",
+      "group": "text",
+      "tts": "点缀"
+    },
+    {
+      "key": "谆谆",
+      "group": "text",
+      "tts": "谆谆"
+    },
+    {
+      "key": "卓越",
+      "group": "text",
+      "tts": "卓越"
+    },
+    {
+      "key": "操纵",
+      "group": "text",
+      "tts": "操纵"
+    },
+    {
+      "key": "走向",
+      "group": "text",
+      "tts": "走向"
+    },
+    {
+      "key": "不足",
+      "group": "text",
+      "tts": "不足"
+    },
+    {
+      "key": "钻石",
+      "group": "text",
+      "tts": "钻石"
+    },
+    {
+      "key": "最后",
+      "group": "text",
+      "tts": "最后"
+    },
+    {
+      "key": "尊重",
+      "group": "text",
+      "tts": "尊重"
+    },
+    {
+      "key": "左右",
+      "group": "text",
+      "tts": "左右"
+    },
+    {
+      "key": "哎哟",
+      "group": "text",
+      "tts": "哎哟"
+    },
+    {
+      "key": "啊？",
+      "group": "text",
+      "tts": "啊？"
+    },
+    {
+      "key": "啊！",
+      "group": "text",
+      "tts": "啊！"
+    },
+    {
+      "key": "拔河",
+      "group": "text",
+      "tts": "拔河"
+    },
+    {
+      "key": "火把",
+      "group": "text",
+      "tts": "火把"
+    },
+    {
+      "key": "猫咪",
+      "group": "text",
+      "tts": "猫咪"
+    },
+    {
+      "key": "谜语",
+      "group": "text",
+      "tts": "谜语"
+    },
+    {
+      "key": "蜂蜜",
+      "group": "text",
+      "tts": "蜂蜜"
     }
   ]
 }

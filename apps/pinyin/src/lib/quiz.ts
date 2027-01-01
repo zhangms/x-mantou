@@ -52,7 +52,7 @@ function questionFor(
       options: shuffle([blend.initial, ...wrongChoices(blend.initial, INITIAL_POOL, optionCount - 1)]).map(
         (value) => ({ id: value, label: value }),
       ),
-      prompt: `“${blend.word}”缺少的声母是哪一个？`,
+      prompt: `“${blend.char}”缺少的声母是哪一个？`,
       fromReview,
     };
   }
@@ -64,7 +64,7 @@ function questionFor(
       options: shuffle([blend.final, ...wrongChoices(blend.final, FINAL_POOL, optionCount - 1)]).map(
         (value) => ({ id: value, label: value }),
       ),
-      prompt: `“${blend.word}”缺少的韵母是哪一个？`,
+      prompt: `“${blend.char}”缺少的韵母是哪一个？`,
       fromReview,
     };
   }
@@ -76,7 +76,7 @@ function questionFor(
       blend.syllable,
       ...wrongChoices(blend.syllable, toneVariants(blend.syllable), optionCount - 1),
     ]).map((value) => ({ id: value, label: value })),
-    prompt: `“${blend.word}”的拼音是哪一个？`,
+    prompt: `“${blend.char}”的拼音是哪一个？`,
     fromReview,
   };
 }

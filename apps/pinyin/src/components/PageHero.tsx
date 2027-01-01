@@ -157,7 +157,7 @@ const ART: Record<HeroArt, ReactNode> = {
         fontWeight="900"
         fill="#0b7a68"
       >
-        mā
+        ā
       </text>
       <path d="M146 32h82" stroke="#fff" strokeWidth="10" strokeLinecap="round" />
       <path

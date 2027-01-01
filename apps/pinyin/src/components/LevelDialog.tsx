@@ -137,8 +137,8 @@ export function LevelDialog({
     sfx.tap();
     if (isToneLevel) {
       setToneDrawTick((tick) => tick + 1);
-      speak(displaySay, 0.85, displaySay);
-    } else speak(displayExample.word);
+    }
+    speak(displayExample.word);
   }
 
   function startChallenge() {
@@ -295,7 +295,7 @@ export function LevelDialog({
               <SpeakerButton
                 className="icon-action icon-action-primary level-listen-button"
                 text={promptText}
-                label={isToneLevel ? `听一听 ${displaySay}` : `听一听 ${displayPinyin}`}
+                label={`听一听 ${displayPinyin}`}
                 caption="听一听"
                 clipKey={promptClipKey}
                 onPlay={() => {

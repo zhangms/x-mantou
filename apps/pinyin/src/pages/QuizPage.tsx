@@ -267,7 +267,7 @@ export function QuizPage({ quizBest, recentScores, onQuizComplete }: QuizPagePro
 
         <SpeakerButton
           className="icon-action icon-action-primary icon-action-xl"
-          text={question.blend.word}
+          text={question.blend.char}
           label="听一听"
           caption="听一听"
         />

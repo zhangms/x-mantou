@@ -2,9 +2,10 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Icon, type IconName } from '../components/Icon';
 import { PageHero } from '../components/PageHero';
 import { BLEND_SYLLABLES } from '../data/blendSyllables';
+import { BLEND_WORDS } from '../data/blendWords';
 import { INITIAL_SAY, type BlendGroup } from '../data/pinyin';
 import { sfx } from '../lib/sfx';
-import { speakSequence, speechSupported, stopSpeech, type SpeechStep } from '../lib/speech';
+import { speak, speakSequence, speechSupported, stopSpeech, type SpeechStep } from '../lib/speech';
 
 const FILTERS: { id: BlendGroup | 'all'; label: string; icon?: IconName; glyph?: string }[] = [
   { id: 'simple', label: '单韵母', glyph: 'a' },
@@ -36,6 +37,7 @@ export function BlendPage({ onBlend }: BlendPageProps) {
 
   const list = useMemo(() => listFor(filter), [filter]);
   const current = list.find((blend) => blend.id === currentId) ?? list[0];
+  const currentWord = BLEND_WORDS[current.syllable] ?? current.word;
   const index = list.indexOf(current);
 
   useEffect(() => stopSpeech, []);
@@ -86,7 +88,7 @@ export function BlendPage({ onBlend }: BlendPageProps) {
     if (current.initial || current.medial) {
       steps.push({ text: current.final, clipKey: current.final, rate: 0.6, pauseAfter: 320 });
     }
-    steps.push({ text: current.char, clipKey: current.syllable, rate: 0.55, pauseAfter: 300 });
+    steps.push({ text: current.syllable, clipKey: current.syllable, rate: 0.55, pauseAfter: 300 });
     stopRef.current = speakSequence(
       steps,
       (stepIndex) => setStep(stepIndex),
@@ -210,9 +212,20 @@ export function BlendPage({ onBlend }: BlendPageProps) {
           ))}
         </div>
 
-        <div className="blend-word">
-          <span className="blend-word-text">{current.char}</span>
-        </div>
+        <button
+          type="button"
+          className="blend-word"
+          aria-label={`点一点，听${currentWord}`}
+          onClick={() => {
+            sfx.tap();
+            speak(currentWord);
+          }}
+        >
+          <span className="blend-word-text">{currentWord}</span>
+          <span className="blend-word-badge" aria-hidden="true">
+            <Icon name="speaker" />
+          </span>
+        </button>
 
         {current.note && <p className="blend-note">{current.note}</p>}
 
@@ -262,11 +275,11 @@ export function BlendPage({ onBlend }: BlendPageProps) {
                 type="button"
                 className={`blend-tile${blend.id === current.id ? ' is-current' : ''}`}
                 aria-current={blend.id === current.id ? 'true' : undefined}
-                aria-label={`${blend.syllable}，${blend.char}`}
+                aria-label={`${blend.syllable}，${BLEND_WORDS[blend.syllable] ?? blend.word}`}
                 onClick={() => chooseBlend(blend.id)}
               >
                 <span className="blend-tile-word" aria-hidden="true">
-                  {blend.char}
+                  {BLEND_WORDS[blend.syllable] ?? blend.word}
                 </span>
                 <span className="blend-tile-syllable" aria-hidden="true">
                   {blend.syllable}

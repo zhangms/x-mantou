@@ -7,9 +7,27 @@ import { Illustration } from './Illustration';
 import { TONE_SETS, type ToneCard } from '../data/tones';
 
 const RULES = [
-  { title: '有 a 先找 a', examples: 'māo 猫、bān 斑' },
-  { title: '没 a 找 o、e', examples: 'duō 多、hēi 黑' },
-  { title: 'i、u 并排标在后', examples: 'liù 六、shuǐ 水' },
+  {
+    title: '有 a 先找 a',
+    examples: [
+      { pinyin: 'tāo', word: '涛' },
+      { pinyin: 'tào', word: '套' },
+    ],
+  },
+  {
+    title: '没 a 找 o、e',
+    examples: [
+      { pinyin: 'guō', word: '锅' },
+      { pinyin: 'wēi', word: '微' },
+    ],
+  },
+  {
+    title: 'i、u 并排标在后',
+    examples: [
+      { pinyin: 'liù', word: '六' },
+      { pinyin: 'huì', word: '会' },
+    ],
+  },
 ];
 
 export function ToneSection() {
@@ -136,16 +154,32 @@ export function ToneSection() {
           ))}
         </ul>
 
-        <details className="parent-notes">
+        <details className="parent-notes" open>
           <summary>
             <Icon name="book" className="summary-icon" />
             给爸爸妈妈的标调口诀
           </summary>
           <ol className="rule-list" role="list">
-            {RULES.map((rule) => (
-              <li key={rule.title}>
+            {RULES.map((rule, ruleIndex) => (
+              <li key={rule.title} className={currentSet.rule === ruleIndex ? 'is-active' : undefined}>
                 <strong>{rule.title}</strong>
-                <span>{rule.examples}</span>
+                <div className="rule-examples">
+                  {rule.examples.map((example) => (
+                    <button
+                      key={example.pinyin}
+                      type="button"
+                      className="rule-example"
+                      aria-label={`听一听 ${example.pinyin}，${example.word}`}
+                      onClick={() => {
+                        sfx.tap();
+                        speak(example.word, undefined, example.pinyin);
+                      }}
+                    >
+                      <span className="rule-example-pinyin">{example.pinyin}</span>
+                      <span className="rule-example-word">{example.word}</span>
+                    </button>
+                  ))}
+                </div>
               </li>
             ))}
           </ol>
